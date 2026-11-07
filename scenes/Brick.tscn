@@ -7,10 +7,12 @@
 load_path = "res://.godot/imported/texture_09.png-8d2bc9e2109737d0612c84348adab6d7.s3tc.ctex"
 
 [node name="Brick" type="Control" unique_id=224678843]
+z_index = 1
 custom_minimum_size = Vector2(200, 40)
 clip_contents = true
 layout_mode = 3
 anchors_preset = 0
+mouse_filter = 1
 script = ExtResource("1_0fr63")
 base_stat = ExtResource("2_xufbn")
 
@@ -41,5 +43,6 @@ mouse_filter = 1
 texture_normal = SubResource("CompressedTexture2D_qtmlc")
 ignore_texture_size = true
 
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
 [connection signal="button_down" from="MarginContainer/TextureButton" to="." method="_on_texture_button_button_down"]
 [connection signal="button_up" from="MarginContainer/TextureButton" to="." method="_on_texture_button_button_up"]

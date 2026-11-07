@@ -1,12 +1,9 @@
 class_name Hand
 extends BrickContainer
 
-
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	Game.hand = self
+	super._ready()
 
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+func am_hovered(state : bool):
+	Game.is_hand_hovered = state
