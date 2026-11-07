@@ -31,6 +31,9 @@ func move_to(container : BrickContainer, index : int):
 	else:
 		global_position = Vector2(container.global_position.x, container.global_position.y * pixel_height * index + 10 * index)
 
+func parent_new(container : BrickContainer):
+	stored_container = container
+	container.bricklist.append(self)
 
 func _on_texture_button_button_down() -> void:
 	mouse_offset = get_local_mouse_position()
@@ -42,6 +45,7 @@ func _on_texture_button_button_down() -> void:
 func _on_texture_button_button_up() -> void:
 	dragged = false
 	
-	if Game.hovered_brick_container:
+	if Game.hovered_brick_container != stored_container:
+		stored_container == Game.hovered_brick_container
 	else:
 		move_to(stored_container, 0)

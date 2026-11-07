@@ -2,6 +2,13 @@ extends Node
 
 var hovered_brick_container: BrickContainer = null
 
+var draw: BrickContainer
+var hand: BrickContainer
+var stack: BrickContainer
+
+var money: int
+
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
