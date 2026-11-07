@@ -1,9 +1,11 @@
 [gd_scene format=3 uid="uid://deoeo4ms3whxu"]
 
 [ext_resource type="Script" uid="uid://dtcpcvqxsh71j" path="res://scripts/stack.gd" id="1_kc5bi"]
+[ext_resource type="Script" uid="uid://dpfklttl62nds" path="res://scripts/hand_label.gd" id="1_qtmlc"]
 [ext_resource type="Script" uid="uid://c20w6x5fwhagn" path="res://scripts/hand.gd" id="1_xnkhx"]
 [ext_resource type="PackedScene" uid="uid://cf50851oyxqs3" path="res://scenes/Brick.tscn" id="2_e2y1p"]
 [ext_resource type="Script" uid="uid://bksroxxwxffeo" path="res://scripts/brick_description.gd" id="3_qtmlc"]
+[ext_resource type="Script" uid="uid://8dwcg1y2daxj" path="res://scripts/deck_label.gd" id="4_a3iyl"]
 [ext_resource type="Script" uid="uid://bbfco17hhfxy6" path="res://scripts/draw.gd" id="4_lqk6q"]
 [ext_resource type="Script" uid="uid://3xubvohbiehj" path="res://scripts/goal_line.gd" id="5_ay3et"]
 
@@ -44,6 +46,7 @@ custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
 size_flags_vertical = 0
 text = "HAND"
+script = ExtResource("1_qtmlc")
 
 [node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/HUD/Right" unique_id=1866825841]
 layout_mode = 2
@@ -100,6 +103,7 @@ layout_mode = 2
 custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
 text = "DECK"
+script = ExtResource("4_a3iyl")
 
 [node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/HUD/Left" unique_id=1996663384]
 layout_mode = 2
@@ -139,8 +143,9 @@ offset_right = -174.0
 offset_bottom = 16.0
 grow_horizontal = 2
 grow_vertical = 2
-text = "Goal"
+text = "Goal: -1"
 fit_content = true
+autowrap_mode = 0
 
 [node name="Panel" type="Panel" parent="CanvasLayer/HUD/Goal" unique_id=1249965625]
 layout_mode = 1
@@ -150,7 +155,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="GoalNumber" type="RichTextLabel" parent="CanvasLayer/HUD/Goal" unique_id=354129253]
+[node name="Stacknumber" type="RichTextLabel" parent="CanvasLayer/HUD/Goal" unique_id=354129253]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5

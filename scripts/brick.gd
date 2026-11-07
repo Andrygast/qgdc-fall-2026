@@ -50,19 +50,21 @@ func _on_texture_button_button_down() -> void:
 	z_index = 1
 
 func _on_texture_button_button_up() -> void:
-	dragged = false
-	z_index = 0
-	
-	if Game.hovered_brick_container:
-		if Game.hovered_brick_container != stored_container:
-			parent_new(Game.hovered_brick_container)
-		else:
-			stored_container.bricklist.pop_at(stored_container.bricklist.find(self))
-			stored_container.bricklist.append(self)
-	
-	position = dragged_start_pos
-	print(stored_container.bricklist.find(self))
-	stored_container.move_child(self, stored_container.bricklist.find(self))
+	if dragged:
+		dragged = false
+		z_index = 0
+		
+		if Game.hovered_brick_container:
+			if Game.hovered_brick_container != stored_container:
+				parent_new(Game.hovered_brick_container)
+			else:
+				if Game.hovered_brick_container != Game.stack:
+					stored_container.bricklist.pop_at(stored_container.bricklist.find(self))
+					stored_container.bricklist.append(self)
+		
+		position = dragged_start_pos
+		print(stored_container.bricklist.find(self))
+		stored_container.move_child(self, stored_container.bricklist.find(self))
 	
 
 func _on_mouse_entered() -> void:
