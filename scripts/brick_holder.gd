@@ -13,10 +13,8 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if area.get_rect().has_point(get_global_mouse_position()):
 		am_hovered(true)
-		print("mouse in ", self)
 	else:
 		am_hovered(false)
-		print("mouse out ", self)
 
 func am_hovered(state : bool):
 	pass

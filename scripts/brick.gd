@@ -18,7 +18,7 @@ func _ready() -> void:
 		#print("my parent is a container")
 		parent_new(get_parent() as BrickContainer)
 	
-	modulate = Color(randf_range(0, 1), randf_range(0, 1), randf_range(0, 1))
+	modulate = Color(randf_range(0, 5), randf_range(0, 5), randf_range(0, 5))
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -27,10 +27,11 @@ func _process(delta: float) -> void:
 		global_position = get_global_mouse_position() - mouse_offset
 
 func move_to(container : BrickContainer, index : int):
-	if container.name == "Stack":
-		global_position = Vector2(container.global_position.x, (container.global_position.y + container.size.y) - (pixel_height * index + pixel_height + 10 * index))
-	else:
-		global_position = Vector2(container.global_position.x, container.global_position.y * pixel_height * index + 10 * index)
+	#if container.name == "Stack":
+		#global_position = Vector2(container.global_position.x, (container.global_position.y + container.size.y) - (pixel_height * index + pixel_height + 10 * index))
+	#else:
+		#global_position = Vector2(container.global_position.x, container.global_position.y * pixel_height * index + 10 * index)
+	pass
 
 func parent_new(container : BrickContainer):
 	#print("new container: ", stored_container, container)
@@ -39,23 +40,30 @@ func parent_new(container : BrickContainer):
 	stored_container = container
 	container.bricklist.append(self)
 	reparent(container)
+	if container == Game.stack:
+		container.move_child(self, 0)
 
 func _on_texture_button_button_down() -> void:
 	mouse_offset = get_local_mouse_position()
 	dragged = true
 	dragged_start_pos = position
-	
-
+	z_index = 1
 
 func _on_texture_button_button_up() -> void:
 	dragged = false
+	z_index = 0
 	
-	if Game.hovered_brick_container and Game.hovered_brick_container != stored_container:
-		parent_new(Game.hovered_brick_container)
+	if Game.hovered_brick_container:
+		if Game.hovered_brick_container != stored_container:
+			parent_new(Game.hovered_brick_container)
+		else:
+			stored_container.bricklist.pop_at(stored_container.bricklist.find(self))
+			stored_container.bricklist.append(self)
 	
+	position = dragged_start_pos
+	print(stored_container.bricklist.find(self))
+	stored_container.move_child(self, stored_container.bricklist.find(self))
 	
-	move_to(stored_container, len(stored_container.bricklist) - 1)
-
 
 func _on_mouse_entered() -> void:
 	await get_tree().process_frame
