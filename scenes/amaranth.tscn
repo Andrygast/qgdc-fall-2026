@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://deoeo4ms3whxu"]
 
 [ext_resource type="Script" uid="uid://dtcpcvqxsh71j" path="res://scripts/stack.gd" id="1_kc5bi"]
-[ext_resource type="Texture2D" uid="uid://b6pcoskugle0l" path="res://assets/sprites/icon.svg" id="1_lska4"]
 [ext_resource type="Script" uid="uid://c20w6x5fwhagn" path="res://scripts/hand.gd" id="1_xnkhx"]
-[ext_resource type="Script" uid="uid://cr1ihfnm1aijp" path="res://scripts/brick_card.gd" id="2_t3g88"]
+[ext_resource type="Texture2D" uid="uid://v1ql8t02d3j5" path="res://assets/sprites/kenney_prototype-textures/PNG/Red/texture_09.png" id="2_qtmlc"]
+[ext_resource type="Resource" uid="uid://bkb8e21aonvsh" path="res://brick_stats/n_brick.tres" id="3_lqk6q"]
 [ext_resource type="Script" uid="uid://bksroxxwxffeo" path="res://scripts/brick_description.gd" id="3_qtmlc"]
 [ext_resource type="Script" uid="uid://bbfco17hhfxy6" path="res://scripts/deck.gd" id="4_lqk6q"]
 [ext_resource type="Script" uid="uid://3xubvohbiehj" path="res://scripts/goal_line.gd" id="5_ay3et"]
@@ -21,7 +21,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Left" type="VBoxContainer" parent="CanvasLayer/HUD" unique_id=1720231096]
+[node name="Right" type="VBoxContainer" parent="CanvasLayer/HUD" unique_id=1720231096]
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 1
 anchors_preset = 11
@@ -32,98 +32,98 @@ offset_left = -11.0
 grow_horizontal = 0
 grow_vertical = 2
 
-[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/HUD/Left" unique_id=1866825841]
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/HUD/Right" unique_id=1866825841]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Hand" type="VBoxContainer" parent="CanvasLayer/HUD/Left/PanelContainer" unique_id=1266319240]
+[node name="Hand" type="VBoxContainer" parent="CanvasLayer/HUD/Right/PanelContainer" unique_id=1266319240]
 layout_mode = 2
 script = ExtResource("1_xnkhx")
 
-[node name="HandLabel" type="RichTextLabel" parent="CanvasLayer/HUD/Left/PanelContainer/Hand" unique_id=1854177227]
+[node name="HandLabel" type="RichTextLabel" parent="CanvasLayer/HUD/Right/PanelContainer/Hand" unique_id=1854177227]
 custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
 text = "HAND"
 
-[node name="BrickCard" type="PanelContainer" parent="CanvasLayer/HUD/Left/PanelContainer/Hand" unique_id=1178175380]
+[node name="Brick" type="Control" parent="CanvasLayer/HUD/Right/PanelContainer/Hand" unique_id=1927858096]
+custom_minimum_size = Vector2(200, 40)
 layout_mode = 2
-script = ExtResource("2_t3g88")
+script = ExtResource("8_no0qy")
+base_stat = ExtResource("3_lqk6q")
 
-[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/HUD/Left/PanelContainer/Hand/BrickCard" unique_id=1238347252]
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/HUD/Right/PanelContainer/Hand/Brick" unique_id=649168518]
+custom_minimum_size = Vector2(200, 40)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_qtmlc")
+expand_mode = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/HUD/Right/PanelContainer/Hand/Brick" unique_id=1658674962]
 custom_minimum_size = Vector2(0, 40)
-layout_mode = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_constants/margin_left = 5
 theme_override_constants/margin_top = 5
 theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 5
 
-[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/HUD/Left/PanelContainer/Hand/BrickCard/MarginContainer" unique_id=1588065047]
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/HUD/Right/PanelContainer/Hand/Brick/MarginContainer" unique_id=1605697000]
 layout_mode = 2
 size_flags_vertical = 3
 text = "brick()"
 vertical_alignment = 1
 
-[node name="PanelContainer2" type="PanelContainer" parent="CanvasLayer/HUD/Left" unique_id=1666354945]
+[node name="PanelContainer2" type="PanelContainer" parent="CanvasLayer/HUD/Right" unique_id=1666354945]
 layout_mode = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/HUD/Left/PanelContainer2" unique_id=453620069]
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/HUD/Right/PanelContainer2" unique_id=453620069]
 layout_mode = 2
 theme_override_constants/margin_left = 5
 theme_override_constants/margin_top = 5
 theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 5
 
-[node name="BrickDescription" type="VBoxContainer" parent="CanvasLayer/HUD/Left/PanelContainer2/MarginContainer" unique_id=386293408]
+[node name="BrickDescription" type="VBoxContainer" parent="CanvasLayer/HUD/Right/PanelContainer2/MarginContainer" unique_id=386293408]
 layout_mode = 2
 script = ExtResource("3_qtmlc")
 
-[node name="Name" type="RichTextLabel" parent="CanvasLayer/HUD/Left/PanelContainer2/MarginContainer/BrickDescription" unique_id=1308647281]
+[node name="Name" type="RichTextLabel" parent="CanvasLayer/HUD/Right/PanelContainer2/MarginContainer/BrickDescription" unique_id=1308647281]
 custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
 text = "Description"
 
-[node name="Description" type="RichTextLabel" parent="CanvasLayer/HUD/Left/PanelContainer2/MarginContainer/BrickDescription" unique_id=2066972108]
+[node name="Description" type="RichTextLabel" parent="CanvasLayer/HUD/Right/PanelContainer2/MarginContainer/BrickDescription" unique_id=2066972108]
 layout_mode = 2
 text = "afdajfalkjdflaklfjklajljldfjakldfjakfdjklafjdlakjfjdklafjadsklfjladsklfjsakldfjlkafjlafkjaslkfjalldkfjajfklajdfklasjfjakfldjalkfdjalfjdlajlfkajklfjlakfdjasdklfjlkasjlfjdsjakfkadsfladkkfadsjklfjakl"
 fit_content = true
 
-[node name="Right" type="VBoxContainer" parent="CanvasLayer/HUD" unique_id=286499755]
+[node name="Left" type="VBoxContainer" parent="CanvasLayer/HUD" unique_id=286499755]
 layout_mode = 1
 anchors_preset = 9
 anchor_bottom = 1.0
 offset_right = 200.0
 grow_vertical = 2
 
-[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/HUD/Right" unique_id=1996663384]
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/HUD/Left" unique_id=1996663384]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Deck" type="VBoxContainer" parent="CanvasLayer/HUD/Right/PanelContainer" unique_id=1824514249]
+[node name="Deck" type="VBoxContainer" parent="CanvasLayer/HUD/Left/PanelContainer" unique_id=1824514249]
 layout_mode = 2
 script = ExtResource("4_lqk6q")
 
-[node name="DeckLabel" type="RichTextLabel" parent="CanvasLayer/HUD/Right/PanelContainer/Deck" unique_id=1031502967]
+[node name="DeckLabel" type="RichTextLabel" parent="CanvasLayer/HUD/Left/PanelContainer/Deck" unique_id=1031502967]
 custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
 text = "DECK"
-
-[node name="BrickCard" type="PanelContainer" parent="CanvasLayer/HUD/Right/PanelContainer/Deck" unique_id=1726047639]
-layout_mode = 2
-script = ExtResource("2_t3g88")
-
-[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/HUD/Right/PanelContainer/Deck/BrickCard" unique_id=778256587]
-custom_minimum_size = Vector2(0, 40)
-layout_mode = 2
-theme_override_constants/margin_left = 5
-theme_override_constants/margin_top = 5
-theme_override_constants/margin_right = 5
-theme_override_constants/margin_bottom = 5
-
-[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/HUD/Right/PanelContainer/Deck/BrickCard/MarginContainer" unique_id=2132265366]
-layout_mode = 2
-size_flags_vertical = 3
-text = "brick()"
-vertical_alignment = 1
 
 [node name="Goal" type="Control" parent="CanvasLayer" unique_id=1652459492]
 custom_minimum_size = Vector2(0, 5)
@@ -187,12 +187,40 @@ grow_vertical = 2
 alignment = 2
 script = ExtResource("1_kc5bi")
 
-[node name="Brick" type="TextureRect" parent="CanvasLayer/Stack" unique_id=1151259540]
-custom_minimum_size = Vector2(0, 20)
+[node name="Brick" type="Control" parent="CanvasLayer/Stack" unique_id=1502365605]
+custom_minimum_size = Vector2(200, 40)
 layout_mode = 2
-texture = ExtResource("1_lska4")
-expand_mode = 1
 script = ExtResource("8_no0qy")
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Stack/Brick" unique_id=1151259540]
+custom_minimum_size = Vector2(200, 40)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_qtmlc")
+expand_mode = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Stack/Brick" unique_id=87958438]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/Stack/Brick/MarginContainer" unique_id=854560246]
+layout_mode = 2
+size_flags_vertical = 3
+text = "brick()"
+vertical_alignment = 1
 
 [node name="BackgroundColor" type="ColorRect" parent="CanvasLayer" unique_id=1427649110]
 visible = false

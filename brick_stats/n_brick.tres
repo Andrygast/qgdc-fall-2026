@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="BrickStat" format=3 uid="uid://bkb8e21aonvsh"]
+
+[ext_resource type="Script" uid="uid://c6k3b3gixb7dr" path="res://scripts/brick_stat.gd" id="1_v4eoc"]
+
+[resource]
+script = ExtResource("1_v4eoc")
+metadata/_custom_type_script = "uid://c6k3b3gixb7dr"

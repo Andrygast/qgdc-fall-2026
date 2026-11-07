@@ -1,6 +1,7 @@
 class_name Brick
-extends TextureRect
+extends Control
 
+@export var base_stat: BrickStat
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
