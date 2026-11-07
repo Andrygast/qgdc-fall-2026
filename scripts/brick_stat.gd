@@ -58,7 +58,7 @@ enum Rarity {
 # #turns, #effect
 @export var on_turn_wait: Array
 @export var on_round_end: Array
-@export var on_broken: Array
+@export var on_break: Array
 @export var on_charged: Array
 
 static func parse_rarity(rarity_str: String):
@@ -100,7 +100,7 @@ const ARGS = [
 	"on_brick_placed_above",
 	"on_turn_wait",
 	"on_round_end",
-	"on_broken",
+	"on_break",
 	"on_charged",
 ]
 
@@ -138,7 +138,7 @@ static func init(args: Dictionary) -> BrickStat:
 		args.get("on_brick_placed_above", []),
 		args.get("on_turn_wait", []),
 		args.get("on_round_end", []),
-		args.get("on_broken", []),
+		args.get("on_break", []),
 		args.get("on_charged", []),
 	)
 
@@ -150,7 +150,7 @@ func _init(p_name="brick", p_description="", p_height=0, p_rarity=Rarity.Common,
 		
 		p_on_round_start:Array = [], p_on_place:Array = [], p_on_stack_phase:Array = [], 
 		p_on_hand_phase:Array = [], p_on_brick_placed_above:Array = [], 
-		p_on_turn_wait:Array = [], p_on_round_end:Array = [], p_on_broken:Array = [], 
+		p_on_turn_wait:Array = [], p_on_round_end:Array = [], p_on_break:Array = [], 
 		p_on_charged:Array = []) -> void:
 	
 	name = p_name
@@ -181,5 +181,5 @@ func _init(p_name="brick", p_description="", p_height=0, p_rarity=Rarity.Common,
 	on_brick_placed_above = p_on_brick_placed_above
 	on_turn_wait = p_on_turn_wait
 	on_round_end = p_on_round_end
-	on_broken = p_on_broken
+	on_break = p_on_break
 	on_charged = p_on_charged
