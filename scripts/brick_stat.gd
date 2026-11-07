@@ -72,7 +72,43 @@ static func parse_rarity(rarity_str: String):
 			printerr("invalid rarity_str: ", rarity_str)
 			return Rarity.Common
 
+const ARGS = [
+	"name",
+	"description",
+	"height",
+	"rarity",
+	"min_height",
+	"max_height",
+	
+	"is_charged",
+	"is_charge_source",
+	"is_unbreakable",
+	"is_metal",
+	"is_natural",
+	"innate",
+	"plays_automatically",
+	"placed_at_bottom",
+	"no_draw",
+	"unplayable",
+	"is_immovable",
+	
+	"on_round_start",
+	"on_place",
+	"on_stack_phase",
+	"on_hand_phase",
+	
+	"on_brick_placed_above",
+	"on_turn_wait",
+	"on_round_end",
+	"on_broken",
+	"on_charged",
+]
+
 static func init(args: Dictionary) -> BrickStat:
+	for arg in args:
+		if arg not in ARGS:
+			printerr("%s has invalid init property %s" % [args["name"], arg])
+	
 	var temp: Array[String] = []
 	return BrickStat.new(
 		args.get("name", "brick"),
