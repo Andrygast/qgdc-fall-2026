@@ -1,14 +1,28 @@
 @tool
-@icon("res://assets/sprites/icon.svg")
+@icon("res://assets/sprites/brick-icon.svg")
 extends Resource
 class_name BrickStat
+
+enum Rarity {
+	Evil,
+	Common,
+	Uncommon,
+	Rare,
+	Legendary,
+}
 
 @export var name: String = "brick"
 @export var description: String = ""
 
 @export_category("Game Stats")
-@export var height: int = 1
+@export var height: int = 0
+@export var rarity: Rarity = Rarity.Common
 
+@export_category("Spawn Stats")
+@export var min_height: int = 1
+@export var max_height: int = 1
+
+@export_category("Flags")
 @export var is_charged: bool = false
 
 @export var is_charge_source: bool = false
@@ -24,16 +38,7 @@ class_name BrickStat
 @export var unplayable: bool = false
 
 @export var is_immovable: bool = false
-
-enum Rarity {
-	Evil,
-	Common,
-	Uncommon,
-	Rare,
-	Legendary,
-}
 	
-@export var rarity: Rarity = Rarity.Common 
 
 # GAME
 	# ROUND
@@ -44,93 +49,101 @@ enum Rarity {
 			# BRICK PLACED ABOVE (BOTTOM TO TOP)
 
 @export_category("Triggers")
-@export var round_start = [""]
-
-@export var place = [""]
-@export var stack_phase = [""]
-@export var hand_phase = [""]
+@export var on_round_start: Array
+@export var on_place: Array
+@export var on_stack_phase: Array
+@export var on_hand_phase: Array
 # #-brick-name, #relative position, #total_height_above, #-effect #brick-effect
-
-# balloon
-# ", height, , mul_height 0.5"
-@export var brick_placed_above = [""]
-
+@export var on_brick_placed_above: Array
 # #turns, #effect
-@export var turn_wait = []
+@export var on_turn_wait: Array
+@export var on_round_end: Array
+@export var on_broken: Array
+@export var on_charged: Array
 
-@export var round_end = [""]
+static func parse_rarity(rarity_str: String):
+	match rarity_str:
+		"evil": return Rarity.Evil
+		"common": return Rarity.Common
+		"uncommon": return Rarity.Uncommon
+		"rare": return Rarity.Rare
+		"legendary": return Rarity.Legendary
+		_:
+			printerr("invalid rarity_str: ", rarity_str)
+			return Rarity.Common
 
-@export var broken = [""]
-@export var charged = [""]
+static func init(args: Dictionary) -> BrickStat:
+	var temp: Array[String] = []
+	return BrickStat.new(
+		args.get("name", "brick"),
+		args.get("description", ""),
+		args.get("height", 0),
+		parse_rarity(args.get("rarity", "common")),
+		args.get("min_height", 1),
+		args.get("max_height", 1),
+		
+		args.get("is_charged", false),
+		args.get("is_charge_source", false),
+		args.get("is_unbreakable", false),
+		args.get("is_metal", false),
+		args.get("is_natural", false),
+		args.get("innate", false),
+		args.get("plays_automatically", false),
+		args.get("placed_at_bottom", false),
+		args.get("no_draw", false),
+		args.get("unplayable", false),
+		args.get("is_immovable", false),
+		
+		args.get("on_round_start", []),
+		args.get("on_place", []),
+		args.get("on_stack_phase", []),
+		args.get("on_hand_phase", []),
+		
+		args.get("on_brick_placed_above", []),
+		args.get("on_turn_wait", []),
+		args.get("on_round_end", []),
+		args.get("on_broken", []),
+		args.get("on_charged", []),
+	)
 
+func _init(p_name="brick", p_description="", p_height=0, p_rarity=Rarity.Common, p_min_height=1, p_max_height=1,
 
-'''
-NUMERICAL REFERENCES, +-#:
-	[ ] height
-	[ ] stack_height
-	[ ] stack_count
+		p_is_charged = false, p_is_charge_source = false, p_is_unbreakable = false, p_is_metal = false, 
+		p_is_natural = false, p_innate = false, p_plays_automatically = false, p_placed_at_bottom = false, 
+		p_no_draw = false, p_unplayable = false, p_is_immovable = false, 
+		
+		p_on_round_start:Array = [], p_on_place:Array = [], p_on_stack_phase:Array = [], 
+		p_on_hand_phase:Array = [], p_on_brick_placed_above:Array = [], 
+		p_on_turn_wait:Array = [], p_on_round_end:Array = [], p_on_broken:Array = [], 
+		p_on_charged:Array = []) -> void:
 	
-	[ ] evil_stack_count # for mastermind
-	
-	[ ] draw_height
-	[ ] draw_count
-	
-	[ ] money
-	
-	[ ] curr
-	[ ] top
-	[ ] bottom
-	
-	[ ] bricks_placed
-	
-	[ ] random_portal (excluding current position)
-'''
+	name = p_name
+	description = p_description
 
-'''
-STRING REFERENCES
-	[ ] random_brick
-	[ ] copy
-	[ ] mode_brick
-'''
+	rarity = p_rarity
+	height = p_height
 
-'''
-EFFECTS:
-	[ ] set height by #
-	[ ] mod money by #
-	[ ] mod height by #
-	[ ] mul height by #
-	[ ] break
-	[ ] break above by #
-	[ ] break below by #
-	[ ] charge by radius #
+	min_height = p_min_height
+	max_height = p_max_height
 	
-	[ ] jump to position #
+	is_charged = p_is_charged
+	is_charge_source = p_is_charge_source
+	is_unbreakable = p_is_unbreakable
+	is_metal = p_is_metal
+	is_natural = p_is_natural
+	innate = p_innate
+	plays_automatically = p_plays_automatically
+	placed_at_bottom = p_placed_at_bottom
+	no_draw = p_no_draw
+	unplayable = p_unplayable
+	is_immovable = p_is_immovable
 	
-	[ ] select # bricks from deck
-	[ ] break random brick in hand
-	[ ] break random brick in deck
-	[ ] remove random brick in deck
-	
-	[ ] +draw #
-	[ ] add to hand "id"
-	[ ] add to deck "id"
-	
-	[ ] play top of deck
-	
-	[ ] transform to "id"
-	
-	[ ] copy_all at #
-	[ ] copy_height at #
-	[ ] copy_ability at #
-	
-	[ ] toggle placed_at_bottom for everything in hand
-	[ ] revert placed_at_bottom for everything in hand
-	
-	[ ] factor_b
-	[ ] multiplier_b
-	[ ] shifter
-'''
-
-@export_category("Spawn Stats")
-@export var min_height: int = 1
-@export var max_height: int = 1
+	on_round_start = p_on_round_start
+	on_place = p_on_place
+	on_stack_phase = p_on_stack_phase
+	on_hand_phase = p_on_hand_phase
+	on_brick_placed_above = p_on_brick_placed_above
+	on_turn_wait = p_on_turn_wait
+	on_round_end = p_on_round_end
+	on_broken = p_on_broken
+	on_charged = p_on_charged

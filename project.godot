@@ -18,6 +18,7 @@ config/icon="res://assets/sprites/icon.svg"
 [autoload]
 
 Game="*uid://wb62n6b73y3w"
+BrickLibrary="*uid://b66va1rnlyvpi"
 
 [display]
 
