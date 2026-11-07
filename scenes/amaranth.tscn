@@ -2,12 +2,10 @@
 
 [ext_resource type="Script" uid="uid://dtcpcvqxsh71j" path="res://scripts/stack.gd" id="1_kc5bi"]
 [ext_resource type="Script" uid="uid://c20w6x5fwhagn" path="res://scripts/hand.gd" id="1_xnkhx"]
-[ext_resource type="Texture2D" uid="uid://v1ql8t02d3j5" path="res://assets/sprites/kenney_prototype-textures/PNG/Red/texture_09.png" id="2_qtmlc"]
-[ext_resource type="Resource" uid="uid://bkb8e21aonvsh" path="res://brick_stats/n_brick.tres" id="3_lqk6q"]
+[ext_resource type="PackedScene" uid="uid://cf50851oyxqs3" path="res://scenes/Brick.tscn" id="2_e2y1p"]
 [ext_resource type="Script" uid="uid://bksroxxwxffeo" path="res://scripts/brick_description.gd" id="3_qtmlc"]
 [ext_resource type="Script" uid="uid://bbfco17hhfxy6" path="res://scripts/deck.gd" id="4_lqk6q"]
 [ext_resource type="Script" uid="uid://3xubvohbiehj" path="res://scripts/goal_line.gd" id="5_ay3et"]
-[ext_resource type="Script" uid="uid://qep1j7herbbr" path="res://scripts/brick.gd" id="8_no0qy"]
 
 [node name="Amaranth" type="Node2D" unique_id=969222511]
 
@@ -45,41 +43,8 @@ custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
 text = "HAND"
 
-[node name="Brick" type="Control" parent="CanvasLayer/HUD/Right/PanelContainer/Hand" unique_id=1927858096]
-custom_minimum_size = Vector2(200, 40)
+[node name="Brick" parent="CanvasLayer/HUD/Right/PanelContainer/Hand" unique_id=224678843 instance=ExtResource("2_e2y1p")]
 layout_mode = 2
-script = ExtResource("8_no0qy")
-base_stat = ExtResource("3_lqk6q")
-
-[node name="TextureRect" type="TextureRect" parent="CanvasLayer/HUD/Right/PanelContainer/Hand/Brick" unique_id=649168518]
-custom_minimum_size = Vector2(200, 40)
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = ExtResource("2_qtmlc")
-expand_mode = 1
-
-[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/HUD/Right/PanelContainer/Hand/Brick" unique_id=1658674962]
-custom_minimum_size = Vector2(0, 40)
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/margin_left = 5
-theme_override_constants/margin_top = 5
-theme_override_constants/margin_right = 5
-theme_override_constants/margin_bottom = 5
-
-[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/HUD/Right/PanelContainer/Hand/Brick/MarginContainer" unique_id=1605697000]
-layout_mode = 2
-size_flags_vertical = 3
-text = "brick()"
-vertical_alignment = 1
 
 [node name="PanelContainer2" type="PanelContainer" parent="CanvasLayer/HUD/Right" unique_id=1666354945]
 layout_mode = 2
@@ -125,18 +90,23 @@ custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
 text = "DECK"
 
-[node name="Goal" type="Control" parent="CanvasLayer" unique_id=1652459492]
+[node name="Brick" parent="CanvasLayer/HUD/Left/PanelContainer/Deck" unique_id=2106514432 instance=ExtResource("2_e2y1p")]
+layout_mode = 2
+
+[node name="Goal" type="Control" parent="CanvasLayer/HUD" unique_id=1652459492]
 custom_minimum_size = Vector2(0, 5)
-layout_mode = 3
+layout_mode = 1
 anchors_preset = 14
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
+offset_top = -2.5
+offset_bottom = 2.5
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("5_ay3et")
 
-[node name="GoalText" type="RichTextLabel" parent="CanvasLayer/Goal" unique_id=1855003977]
+[node name="GoalText" type="RichTextLabel" parent="CanvasLayer/HUD/Goal" unique_id=1855003977]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -152,7 +122,7 @@ grow_vertical = 2
 text = "Goal"
 fit_content = true
 
-[node name="Panel" type="Panel" parent="CanvasLayer/Goal" unique_id=1249965625]
+[node name="Panel" type="Panel" parent="CanvasLayer/HUD/Goal" unique_id=1249965625]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -160,7 +130,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="GoalNumber" type="RichTextLabel" parent="CanvasLayer/Goal" unique_id=354129253]
+[node name="GoalNumber" type="RichTextLabel" parent="CanvasLayer/HUD/Goal" unique_id=354129253]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -176,51 +146,29 @@ grow_vertical = 2
 text = "8"
 fit_content = true
 
-[node name="Stack" type="VBoxContainer" parent="CanvasLayer" unique_id=1988383633]
+[node name="Container" type="Control" parent="CanvasLayer/HUD" unique_id=793255008]
+anchors_preset = 0
+offset_left = 710.0
+offset_right = 1210.0
+offset_bottom = 1080.0
+offset_transform_enabled = true
+
+[node name="Stack" type="VBoxContainer" parent="CanvasLayer/HUD" unique_id=1988383633]
 custom_minimum_size = Vector2(120, 0)
+layout_mode = 1
 anchors_preset = 13
 anchor_left = 0.5
 anchor_right = 0.5
 anchor_bottom = 1.0
+offset_left = -100.0
+offset_right = 100.0
 grow_horizontal = 2
 grow_vertical = 2
 alignment = 2
 script = ExtResource("1_kc5bi")
 
-[node name="Brick" type="Control" parent="CanvasLayer/Stack" unique_id=1502365605]
-custom_minimum_size = Vector2(200, 40)
+[node name="Brick" parent="CanvasLayer/HUD/Stack" unique_id=1722130425 instance=ExtResource("2_e2y1p")]
 layout_mode = 2
-script = ExtResource("8_no0qy")
-
-[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Stack/Brick" unique_id=1151259540]
-custom_minimum_size = Vector2(200, 40)
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = ExtResource("2_qtmlc")
-expand_mode = 1
-
-[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Stack/Brick" unique_id=87958438]
-custom_minimum_size = Vector2(0, 40)
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/margin_left = 5
-theme_override_constants/margin_top = 5
-theme_override_constants/margin_right = 5
-theme_override_constants/margin_bottom = 5
-
-[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/Stack/Brick/MarginContainer" unique_id=854560246]
-layout_mode = 2
-size_flags_vertical = 3
-text = "brick()"
-vertical_alignment = 1
 
 [node name="BackgroundColor" type="ColorRect" parent="CanvasLayer" unique_id=1427649110]
 visible = false
@@ -231,3 +179,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.14986669, 0.136, 0.2, 1)
+
+[connection signal="mouse_entered" from="CanvasLayer/HUD/Container" to="CanvasLayer/HUD/Stack" method="_on_container_mouse_entered"]
+[connection signal="mouse_exited" from="CanvasLayer/HUD/Container" to="CanvasLayer/HUD/Stack" method="_on_container_mouse_exited"]
