@@ -20,6 +20,7 @@ script = ExtResource("1_0fr63")
 base_stat = ExtResource("2_xufbn")
 
 [node name="CostContainer" type="PanelContainer" parent="." unique_id=930439009]
+visible = false
 layout_mode = 0
 offset_left = 5.0
 offset_top = -24.0
@@ -36,6 +37,7 @@ text = "$5"
 horizontal_alignment = 1
 
 [node name="RarityContainer" type="PanelContainer" parent="." unique_id=1417100011]
+visible = false
 layout_mode = 0
 offset_left = 58.0
 offset_top = -24.0
@@ -66,11 +68,10 @@ stretch_mode = 1
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=150403767]
 layout_mode = 1
-anchors_preset = 15
+anchors_preset = 10
 anchor_right = 1.0
-anchor_bottom = 1.0
+offset_bottom = 31.0
 grow_horizontal = 2
-grow_vertical = 2
 mouse_filter = 2
 theme_override_constants/margin_left = 5
 theme_override_constants/margin_top = 5

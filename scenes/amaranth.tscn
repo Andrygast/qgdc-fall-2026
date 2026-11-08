@@ -273,6 +273,7 @@ text = "8"
 fit_content = true
 
 [node name="Shop" parent="CanvasLayer/HUD" unique_id=495641264 instance=ExtResource("11_no0qy")]
+visible = false
 layout_mode = 0
 anchors_preset = 0
 anchor_right = 0.0

@@ -146,17 +146,17 @@ func end_round():
 func reset_deck():
 	# return all hand bricks to draw pile
 	for hand_brick in hand.bricklist:
-		hand_brick.parent_new(draw)
+		hand_brick.add_to(draw)
 		await get_tree().create_timer(0.1).timeout
 	
 	# return all stack items to draw pile
 	for stack_brick in stack.bricklist:
-		stack_brick.parent_new(draw)
+		stack_brick.add_to(draw)
 		await get_tree().create_timer(0.1).timeout
 	
 	# return all discard items to draw pile
 	for discard_brick in discard.bricklist:
-		discard_brick.parent_new(draw)
+		discard_brick.add_to(draw)
 		await get_tree().create_timer(0.1).timeout
 	
 func open_shop():

@@ -18,10 +18,18 @@ var mouse_offset := Vector2()
 
 func _ready() -> void:
 	if get_parent() is BrickContainer:
-		parent_new(get_parent() as BrickContainer)
+		add_to(get_parent() as BrickContainer)
 	
 	set_base_stat(base_stat)
 	#modulate = Color(randf_range(0, 1.0), randf_range(0, 1.0), randf_range(0, 1.0))
+
+func hide_tags():
+	$CostContainer.hide()
+	$RarityContainer.hide()
+
+func show_tags():
+	$CostContainer.show()
+	$RarityContainer.show()
 
 func set_base_stat(new_base: BrickStat):
 	base_stat = new_base
@@ -47,7 +55,7 @@ func charge():
 		EffectParser.parse_effect(self, charge_effect)
 
 func discard():
-	parent_new(Game.discard)
+	add_to(Game.discard)
 
 
 func _process(delta: float) -> void:
@@ -55,7 +63,7 @@ func _process(delta: float) -> void:
 		global_position = get_global_mouse_position() - mouse_offset
 
 
-func parent_new(new_container : BrickContainer):
+func add_to(new_container : BrickContainer):
 	if stored_container: stored_container.remove(self)
 	new_container.add(self)
 	stored_container = new_container
@@ -74,10 +82,9 @@ func _on_texture_button_button_up() -> void:
 		
 		if Game.hovered_brick_container:
 			if Game.hovered_brick_container != stored_container:
-				parent_new(Game.hovered_brick_container)
+				add_to(Game.hovered_brick_container)
 			elif Game.hovered_brick_container != Game.stack:
 				stored_container.bricklist.pop_at(stored_container.bricklist.find(self))
-				stored_container.bricklist.append(self)
 				stored_container.move_child(self, stored_container.bricklist.find(self))
 			else:
 				position = dragged_start_pos
