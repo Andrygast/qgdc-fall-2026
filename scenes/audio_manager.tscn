@@ -1,0 +1,114 @@
+[gd_scene format=3 uid="uid://14m1aah7tf13"]
+
+[ext_resource type="Script" uid="uid://c3ioiwdcc6q8f" path="res://scenes/audio_manager.gd" id="1_cuol6"]
+[ext_resource type="AudioStream" uid="uid://cm4nuwtlfi52s" path="res://assets/sounds/BrickBreak-01.wav" id="2_m1k83"]
+[ext_resource type="AudioStream" uid="uid://dy1wboiv5wmf1" path="res://assets/sounds/BrickBreak-02.wav" id="3_oummu"]
+[ext_resource type="AudioStream" uid="uid://mao2enx6uptw" path="res://assets/sounds/BrickBreak-03.wav" id="4_hssp1"]
+[ext_resource type="AudioStream" uid="uid://bp4niychsi14u" path="res://assets/sounds/BrickPlace-01.wav" id="5_8b11i"]
+[ext_resource type="AudioStream" uid="uid://bl5xqt7ligbwy" path="res://assets/sounds/BrickPlace-02.wav" id="6_u6qdm"]
+[ext_resource type="AudioStream" uid="uid://bnqatdsuk8lqe" path="res://assets/sounds/BrickPlace-03.wav" id="7_f6jxr"]
+[ext_resource type="AudioStream" uid="uid://cpvjoaea85w7y" path="res://assets/sounds/BrickPlace-04.wav" id="8_ovaav"]
+[ext_resource type="AudioStream" uid="uid://b16rpbcqe1k4a" path="res://assets/sounds/BrickPlace-05.wav" id="9_thanh"]
+[ext_resource type="AudioStream" uid="uid://ppulnocm5qtu" path="res://assets/sounds/BrickPlace-07.wav" id="10_nplbh"]
+[ext_resource type="AudioStream" uid="uid://b5wkivlefmoxc" path="res://assets/sounds/drawbrick.wav" id="11_24ib7"]
+[ext_resource type="AudioStream" uid="uid://d2vk7fs1e74nd" path="res://assets/sounds/night-vision-on.mp3" id="12_kr8a2"]
+[ext_resource type="AudioStream" uid="uid://c3pe18n7jy3if" path="res://assets/sounds/small-explosion.wav" id="13_2agnf"]
+[ext_resource type="AudioStream" uid="uid://gylmp3yanycd" path="res://assets/sounds/CreateBrick-01.wav" id="14_yt2vs"]
+[ext_resource type="AudioStream" uid="uid://dky5lth6j86pv" path="res://assets/sounds/CreateBrick-02.wav" id="15_2fqsb"]
+[ext_resource type="AudioStream" uid="uid://do4fddtsf3giy" path="res://assets/sounds/CreateBrick-03.wav" id="16_fcxyy"]
+[ext_resource type="AudioStream" uid="uid://calrmdecqr3lc" path="res://assets/sounds/MoneyDown.wav" id="17_1y43m"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_n5mnn"]
+random_pitch = 1.1892071
+random_volume_offset_db = 2.5
+streams_count = 3
+stream_0/stream = ExtResource("2_m1k83")
+stream_1/stream = ExtResource("3_oummu")
+stream_2/stream = ExtResource("4_hssp1")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_soken"]
+random_pitch = 1.1892071
+random_volume_offset_db = 1.2
+streams_count = 6
+stream_0/stream = ExtResource("5_8b11i")
+stream_1/stream = ExtResource("6_u6qdm")
+stream_2/stream = ExtResource("7_f6jxr")
+stream_3/stream = ExtResource("8_ovaav")
+stream_4/stream = ExtResource("9_thanh")
+stream_5/stream = ExtResource("10_nplbh")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_4k353"]
+random_pitch = 1.1892071
+random_volume_offset_db = 1.2
+streams_count = 1
+stream_0/stream = ExtResource("11_24ib7")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_8lv1m"]
+random_pitch = 1.3348398
+random_volume_offset_db = 1.2
+streams_count = 1
+stream_0/stream = ExtResource("12_kr8a2")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_isnia"]
+random_pitch = 1.1892071
+random_volume_offset_db = 0.8
+streams_count = 1
+stream_0/stream = ExtResource("13_2agnf")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_f8rqr"]
+random_pitch = 1.1892071
+random_volume_offset_db = 1.2
+streams_count = 3
+stream_0/stream = ExtResource("14_yt2vs")
+stream_1/stream = ExtResource("15_2fqsb")
+stream_2/stream = ExtResource("16_fcxyy")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_wrbyk"]
+random_pitch = 1.0594631
+random_volume_offset_db = 1.2
+streams_count = 1
+stream_0/stream = ExtResource("17_1y43m")
+
+[node name="AudioManager" type="Node" unique_id=735130270 node_paths=PackedStringArray("breakaudio", "placeaudio", "drawaudio", "chargeaudio", "explodeaudio", "createaudio", "buyaudio")]
+script = ExtResource("1_cuol6")
+breakaudio = NodePath("BreakBrick")
+placeaudio = NodePath("PlaceBrick")
+drawaudio = NodePath("DrawBrick")
+chargeaudio = NodePath("ChargeBrick")
+explodeaudio = NodePath("ExplodeBrick")
+createaudio = NodePath("CreateBrick")
+buyaudio = NodePath("BuyBrick")
+
+[node name="BreakBrick" type="AudioStreamPlayer" parent="." unique_id=1455521263]
+stream = SubResource("AudioStreamRandomizer_n5mnn")
+volume_db = 3.0
+pitch_scale = 0.95
+bus = &"SFX"
+
+[node name="PlaceBrick" type="AudioStreamPlayer" parent="." unique_id=1750942055]
+stream = SubResource("AudioStreamRandomizer_soken")
+volume_db = 10.0
+pitch_scale = 1.2
+bus = &"SFX"
+
+[node name="DrawBrick" type="AudioStreamPlayer" parent="." unique_id=1835510948]
+stream = SubResource("AudioStreamRandomizer_4k353")
+volume_db = 6.0
+bus = &"SFX"
+
+[node name="ChargeBrick" type="AudioStreamPlayer" parent="." unique_id=1006546396]
+stream = SubResource("AudioStreamRandomizer_8lv1m")
+bus = &"SFX"
+
+[node name="ExplodeBrick" type="AudioStreamPlayer" parent="." unique_id=1859397266]
+stream = SubResource("AudioStreamRandomizer_isnia")
+volume_db = -1.2
+pitch_scale = 0.9
+bus = &"SFX"
+
+[node name="CreateBrick" type="AudioStreamPlayer" parent="." unique_id=1614100141]
+stream = SubResource("AudioStreamRandomizer_f8rqr")
+bus = &"SFX"
+
+[node name="BuyBrick" type="AudioStreamPlayer" parent="." unique_id=951871684]
+stream = SubResource("AudioStreamRandomizer_wrbyk")

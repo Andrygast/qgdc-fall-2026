@@ -68,7 +68,7 @@ func undertop() -> Brick:
 
 func set_index(brick: Brick, index: int):
 	index = clampi(index, 0, len(bricklist)-1)
-	move_child(brick, index)
+	move_child(brick, len(bricklist)-1-index)
 	bricklist.pop_at(bricklist.find(brick))
 	bricklist.insert(index, brick)
 

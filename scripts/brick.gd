@@ -53,7 +53,6 @@ func show_tags():
 	$RarityContainer.show()
 
 func set_base_stat(new_base: BrickStat):
-	print("set_base_stat")
 	base_stat = new_base
 	
 	if curr_stat == base_stat:
@@ -64,7 +63,6 @@ func set_base_stat(new_base: BrickStat):
 		if %CostLabel: %CostLabel.text = str(base_stat.get_cost())
 		if %RarityLabel: %RarityLabel.text = BrickStat.Rarity.find_key(base_stat.rarity)
 		custom_minimum_size.y = Game.UNIT_SIZE * max(1, base_stat.height)
-		print(base_stat.height)
 		
 		$TextureButton.modulate = base_stat.color
 		$MarginContainer.modulate = base_stat.tcolor

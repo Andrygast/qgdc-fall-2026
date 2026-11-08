@@ -14,7 +14,7 @@ var endscreen : EndScreen
 var goal_line: GoalLine
 
 signal money_changed(new_money: int)
-var money: int = 1000000:
+var money: int = 0:
 	set(val):
 		var new_money = max(0, val)
 		if new_money != money:
@@ -28,7 +28,7 @@ var round_number: int = 0
 var winning_round: int = 15
 var turn_number: int = 0
 var game_started: bool = false
-var goal: int = 10
+var goal: int = 20
 var goal_progression: Array[int] = [0, 1, 2, 3, 3, 4, 4, 5, 5]
 
 const ROUND_END_MONEY: int = 4
@@ -88,10 +88,9 @@ func start_game():
 	three_brick.set_base_stat(n_brick.duplicate().set_height(3))
 	draw.add(three_brick.permanent())
 	
-	draw.add(BrickLibrary.generate_brick_from_name("battery_brick").permanent())
-	draw.add(BrickLibrary.generate_brick_from_name("greedy_brick").permanent())
-	draw.add(BrickLibrary.generate_brick_from_name("copper_brick").permanent())
-	draw.add(BrickLibrary.generate_brick_from_name("brick_phone").permanent())
+	draw.add(BrickLibrary.generate_brick_from_name("adder_brick").permanent())
+	draw.add(BrickLibrary.generate_brick_from_name("portal_brick").permanent())
+	draw.add(BrickLibrary.generate_brick_from_name("portal_brick").permanent())
 	
 	new_round()
 
@@ -363,6 +362,8 @@ func spawn_particle(type:String, text:String, position:Vector2):
 	var particle: Particle = PARTICLE.instantiate()
 	Game.hud.add_child(particle)
 	particle.set_text(text)
+	
+	Game.hud.screenshake(0.1)
 	
 	match type:
 		"height":

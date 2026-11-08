@@ -69,7 +69,7 @@ func parse_effect(brick: Brick, input: String):
 		"draw": #num
 			if Game.draw.length() > 0:
 				await Game.draw_brick()
-				await brick.spawn_particle("draw", "draw")
+				await brick.spawn_particle("draw", "draw x%s" % num_arg)
 			else:
 				await brick.spawn_particle("draw", "draw empty")
 		"seek": #num
@@ -173,10 +173,18 @@ func parse_effect(brick: Brick, input: String):
 			var index = Game.stack.bricklist.find(brick)
 			if len(Game.stack.bricklist) >= index + 1:
 				var brick_on_top: Brick = Game.stack.bricklist[index + 1]
-				var portal_indices = Game.stack.get_indices("portal")
+				
+				if brick_on_top.height > brick.height: return
+				
+				var portal_indices = Game.stack.get_indices("portal_brick")
+				if index != portal_indices[-1]: return
+				
 				portal_indices.erase(index)
+				
 				if len(portal_indices) > 0:
-					Game.stack.set_index(brick_on_top, portal_indices.pick_random())
+					var warp_index = portal_indices.pick_random()
+					Game.stack.set_index(brick_on_top, warp_index)
+					await brick_on_top.spawn_particle("portal", "warp " + str(warp_index))
 		
 		_:
 			printerr("unknown effect: ", effect)

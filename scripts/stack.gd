@@ -17,12 +17,15 @@ func add_height_buff(turns: int, height: int):
 		else:
 			height_buff.append(height)
 
+var PLACE_TRAUMA: float = 0.3
+
 func add(brick: Brick):
 	super.add(brick)
 	if not brick.curr_stat.placed_at_bottom and not next_placed_at_bottom: move_child(brick, 0)
 	next_placed_at_bottom = false
 	
 	Game.play_sound("place")
+	Game.hud.screenshake(PLACE_TRAUMA)
 	
 	if len(height_buff) > 0:
 		await get_tree().process_frame # wait one frame for the brick to go in the right place
@@ -59,7 +62,7 @@ func mode() -> String:
 	return most_common
 
 func get_indices(name: String) -> Array[int]:
-	var result = []
+	var result: Array[int] = []
 	for i in range(len(bricklist)):
 		if bricklist[i].curr_stat.name == name:
 			result.append(i)

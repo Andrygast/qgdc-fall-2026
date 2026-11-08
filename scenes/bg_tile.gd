@@ -10,7 +10,6 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	global_position.y = global_position.y + movedirc * delta
-	print(global_position)
 
 func generate_move():
 	velocity = randf_range(150.0, 500.0)

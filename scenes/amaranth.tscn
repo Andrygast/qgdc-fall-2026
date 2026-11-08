@@ -12,24 +12,9 @@
 [ext_resource type="Script" uid="uid://bfxpffcyq0nte" path="res://scripts/discard.gd" id="6_qtmlc"]
 [ext_resource type="PackedScene" uid="uid://1co0rbfklnat" path="res://scenes/shop.tscn" id="11_no0qy"]
 [ext_resource type="PackedScene" uid="uid://qtsoehmbpnka" path="res://scenes/end_screen.tscn" id="12_2j0xv"]
-[ext_resource type="AudioStream" uid="uid://cm4nuwtlfi52s" path="res://assets/sounds/BrickBreak-01.wav" id="12_t5txy"]
-[ext_resource type="Script" uid="uid://c3ioiwdcc6q8f" path="res://scenes/audio_manager.gd" id="12_wrbyk"]
 [ext_resource type="PackedScene" uid="uid://mysi7ovfohwx" path="res://scenes/BGTile.tscn" id="13_m31wb"]
-[ext_resource type="AudioStream" uid="uid://dy1wboiv5wmf1" path="res://assets/sounds/BrickBreak-02.wav" id="13_wrbyk"]
-[ext_resource type="AudioStream" uid="uid://mao2enx6uptw" path="res://assets/sounds/BrickBreak-03.wav" id="14_t5bac"]
-[ext_resource type="AudioStream" uid="uid://bp4niychsi14u" path="res://assets/sounds/BrickPlace-01.wav" id="15_2j0xv"]
-[ext_resource type="AudioStream" uid="uid://bl5xqt7ligbwy" path="res://assets/sounds/BrickPlace-02.wav" id="16_m31wb"]
-[ext_resource type="AudioStream" uid="uid://bnqatdsuk8lqe" path="res://assets/sounds/BrickPlace-03.wav" id="17_leka0"]
-[ext_resource type="AudioStream" uid="uid://cpvjoaea85w7y" path="res://assets/sounds/BrickPlace-04.wav" id="18_hpvc8"]
-[ext_resource type="AudioStream" uid="uid://b16rpbcqe1k4a" path="res://assets/sounds/BrickPlace-05.wav" id="19_0me45"]
-[ext_resource type="AudioStream" uid="uid://ppulnocm5qtu" path="res://assets/sounds/BrickPlace-07.wav" id="20_7w3kn"]
-[ext_resource type="AudioStream" uid="uid://b5wkivlefmoxc" path="res://assets/sounds/drawbrick.wav" id="21_dxc0j"]
-[ext_resource type="AudioStream" uid="uid://d2vk7fs1e74nd" path="res://assets/sounds/night-vision-on.mp3" id="22_t442j"]
-[ext_resource type="AudioStream" uid="uid://c3pe18n7jy3if" path="res://assets/sounds/small-explosion.wav" id="23_grw6w"]
-[ext_resource type="AudioStream" uid="uid://gylmp3yanycd" path="res://assets/sounds/CreateBrick-01.wav" id="24_pe818"]
-[ext_resource type="AudioStream" uid="uid://dky5lth6j86pv" path="res://assets/sounds/CreateBrick-02.wav" id="25_ucqgo"]
-[ext_resource type="AudioStream" uid="uid://do4fddtsf3giy" path="res://assets/sounds/CreateBrick-03.wav" id="26_r8onc"]
-[ext_resource type="AudioStream" uid="uid://calrmdecqr3lc" path="res://assets/sounds/MoneyDown.wav" id="28_t5bac"]
+[ext_resource type="PackedScene" uid="uid://14m1aah7tf13" path="res://scenes/audio_manager.tscn" id="14_5ellm"]
+[ext_resource type="Shader" uid="uid://d00tmhhbt3unn" path="res://scenes/crt.gdshader" id="14_jgykd"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kyol5"]
 bg_color = Color(0, 0, 0, 0.7058824)
@@ -45,72 +30,49 @@ bg_color = Color(0.21176471, 1, 0.91764706, 1)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lrya8"]
 bg_color = Color(1, 1, 1, 1)
 
-[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_n5mnn"]
-random_pitch = 1.1892071
-random_volume_offset_db = 2.5
-streams_count = 3
-stream_0/stream = ExtResource("12_t5txy")
-stream_1/stream = ExtResource("13_wrbyk")
-stream_2/stream = ExtResource("14_t5bac")
+[sub_resource type="ViewportTexture" id="ViewportTexture_wda14"]
+viewport_path = NodePath("CanvasLayer/SubViewportContainer/SubViewport")
 
-[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_soken"]
-random_pitch = 1.1892071
-random_volume_offset_db = 1.2
-streams_count = 6
-stream_0/stream = ExtResource("15_2j0xv")
-stream_1/stream = ExtResource("16_m31wb")
-stream_2/stream = ExtResource("17_leka0")
-stream_3/stream = ExtResource("18_hpvc8")
-stream_4/stream = ExtResource("19_0me45")
-stream_5/stream = ExtResource("20_7w3kn")
-
-[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_4k353"]
-random_pitch = 1.1892071
-random_volume_offset_db = 1.2
-streams_count = 1
-stream_0/stream = ExtResource("21_dxc0j")
-
-[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_8lv1m"]
-random_pitch = 1.3348398
-random_volume_offset_db = 1.2
-streams_count = 1
-stream_0/stream = ExtResource("22_t442j")
-
-[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_isnia"]
-random_pitch = 1.1892071
-random_volume_offset_db = 0.8
-streams_count = 1
-stream_0/stream = ExtResource("23_grw6w")
-
-[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_f8rqr"]
-random_pitch = 1.1892071
-random_volume_offset_db = 1.2
-streams_count = 3
-stream_0/stream = ExtResource("24_pe818")
-stream_1/stream = ExtResource("25_ucqgo")
-stream_2/stream = ExtResource("26_r8onc")
-
-[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_wrbyk"]
-random_pitch = 1.0594631
-random_volume_offset_db = 1.2
-streams_count = 1
-stream_0/stream = ExtResource("28_t5bac")
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wda14"]
+resource_local_to_scene = true
+shader = ExtResource("14_jgykd")
+shader_parameter/tex = SubResource("ViewportTexture_wda14")
+shader_parameter/mask_type = 1
+shader_parameter/curve = 0.0400000019
+shader_parameter/sharpness = 0.6666667
+shader_parameter/color_offset = 0.0
+shader_parameter/mask_brightness = 1.0
+shader_parameter/scanline_brightness = 1.0
+shader_parameter/min_scanline_thickness = 0.900000030875
+shader_parameter/aspect = 0.75
+shader_parameter/wobble_strength = 0.0
 
 [node name="Amaranth" type="Node2D" unique_id=969222511]
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1244215122]
 
-[node name="Discard" type="VBoxContainer" parent="CanvasLayer" unique_id=978221796]
+[node name="SubViewportContainer" type="SubViewportContainer" parent="CanvasLayer" unique_id=1639259716]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="SubViewport" type="SubViewport" parent="CanvasLayer/SubViewportContainer" unique_id=170164362]
+handle_input_locally = false
+gui_snap_controls_to_pixels = false
+size = Vector2i(1920, 1080)
+render_target_update_mode = 4
+
+[node name="Discard" type="VBoxContainer" parent="CanvasLayer/SubViewportContainer/SubViewport" unique_id=978221796]
 anchors_preset = 9
 anchor_bottom = 1.0
 offset_left = -296.0
 offset_right = -96.0
+offset_bottom = 44.0
 grow_vertical = 2
 
-[node name="PanelContainer2" type="PanelContainer" parent="CanvasLayer/Discard" unique_id=1419638377]
+[node name="PanelContainer2" type="PanelContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/Discard" unique_id=1419638377]
 layout_mode = 2
 
-[node name="DiscardLabel" type="RichTextLabel" parent="CanvasLayer/Discard/PanelContainer2" unique_id=2123508058 node_paths=PackedStringArray("container")]
+[node name="DiscardLabel" type="RichTextLabel" parent="CanvasLayer/SubViewportContainer/SubViewport/Discard/PanelContainer2" unique_id=2123508058 node_paths=PackedStringArray("container")]
 custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
 text = "DISCARD
@@ -121,15 +83,15 @@ script = ExtResource("4_a3iyl")
 format_text = "DISCARD: {length}"
 container = NodePath("../../PanelContainer/Discard")
 
-[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/Discard" unique_id=810661136]
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/Discard" unique_id=810661136]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Discard" type="VBoxContainer" parent="CanvasLayer/Discard/PanelContainer" unique_id=1148154139]
+[node name="Discard" type="VBoxContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/Discard/PanelContainer" unique_id=1148154139]
 layout_mode = 2
 script = ExtResource("6_qtmlc")
 
-[node name="HUD" type="Control" parent="CanvasLayer" unique_id=465704874]
+[node name="HUD" type="Control" parent="CanvasLayer/SubViewportContainer/SubViewport" unique_id=465704874]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -140,25 +102,25 @@ script = ExtResource("1_lqk6q")
 max_shake = 20.0
 max_rotation = 5.0
 
-[node name="PanelContainer" type="VBoxContainer" parent="CanvasLayer/HUD" unique_id=1393381797]
+[node name="PanelContainer" type="VBoxContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/HUD" unique_id=1393381797]
 z_index = 1
 layout_mode = 1
 offset_left = 250.0
 offset_right = 450.0
 offset_bottom = 158.0
 
-[node name="PanelContainer5" type="PanelContainer" parent="CanvasLayer/HUD/PanelContainer" unique_id=2002911892]
+[node name="PanelContainer5" type="PanelContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/HUD/PanelContainer" unique_id=2002911892]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_kyol5")
 
-[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/HUD/PanelContainer/PanelContainer5" unique_id=610263416]
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/HUD/PanelContainer/PanelContainer5" unique_id=610263416]
 layout_mode = 2
 theme_override_constants/margin_left = 16
 theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 
-[node name="RoundLabel" type="RichTextLabel" parent="CanvasLayer/HUD/PanelContainer/PanelContainer5/MarginContainer" unique_id=1455112563]
+[node name="RoundLabel" type="RichTextLabel" parent="CanvasLayer/SubViewportContainer/SubViewport/HUD/PanelContainer/PanelContainer5/MarginContainer" unique_id=1455112563]
 modulate = Color(0.21176471, 1, 0.91764706, 1)
 layout_mode = 2
 theme_override_font_sizes/normal_font_size = 32
@@ -168,18 +130,18 @@ scroll_active = false
 autowrap_mode = 0
 script = ExtResource("5_no0qy")
 
-[node name="PanelContainer4" type="PanelContainer" parent="CanvasLayer/HUD/PanelContainer" unique_id=1656242770]
+[node name="PanelContainer4" type="PanelContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/HUD/PanelContainer" unique_id=1656242770]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_kyol5")
 
-[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/HUD/PanelContainer/PanelContainer4" unique_id=884597387]
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/HUD/PanelContainer/PanelContainer4" unique_id=884597387]
 layout_mode = 2
 theme_override_constants/margin_left = 16
 theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 
-[node name="MoneyLabel" type="RichTextLabel" parent="CanvasLayer/HUD/PanelContainer/PanelContainer4/MarginContainer" unique_id=191711557]
+[node name="MoneyLabel" type="RichTextLabel" parent="CanvasLayer/SubViewportContainer/SubViewport/HUD/PanelContainer/PanelContainer4/MarginContainer" unique_id=191711557]
 modulate = Color(0.72156864, 0.5254902, 0.043137256, 1)
 layout_mode = 2
 theme_override_font_sizes/normal_font_size = 32
@@ -188,23 +150,23 @@ fit_content = true
 scroll_active = false
 script = ExtResource("5_qtmlc")
 
-[node name="DrawArea" type="Control" parent="CanvasLayer/HUD" unique_id=196082522]
+[node name="DrawArea" type="Control" parent="CanvasLayer/SubViewportContainer/SubViewport/HUD" unique_id=196082522]
 anchors_preset = 0
 offset_right = 300.0
 offset_bottom = 1080.0
 
-[node name="Left" type="VBoxContainer" parent="CanvasLayer/HUD" unique_id=286499755]
+[node name="Left" type="VBoxContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/HUD" unique_id=286499755]
 layout_mode = 1
 anchors_preset = 9
 anchor_bottom = 1.0
 offset_right = 256.0
 grow_vertical = 2
 
-[node name="PanelContainer2" type="PanelContainer" parent="CanvasLayer/HUD/Left" unique_id=1232693185]
+[node name="PanelContainer2" type="PanelContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/HUD/Left" unique_id=1232693185]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_kyol5")
 
-[node name="DrawLabel" type="RichTextLabel" parent="CanvasLayer/HUD/Left/PanelContainer2" unique_id=1031502967 node_paths=PackedStringArray("container")]
+[node name="DrawLabel" type="RichTextLabel" parent="CanvasLayer/SubViewportContainer/SubViewport/HUD/Left/PanelContainer2" unique_id=1031502967 node_paths=PackedStringArray("container")]
 custom_minimum_size = Vector2(0, 77)
 layout_mode = 2
 theme_override_font_sizes/normal_font_size = 40
@@ -217,16 +179,16 @@ script = ExtResource("4_a3iyl")
 format_text = "DRAW: {length}"
 container = NodePath("../../DrawContainer/ScrollContainer/Draw")
 
-[node name="DrawContainer" type="PanelContainer" parent="CanvasLayer/HUD/Left" unique_id=1996663384]
+[node name="DrawContainer" type="PanelContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/HUD/Left" unique_id=1996663384]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_kyol5")
 
-[node name="ScrollContainer" type="ScrollContainer" parent="CanvasLayer/HUD/Left/DrawContainer" unique_id=731665299]
+[node name="ScrollContainer" type="ScrollContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/HUD/Left/DrawContainer" unique_id=731665299]
 clip_contents = false
 layout_mode = 2
 
-[node name="Draw" type="VBoxContainer" parent="CanvasLayer/HUD/Left/DrawContainer/ScrollContainer" unique_id=1824514249 node_paths=PackedStringArray("area")]
+[node name="Draw" type="VBoxContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/HUD/Left/DrawContainer/ScrollContainer" unique_id=1824514249 node_paths=PackedStringArray("area")]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -235,13 +197,13 @@ theme_override_constants/separation = 16
 script = ExtResource("4_lqk6q")
 area = NodePath("../../../../DrawArea")
 
-[node name="HandArea" type="Control" parent="CanvasLayer/HUD" unique_id=827594126]
+[node name="HandArea" type="Control" parent="CanvasLayer/SubViewportContainer/SubViewport/HUD" unique_id=827594126]
 anchors_preset = 0
 offset_left = 1620.0
 offset_right = 1920.0
 offset_bottom = 1080.0
 
-[node name="Right" type="VBoxContainer" parent="CanvasLayer/HUD" unique_id=1720231096]
+[node name="Right" type="VBoxContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/HUD" unique_id=1720231096]
 custom_minimum_size = Vector2(256, 0)
 layout_mode = 1
 anchors_preset = 11
@@ -252,11 +214,11 @@ offset_left = -200.0
 grow_horizontal = 0
 grow_vertical = 2
 
-[node name="PanelContainer3" type="PanelContainer" parent="CanvasLayer/HUD/Right" unique_id=112088042]
+[node name="PanelContainer3" type="PanelContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/HUD/Right" unique_id=112088042]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_kyol5")
 
-[node name="HandLabel" type="RichTextLabel" parent="CanvasLayer/HUD/Right/PanelContainer3" unique_id=1854177227 node_paths=PackedStringArray("container")]
+[node name="HandLabel" type="RichTextLabel" parent="CanvasLayer/SubViewportContainer/SubViewport/HUD/Right/PanelContainer3" unique_id=1854177227 node_paths=PackedStringArray("container")]
 custom_minimum_size = Vector2(0, 77)
 layout_mode = 2
 theme_override_font_sizes/normal_font_size = 40
@@ -268,37 +230,37 @@ script = ExtResource("4_a3iyl")
 format_text = "HAND: {length}"
 container = NodePath("../../HandContainer/Hand")
 
-[node name="HandContainer" type="PanelContainer" parent="CanvasLayer/HUD/Right" unique_id=1866825841]
+[node name="HandContainer" type="PanelContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/HUD/Right" unique_id=1866825841]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_kyol5")
 
-[node name="Hand" type="VBoxContainer" parent="CanvasLayer/HUD/Right/HandContainer" unique_id=1266319240 node_paths=PackedStringArray("area")]
+[node name="Hand" type="VBoxContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/HUD/Right/HandContainer" unique_id=1266319240 node_paths=PackedStringArray("area")]
 layout_mode = 2
 theme_override_constants/separation = 16
 script = ExtResource("1_xnkhx")
 area = NodePath("../../../HandArea")
 
-[node name="PanelContainer2" type="PanelContainer" parent="CanvasLayer/HUD/Right" unique_id=1666354945]
+[node name="PanelContainer2" type="PanelContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/HUD/Right" unique_id=1666354945]
 custom_minimum_size = Vector2(0, 300)
 layout_mode = 2
 theme = SubResource("Theme_fp2qn")
 theme_override_styles/panel = SubResource("StyleBoxFlat_wrbyk")
 
-[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/HUD/Right/PanelContainer2" unique_id=453620069]
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/HUD/Right/PanelContainer2" unique_id=453620069]
 layout_mode = 2
 theme_override_constants/margin_left = 5
 theme_override_constants/margin_top = 5
 theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 5
 
-[node name="BrickDescription" type="VBoxContainer" parent="CanvasLayer/HUD/Right/PanelContainer2/MarginContainer" unique_id=386293408 node_paths=PackedStringArray("namebox", "descbox")]
+[node name="BrickDescription" type="VBoxContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/HUD/Right/PanelContainer2/MarginContainer" unique_id=386293408 node_paths=PackedStringArray("namebox", "descbox")]
 layout_mode = 2
 script = ExtResource("3_qtmlc")
 namebox = NodePath("Name")
 descbox = NodePath("Description")
 
-[node name="Name" type="RichTextLabel" parent="CanvasLayer/HUD/Right/PanelContainer2/MarginContainer/BrickDescription" unique_id=1308647281]
+[node name="Name" type="RichTextLabel" parent="CanvasLayer/SubViewportContainer/SubViewport/HUD/Right/PanelContainer2/MarginContainer/BrickDescription" unique_id=1308647281]
 custom_minimum_size = Vector2(0, 40)
 clip_contents = false
 layout_mode = 2
@@ -307,7 +269,7 @@ bbcode_enabled = true
 text = "Name"
 fit_content = true
 
-[node name="Description" type="RichTextLabel" parent="CanvasLayer/HUD/Right/PanelContainer2/MarginContainer/BrickDescription" unique_id=2066972108]
+[node name="Description" type="RichTextLabel" parent="CanvasLayer/SubViewportContainer/SubViewport/HUD/Right/PanelContainer2/MarginContainer/BrickDescription" unique_id=2066972108]
 clip_contents = false
 layout_mode = 2
 theme_override_font_sizes/normal_font_size = 24
@@ -316,13 +278,13 @@ text = "afdajfalkjdflaklfjklajljldfjakldfjakfdjklafjdlakjfjdklafjadsklfjladsklfj
 fit_content = true
 vertical_alignment = 3
 
-[node name="StackArea" type="Control" parent="CanvasLayer/HUD" unique_id=1241480279]
+[node name="StackArea" type="Control" parent="CanvasLayer/SubViewportContainer/SubViewport/HUD" unique_id=1241480279]
 anchors_preset = 0
 offset_left = 300.0
 offset_right = 1620.0
 offset_bottom = 1080.0
 
-[node name="Stack" type="VBoxContainer" parent="CanvasLayer/HUD" unique_id=1988383633 node_paths=PackedStringArray("area")]
+[node name="Stack" type="VBoxContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/HUD" unique_id=1988383633 node_paths=PackedStringArray("area")]
 custom_minimum_size = Vector2(120, 0)
 layout_mode = 1
 anchors_preset = -1
@@ -343,7 +305,7 @@ alignment = 2
 script = ExtResource("1_kc5bi")
 area = NodePath("../StackArea")
 
-[node name="RTB button" type="Button" parent="CanvasLayer/HUD" unique_id=1716445749]
+[node name="RTB button" type="Button" parent="CanvasLayer/SubViewportContainer/SubViewport/HUD" unique_id=1716445749]
 layout_mode = 0
 offset_left = 1535.0
 offset_top = 890.0
@@ -353,7 +315,7 @@ theme_override_font_sizes/font_size = 24
 text = "Return to bottom"
 autowrap_mode = 3
 
-[node name="Goal" type="Control" parent="CanvasLayer/HUD" unique_id=1652459492]
+[node name="Goal" type="Control" parent="CanvasLayer/SubViewportContainer/SubViewport/HUD" unique_id=1652459492]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 5)
 layout_mode = 1
@@ -369,7 +331,7 @@ pivot_offset_ratio = Vector2(0.39, 0)
 mouse_filter = 2
 script = ExtResource("5_ay3et")
 
-[node name="GoalText" type="RichTextLabel" parent="CanvasLayer/HUD/Goal" unique_id=1855003977]
+[node name="GoalText" type="RichTextLabel" parent="CanvasLayer/SubViewportContainer/SubViewport/HUD/Goal" unique_id=1855003977]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -389,7 +351,7 @@ fit_content = true
 autowrap_mode = 0
 horizontal_alignment = 2
 
-[node name="ProfitText" type="RichTextLabel" parent="CanvasLayer/HUD/Goal" unique_id=495775800]
+[node name="ProfitText" type="RichTextLabel" parent="CanvasLayer/SubViewportContainer/SubViewport/HUD/Goal" unique_id=495775800]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -410,7 +372,7 @@ fit_content = true
 autowrap_mode = 0
 horizontal_alignment = 2
 
-[node name="Panel" type="Panel" parent="CanvasLayer/HUD/Goal" unique_id=1249965625]
+[node name="Panel" type="Panel" parent="CanvasLayer/SubViewportContainer/SubViewport/HUD/Goal" unique_id=1249965625]
 custom_maximum_size = Vector2(-1, 4)
 layout_mode = 1
 anchors_preset = 15
@@ -424,7 +386,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_lqk6q")
 
-[node name="Stacknumber" type="RichTextLabel" parent="CanvasLayer/HUD/Goal" unique_id=354129253]
+[node name="Stacknumber" type="RichTextLabel" parent="CanvasLayer/SubViewportContainer/SubViewport/HUD/Goal" unique_id=354129253]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -441,7 +403,7 @@ theme_override_font_sizes/normal_font_size = 32
 text = "8"
 fit_content = true
 
-[node name="Shop" parent="CanvasLayer/HUD" unique_id=495641264 instance=ExtResource("11_no0qy")]
+[node name="Shop" parent="CanvasLayer/SubViewportContainer/SubViewport/HUD" unique_id=495641264 instance=ExtResource("11_no0qy")]
 visible = false
 layout_mode = 0
 anchors_preset = 0
@@ -454,7 +416,7 @@ offset_bottom = 963.0
 grow_horizontal = 1
 grow_vertical = 1
 
-[node name="Ground" type="Panel" parent="CanvasLayer/HUD" unique_id=2102195267]
+[node name="Ground" type="Panel" parent="CanvasLayer/SubViewportContainer/SubViewport/HUD" unique_id=2102195267]
 z_index = -1
 layout_mode = 1
 anchors_preset = 7
@@ -469,7 +431,7 @@ grow_horizontal = 2
 grow_vertical = 0
 theme_override_styles/panel = SubResource("StyleBoxFlat_lrya8")
 
-[node name="Label" type="Label" parent="CanvasLayer/HUD/Ground" unique_id=2009034623]
+[node name="Label" type="Label" parent="CanvasLayer/SubViewportContainer/SubViewport/HUD/Ground" unique_id=2009034623]
 modulate = Color(0, 0, 0, 1)
 layout_mode = 1
 anchors_preset = 7
@@ -485,16 +447,47 @@ grow_vertical = 0
 theme_override_font_sizes/font_size = 24
 text = "Drag bricks here from the hand to play them"
 
-[node name="Control" parent="CanvasLayer/HUD" unique_id=2104509931 instance=ExtResource("13_m31wb")]
+[node name="Control" parent="CanvasLayer/SubViewportContainer/SubViewport/HUD" unique_id=2104509931 instance=ExtResource("13_m31wb")]
 layout_mode = 1
 offset_left = 882.0
 offset_top = -350.0
 offset_right = 982.0
 offset_bottom = -250.0
 
-[node name="BackgroundColor" type="ColorRect" parent="CanvasLayer/HUD" unique_id=1427649110]
-z_index = -5
+[node name="Control2" parent="CanvasLayer/SubViewportContainer/SubViewport/HUD" unique_id=580987914 instance=ExtResource("13_m31wb")]
 layout_mode = 1
+offset_left = 92.0
+offset_top = -536.0
+offset_right = 192.0
+offset_bottom = -436.0
+
+[node name="Control3" parent="CanvasLayer/SubViewportContainer/SubViewport/HUD" unique_id=601058457 instance=ExtResource("13_m31wb")]
+layout_mode = 1
+offset_left = 128.0
+offset_top = -726.0
+offset_right = 228.0
+offset_bottom = -626.0
+
+[node name="Control4" parent="CanvasLayer/SubViewportContainer/SubViewport/HUD" unique_id=1522229488 instance=ExtResource("13_m31wb")]
+layout_mode = 0
+offset_left = 734.0
+offset_top = -572.0
+offset_right = 834.0
+offset_bottom = -472.0
+
+[node name="Control5" parent="CanvasLayer/SubViewportContainer/SubViewport/HUD" unique_id=1476233680 instance=ExtResource("13_m31wb")]
+layout_mode = 0
+offset_left = 1356.0
+offset_top = -476.0
+offset_right = 1456.0
+offset_bottom = -376.0
+
+[node name="End Screen" parent="CanvasLayer/SubViewportContainer/SubViewport" unique_id=1317142340 instance=ExtResource("12_2j0xv")]
+visible = false
+z_index = 3
+
+[node name="BackgroundColor" type="ColorRect" parent="CanvasLayer/SubViewportContainer/SubViewport" unique_id=1427649110]
+z_index = -5
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -503,80 +496,16 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
-[node name="Control2" parent="CanvasLayer/HUD" unique_id=580987914 instance=ExtResource("13_m31wb")]
-layout_mode = 1
-offset_left = 92.0
-offset_top = -536.0
-offset_right = 192.0
-offset_bottom = -436.0
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=111189001]
+z_index = 5
+material = SubResource("ShaderMaterial_wda14")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
-[node name="Control3" parent="CanvasLayer/HUD" unique_id=601058457 instance=ExtResource("13_m31wb")]
-layout_mode = 1
-offset_left = 128.0
-offset_top = -726.0
-offset_right = 228.0
-offset_bottom = -626.0
+[node name="AudioManager" parent="." unique_id=735130270 instance=ExtResource("14_5ellm")]
 
-[node name="Control4" parent="CanvasLayer/HUD" unique_id=1522229488 instance=ExtResource("13_m31wb")]
-layout_mode = 0
-offset_left = 734.0
-offset_top = -572.0
-offset_right = 834.0
-offset_bottom = -472.0
-
-[node name="Control5" parent="CanvasLayer/HUD" unique_id=1476233680 instance=ExtResource("13_m31wb")]
-layout_mode = 0
-offset_left = 1356.0
-offset_top = -476.0
-offset_right = 1456.0
-offset_bottom = -376.0
-
-[node name="End Screen" parent="CanvasLayer" unique_id=1317142340 instance=ExtResource("12_2j0xv")]
-visible = false
-z_index = 3
-
-[node name="AudioManager" type="Node" parent="." unique_id=623954672 node_paths=PackedStringArray("breakaudio", "placeaudio", "drawaudio", "chargeaudio", "explodeaudio", "createaudio", "buyaudio")]
-script = ExtResource("12_wrbyk")
-breakaudio = NodePath("BreakBrick")
-placeaudio = NodePath("PlaceBrick")
-drawaudio = NodePath("DrawBrick")
-chargeaudio = NodePath("ChargeBrick")
-explodeaudio = NodePath("ExplodeBrick")
-createaudio = NodePath("CreateBrick")
-buyaudio = NodePath("BuyBrick")
-
-[node name="BreakBrick" type="AudioStreamPlayer" parent="AudioManager" unique_id=909783739]
-stream = SubResource("AudioStreamRandomizer_n5mnn")
-volume_db = 3.0
-pitch_scale = 0.95
-bus = &"SFX"
-
-[node name="PlaceBrick" type="AudioStreamPlayer" parent="AudioManager" unique_id=1708773553]
-stream = SubResource("AudioStreamRandomizer_soken")
-volume_db = 10.0
-pitch_scale = 1.2
-bus = &"SFX"
-
-[node name="DrawBrick" type="AudioStreamPlayer" parent="AudioManager" unique_id=1363924961]
-stream = SubResource("AudioStreamRandomizer_4k353")
-volume_db = 6.0
-bus = &"SFX"
-
-[node name="ChargeBrick" type="AudioStreamPlayer" parent="AudioManager" unique_id=1034044213]
-stream = SubResource("AudioStreamRandomizer_8lv1m")
-bus = &"SFX"
-
-[node name="ExplodeBrick" type="AudioStreamPlayer" parent="AudioManager" unique_id=1377724296]
-stream = SubResource("AudioStreamRandomizer_isnia")
-volume_db = -1.2
-pitch_scale = 0.9
-bus = &"SFX"
-
-[node name="CreateBrick" type="AudioStreamPlayer" parent="AudioManager" unique_id=286231708]
-stream = SubResource("AudioStreamRandomizer_f8rqr")
-bus = &"SFX"
-
-[node name="BuyBrick" type="AudioStreamPlayer" parent="AudioManager" unique_id=1173375075]
-stream = SubResource("AudioStreamRandomizer_wrbyk")
-
-[connection signal="pressed" from="CanvasLayer/HUD/RTB button" to="CanvasLayer/HUD/Stack" method="_on_rtb_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/SubViewportContainer/SubViewport/HUD/RTB button" to="CanvasLayer/SubViewportContainer/SubViewport/HUD/Stack" method="_on_rtb_button_pressed"]
