@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://c6g40ahjix7o1"]
+
+[ext_resource type="Texture2D" uid="uid://cxs3oop1xpqi0" path="res://assets/sprites/whtie_stauq.png" id="1_y25om"]
+[ext_resource type="Script" uid="uid://bpjp7rlfrn76c" path="res://scenes/particle.gd" id="2_677d1"]
+
+[node name="Particle" type="Control" unique_id=170546906]
+self_modulate = Color(1, 0, 0, 1)
+layout_mode = 3
+anchor_right = 0.033
+anchor_bottom = 0.059000004
+pivot_offset_ratio = Vector2(0.5, 0.5)
+script = ExtResource("2_677d1")
+
+[node name="Texture" type="TextureRect" parent="." unique_id=264108503]
+modulate = Color(1, 0, 0, 1)
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 0.6399994
+offset_bottom = 0.27999496
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture = ExtResource("1_y25om")
+expand_mode = 1
+
+[node name="Label" type="RichTextLabel" parent="." unique_id=292087954]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme_override_font_sizes/normal_font_size = 50
+text = "+1"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -20,6 +20,20 @@ func _ready() -> void:
 	set_base_stat(base_stat)
 	#modulate = Color(randf_range(0, 1.0), randf_range(0, 1.0), randf_range(0, 1.0))
 
+const PARTICLE = preload("uid://c6g40ahjix7o1")
+
+func spawn_particle(type:String, text:String):
+	var particle: Particle = PARTICLE.instantiate()
+	Game.hud.add_child(particle)
+	particle.set_text(text)
+	match type:
+		"height": particle.set_color(Color.GREEN)
+		"money": particle.set_color(Color.YELLOW)
+		"break": particle.set_color(Color.RED)
+		_: particle.set_color(Color.PURPLE)
+	particle.global_position = global_position
+	print("spawned particle", particle, particle.global_position)
+
 func hide_tags():
 	$CostContainer.hide()
 	$RarityContainer.hide()
@@ -41,10 +55,14 @@ func break_brick():
 	for break_effect in base_stat.on_break:
 		await EffectParser.parse_effect(self, break_effect)
 	
+	spawn_particle("money", "broke!")
+	
 	discard()
 	Game.hud.screenshake(BREAK_TRAUMA)
 	
+	print("awaiting")
 	await get_tree().create_timer(Delay.BREAK).timeout
+	print("finished awaiting")
 	
 
 func charge():
