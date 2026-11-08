@@ -1,12 +1,28 @@
 class_name Stack
 extends BrickContainer
 
+var next_placed_at_bottom: bool = false
+
+var height_buff = []
+
 func _enter_tree() -> void:
 	Game.stack = self
 
+func add_height_buff(turns: int, height: int):
+	for i in range(turns):
+		if len(height_buff) >= i:
+			height_buff[i] += height
+		else:
+			height_buff[i] = height_buff
+
 func add(brick: Brick):
 	super.add(brick)
-	if not brick.curr_stat.placed_at_bottom: move_child(brick, 0)
+	if not brick.curr_stat.placed_at_bottom and not next_placed_at_bottom: move_child(brick, 0)
+	next_placed_at_bottom = false
+	
+	#Game.play_sound("place")
+	
+	if len(height_buff) > 0: brick.height += height_buff.pop_front()
 	
 	print("brick placed on stack")
 	

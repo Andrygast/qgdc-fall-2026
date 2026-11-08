@@ -57,9 +57,7 @@ func parse_effect(brick: Brick, input: String):
 					await Game.stack.bricklist[i].charge()
 		
 		"jump": #pos
-			var blist = brick.stored_container.bricklist
-			blist.pop_at(blist.find(brick))
-			blist.insert(num_arg, brick)
+			var blist = brick.stored_container.set_index(brick, num_arg)
 			await brick.spawn_particle("jump", "jump!")
 		
 		"draw": #num
@@ -104,6 +102,34 @@ func parse_effect(brick: Brick, input: String):
 			if len(Game.stack.bricklist) > 0:
 				brick.height = Game.stack.bricklist[num_arg].height
 				await brick.spawn_particle("height", "copy")
+		
+		"toggle_placed_at_bottom":
+			Game.stack.next_placed_at_bottom = true
+		"height_buff":
+			Game.stack.add_height_buff(num_arg, brick.height)
+			await brick.spawn_particle("height", "height buff")
+		"factor_b":
+			if len(Game.stack) >= 2:
+				if Game.stack.undertop().curr_stat.name == "factor_brick":
+					brick.height = Game.stack.bot().height * Game.stack.undertop().base_stat.height
+				else:
+					brick.height = Game.stack.bot().height * Game.stack.undertop().height
+		"multiplier_b":
+			# multiply by the first n-brick below it
+			var index = Game.stack.bricklist.find(brick)
+			for i in range(index -1, 0, -1):
+				if i < 0: break
+				if Game.stack.bricklist[i].curr_stat.name == "n_brick":
+					brick.height *= Game.stack.bricklist[i].height
+		"shifter_b":
+			var index = Game.stack.bricklist.find(brick)
+			if randf() > 0.5: brick.stored_container.set_index(brick, index+1)
+			else: brick.stored_container.set_index(brick, index-1)
+		"claw_b":
+			for draw_brick: Brick in Game.draw.bricklist:
+				if draw_brick.curr_stat.name == brick.name:
+					draw_brick.height += brick.height
+					await draw_brick.spawn_particle("height", str(brick.height))
 		
 		_:
 			printerr("unknown effect: ", effect)

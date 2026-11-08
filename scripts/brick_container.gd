@@ -44,6 +44,20 @@ func height() -> int:
 	for b: Brick in bricklist: total_height += b.curr_stat.height
 	return total_height
 
+func bot() -> Brick:
+	return bricklist[0]
+
+func top() -> Brick:
+	return bricklist[-1]
+
+func undertop() -> Brick:
+	return bricklist[-2]
+
+func set_index(brick: Brick, index: int):
+	index = clampi(index, 0, len(bricklist)-1)
+	move_child(brick, index)
+	bricklist.pop_at(bricklist.find(brick))
+	bricklist.insert(index, brick)
 
 # UI STUFF
 
