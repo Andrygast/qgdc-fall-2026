@@ -1,9 +1,29 @@
 extends Node
 
+const BRICK = preload("uid://cf50851oyxqs3")
+
 var library: Dictionary[String, BrickStat] = {}
 
 func add_brick(b_stat: BrickStat):
 	library[b_stat.name] = b_stat
+
+func get_random_brick() -> String:
+	return library.keys().pick_random()
+
+func generate_brick_from_stat(stat : BrickStat) -> Brick:
+	var newbrick : Brick = BRICK.instantiate()
+	var newstat: BrickStat = stat.duplicate()
+	if newstat.height == 0: newstat.height = randi_range(newstat.min_height, newstat.max_height)
+	newbrick.set_base_stat(newstat)
+	return newbrick
+	
+
+func generate_brick_from_name(name : String) -> Brick:
+	return generate_brick_from_stat(library[name])
+	
+
+func generate_random_brick() -> Brick:
+	return generate_brick_from_name(get_random_brick())
 
 func get_stat(name: String) -> BrickStat:
 	return library[name]

@@ -17,9 +17,6 @@ var mouse_offset := Vector2()
 @export var stored_container : BrickContainer = null
 
 func _ready() -> void:
-	if get_parent() is BrickContainer:
-		add_to(get_parent() as BrickContainer)
-	
 	set_base_stat(base_stat)
 	#modulate = Color(randf_range(0, 1.0), randf_range(0, 1.0), randf_range(0, 1.0))
 
@@ -80,14 +77,8 @@ func _on_texture_button_button_up() -> void:
 		dragged = false
 		z_index = 0
 		
-		if Game.hovered_brick_container:
-			if Game.hovered_brick_container != stored_container:
-				add_to(Game.hovered_brick_container)
-			elif Game.hovered_brick_container != Game.stack:
-				stored_container.bricklist.pop_at(stored_container.bricklist.find(self))
-				stored_container.move_child(self, stored_container.bricklist.find(self))
-			else:
-				position = dragged_start_pos
+		if Game.hovered_brick_container and Game.hovered_brick_container != stored_container:
+			add_to(Game.hovered_brick_container)
 		else:
 			position = dragged_start_pos
 			#print(stored_container.bricklist.find(self))

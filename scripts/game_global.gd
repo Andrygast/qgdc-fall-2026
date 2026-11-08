@@ -62,12 +62,12 @@ func start_game():
 	var n_brick: BrickStat = BrickLibrary.get_stat("n_brick")
 	
 	# add default cards
-	for i in range(5):
+	for i in range(0):
 		var one_brick: Brick = BRICK.instantiate()
 		one_brick.set_base_stat(n_brick.duplicate().set_height(1))
 		draw.add(one_brick)
 	
-	for i in range(3):
+	for i in range(10):
 		var two_brick: Brick = BRICK.instantiate()
 		two_brick.set_base_stat(n_brick.duplicate().set_height(2))
 		draw.add(two_brick)
@@ -141,21 +141,29 @@ func end_round():
 	
 	await reset_deck()
 	
+	await get_tree().create_timer(1.0).timeout
+	
 	open_shop()
 
 func reset_deck():
+	for i in range(-1, -1, -1):
+		print("it whent itn")
+	
 	# return all hand bricks to draw pile
-	for hand_brick in hand.bricklist:
+	for i in range(len(hand.bricklist)-1, -1, -1):
+		var hand_brick = hand.bricklist[i]
 		hand_brick.add_to(draw)
 		await get_tree().create_timer(0.1).timeout
 	
-	# return all stack items to draw pile
-	for stack_brick in stack.bricklist:
+	# return all stack bricks to draw pile
+	for i in range(len(stack.bricklist)-1, -1, -1):
+		var stack_brick = stack.bricklist[i]
 		stack_brick.add_to(draw)
 		await get_tree().create_timer(0.1).timeout
 	
-	# return all discard items to draw pile
-	for discard_brick in discard.bricklist:
+	# return all discard bricks to draw pile
+	for i in range(len(discard.bricklist)-1, -1, -1):
+		var discard_brick = discard.bricklist[i]
 		discard_brick.add_to(draw)
 		await get_tree().create_timer(0.1).timeout
 	

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://1co0rbfklnat"]
 
 [ext_resource type="Script" uid="uid://chmqjaiq33ad" path="res://scenes/shop.gd" id="1_xfvoa"]
-[ext_resource type="PackedScene" uid="uid://cf50851oyxqs3" path="res://scenes/Brick.tscn" id="2_1l46r"]
+[ext_resource type="Script" uid="uid://b7vqvr42apq1d" path="res://scripts/brick_container.gd" id="2_032fp"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lrya8"]
 bg_color = Color(0, 0, 0, 1)
@@ -10,7 +10,7 @@ border_width_top = 4
 border_width_right = 4
 border_width_bottom = 4
 
-[node name="Shop" type="Panel" unique_id=495641264]
+[node name="Shop" type="Panel" unique_id=495641264 node_paths=PackedStringArray("MainCont", "NCont", "ConCont")]
 custom_minimum_size = Vector2(300, 0)
 anchors_preset = 15
 anchor_right = 1.0
@@ -23,6 +23,9 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_lrya8")
 script = ExtResource("1_xfvoa")
+MainCont = NodePath("ShopContainer2/Main")
+NCont = NodePath("ShopContainer/NBrick")
+ConCont = NodePath("ShopContainer3/Consumables")
 
 [node name="ShopLabel" type="RichTextLabel" parent="." unique_id=316440883]
 layout_mode = 1
@@ -84,9 +87,7 @@ offset_right = 100.0
 offset_bottom = 81.5
 grow_horizontal = 2
 grow_vertical = 2
-
-[node name="Brick6" parent="ShopContainer/NBrick" unique_id=224678843 instance=ExtResource("2_1l46r")]
-layout_mode = 2
+script = ExtResource("2_032fp")
 
 [node name="ShopContainer2" type="Panel" parent="." unique_id=568627792]
 custom_minimum_size = Vector2(300, 0)
@@ -111,22 +112,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 20
 alignment = 1
-script = ExtResource("1_xfvoa")
-
-[node name="Brick" parent="ShopContainer2/Main" unique_id=1622916485 instance=ExtResource("2_1l46r")]
-layout_mode = 2
-
-[node name="Brick2" parent="ShopContainer2/Main" unique_id=1872463558 instance=ExtResource("2_1l46r")]
-layout_mode = 2
-
-[node name="Brick3" parent="ShopContainer2/Main" unique_id=583088112 instance=ExtResource("2_1l46r")]
-layout_mode = 2
-
-[node name="Brick4" parent="ShopContainer2/Main" unique_id=398493972 instance=ExtResource("2_1l46r")]
-layout_mode = 2
-
-[node name="Brick5" parent="ShopContainer2/Main" unique_id=1613030349 instance=ExtResource("2_1l46r")]
-layout_mode = 2
+script = ExtResource("2_032fp")
 
 [node name="ShopContainer3" type="Panel" parent="." unique_id=558587817]
 custom_minimum_size = Vector2(300, 0)
@@ -161,16 +147,6 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 20
 alignment = 1
-script = ExtResource("1_xfvoa")
-
-[node name="Brick" parent="ShopContainer3/Consumables" unique_id=2027556397 instance=ExtResource("2_1l46r")]
-layout_mode = 2
-
-[node name="Brick2" parent="ShopContainer3/Consumables" unique_id=1977475928 instance=ExtResource("2_1l46r")]
-layout_mode = 2
-
-[node name="Brick3" parent="ShopContainer3/Consumables" unique_id=435955035 instance=ExtResource("2_1l46r")]
-layout_mode = 2
 
 [node name="Button" type="Button" parent="." unique_id=633995799]
 layout_mode = 1
@@ -184,3 +160,5 @@ offset_bottom = 76.0
 grow_horizontal = 0
 theme_override_font_sizes/font_size = 32
 text = "i am finished shopping"
+
+[connection signal="button_down" from="Button" to="." method="_on_button_button_down"]

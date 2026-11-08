@@ -24,7 +24,7 @@ func remove(brick: Brick):
 	if bricklist.has(brick):
 		bricklist.erase(brick)
 	
-	brick_added.emit(brick)
+	brick_removed.emit(brick)
 
 func length() -> int:
 	return len(bricklist)
