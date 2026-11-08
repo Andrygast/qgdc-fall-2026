@@ -5,6 +5,9 @@ var library: Dictionary[String, BrickStat] = {}
 func add_brick(b_stat: BrickStat):
 	library[b_stat.name] = b_stat
 
+func get_stat(name: String) -> BrickStat:
+	return library[name]
+
 # PARAMETERS
 "name"
 "description"
@@ -37,7 +40,7 @@ func add_brick(b_stat: BrickStat):
 "on_turn_wait"
 "on_round_end"
 "on_break"
-"on_charged"
+"on_charge"
 
 # EFFECTS
 '''
@@ -130,7 +133,7 @@ func _enter_tree() -> void:
 	add_brick(BrickStat.init({"name": "shrub", "on_round_end":["add_money height"], "rarity":"uncommon"}))
 	add_brick(BrickStat.init({"name": "dirt_brick", "on_brick_placed_above":["add_money height"], "rarity":"uncommon"})) #incomplete hc
 	add_brick(BrickStat.init({"name": "battery_brick", "is_charge_source":true, "charge":1, "rarity":"uncommon", "height":3}))
-	add_brick(BrickStat.init({"name": "brick_phone", "on_charged":["draw 2"], "is_metal":true, "rarity":"rare", "height":1}))
+	add_brick(BrickStat.init({"name": "brick_phone", "on_charge":["draw 2"], "is_metal":true, "rarity":"rare", "height":1}))
 	add_brick(BrickStat.init({"name": "builder_brick", "on_brick_placed_above":[",,,"],  "rarity":"legendary", "height":1})) #incomplete hc
 	add_brick(BrickStat.init({"name": "charity_brick", "on_brick_placed_above":["n_brick,,, add_money 1,"],  "rarity":"legendary", "height":1}))
 	add_brick(BrickStat.init({"name": "factor_brick", "on_place":["factor_b"],  "rarity":"uncommon", "height":1})) #incomplete hc

@@ -1,50 +1,166 @@
 extends Node
 
-var hovered_brick_container: BrickContainer = null
-var is_draw_hovered : bool = false
-var is_stack_hovered : bool = false
-var is_hand_hovered : bool = false
+var hud: HUD
 
-var draw: BrickContainer
-var hand: BrickContainer
-var stack: BrickContainer
+var draw: Draw
+var hand: Hand
+var stack: Stack
+var discard: Discard
+var shop: Shop
 
-var money: int:
+signal money_changed(new_money: int)
+var money: int = 10:
 	set(val):
 		var new_money = max(0, val)
 		if new_money != money:
-			money_changed.emit(money)
 			money = new_money
+			money_changed.emit(money)
 	get:
 		return money
 
-var round_num : int = 1
-@onready var current_goal : int = 10
-var stack_height : int
+var round_number: int = 0
+var winning_round: int = 15
+var turn_number: int = 0
+var game_started: bool = false
+var goal: int = 10
+var goal_progression: Array[int] = [0, 1, 2, 3, 3, 4, 4, 5, 5]
 
-signal round_end
-signal round_start
-signal money_changed(new_money: int)
+const ROUND_END_MONEY: int = 4
+const HIT_GOAL_MONEY: int = 3
 
-# Called when the node enters the scene tree for the first time.
+signal game_reset()
+signal game_start()
+signal round_start()
+signal round_end()
+signal game_win()
+
+const BRICK: PackedScene = preload("uid://cf50851oyxqs3")
+const UNIT_SIZE: int = 32 
+var hovered_brick_container: BrickContainer = null
+
 func _ready() -> void:
+	reset_game()
+	start_game()
+
+#func _process(_delta: float) -> void:
+	#if Input.is_action_just_pressed("debug_skip_round"):
+		#new_round()
+
+func restart_game():
+	#get_tree().reload_current_scene()
+	reset_game()
+
+func reset_game():
+	round_number = 0
+	game_started = false
+	game_reset.emit()
+
+func start_game():
+	game_start.emit()
+	game_started = true
+	
+	var n_brick: BrickStat = BrickLibrary.get_stat("n_brick")
+	
+	# add default cards
+	for i in range(5):
+		var one_brick: Brick = BRICK.instantiate()
+		one_brick.set_base_stat(n_brick.duplicate().set_height(1))
+		draw.add(one_brick)
+	
+	for i in range(3):
+		var two_brick: Brick = BRICK.instantiate()
+		two_brick.set_base_stat(n_brick.duplicate().set_height(2))
+		draw.add(two_brick)
+	
+	var three_brick: Brick = BRICK.instantiate()
+	three_brick.set_base_stat(n_brick.duplicate().set_height(3))
+	draw.add(three_brick)
+	
+	var brick_breaker: Brick = BRICK.instantiate()
+	brick_breaker.set_base_stat(BrickLibrary.get_stat("brick_breaker").duplicate())
+	draw.add(brick_breaker)
+	
+	new_round()
+
+func new_round():
+	round_number += 1
+	
+	if round_number == winning_round:
+		win_game()
+		return
+	
+	goal += goal_progression[round_number]
+	
 	round_start.emit()
 
+# GAME
+	# ROUND
+		# TURN
+			# PLACE
+		# END OF TURN
+			# STACK PHASE (TOP TO BOTTOM)
+			# HAND PHASE (TOP TO BOTTOM)
+			# BRICK PLACED ABOVE (BOTTOM TO TOP)
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	if is_hand_hovered == true:
-		hovered_brick_container = hand
-	elif is_stack_hovered == true:
-		hovered_brick_container = stack
-	elif is_draw_hovered == true:
-		hovered_brick_container = draw
-	else:
-		hovered_brick_container = null
+func end_turn(played_brick: Brick):
+	print("turn end effects started")
+	
+	for stack_brick in stack.bricklist:
+		for stack_phase_effect in stack_brick.base_stat.on_stack_phase:
+			EffectParser.parse_effect(stack_brick, stack_phase_effect)
+			await get_tree().create_timer(Delay.STACK_PHASE).timeout
+	
+	for hand_brick in hand.bricklist:
+		for hand_phase_effect in hand_brick.base_stat.on_hand_phase:
+			EffectParser.parse_effect(hand_brick, hand_phase_effect)
+			await get_tree().create_timer(Delay.HAND_PHASE).timeout
+	
+	for stack_brick in stack.bricklist:
+		for stack_phase_effect in stack_brick.base_stat.on_brick_placed_above:
+			EffectParser.parse_effect(stack_brick, stack_phase_effect)
+			await get_tree().create_timer(Delay.BRICK_PLACED_ABOVE).timeout
+	
+	if stack.height() >= goal:
+		end_round()
 
-func check_round_end():
-	if stack_height >= current_goal:
-		round_end.emit()
-		money += 4
-		if stack_height == current_goal:
-			money += 3
+func end_round():
+	print("round won")
+	
+	round_end.emit()
+	
+	for stack_brick in stack.bricklist:
+		for round_end_effect in stack_brick.base_stat.on_round_end:
+			EffectParser.parse_effect(stack_brick, round_end_effect)
+			await get_tree().create_timer(Delay.ROUND_END).timeout
+	
+	money += ROUND_END_MONEY
+	await get_tree().create_timer(Delay.ROUND_END).timeout
+	
+	if stack.height() == goal: money += HIT_GOAL_MONEY
+	await get_tree().create_timer(Delay.ROUND_END).timeout
+	
+	await reset_deck()
+	
+	open_shop()
+
+func reset_deck():
+	# return all hand bricks to draw pile
+	for hand_brick in hand.bricklist:
+		hand_brick.parent_new(draw)
+		await get_tree().create_timer(0.1).timeout
+	
+	# return all stack items to draw pile
+	for stack_brick in stack.bricklist:
+		stack_brick.parent_new(draw)
+		await get_tree().create_timer(0.1).timeout
+	
+	# return all discard items to draw pile
+	for discard_brick in discard.bricklist:
+		discard_brick.parent_new(draw)
+		await get_tree().create_timer(0.1).timeout
+	
+func open_shop():
+	shop.open()
+
+func win_game():
+	game_win.emit()

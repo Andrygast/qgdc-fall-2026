@@ -19,6 +19,7 @@ config/icon="res://assets/sprites/icon.svg"
 
 Game="*uid://wb62n6b73y3w"
 BrickLibrary="*uid://b66va1rnlyvpi"
+EffectParser="*uid://bkbd08r7hb8n0"
 
 [display]
 

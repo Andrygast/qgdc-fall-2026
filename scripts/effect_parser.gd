@@ -1,9 +1,8 @@
 extends Node
-class_name EffectParser
 
 # effects are of the syntax:
 # effect args
-static func parse_effect(brick: Brick, input: String):
+func parse_effect(brick: Brick, input: String):
 	var splitted = input.split(" ", false, 2)
 	var effect: String = splitted[0]
 	var args: String = splitted[1]
@@ -20,24 +19,25 @@ static func parse_effect(brick: Brick, input: String):
 			brick.base_stat.height *= num_arg
 		
 		"add_money": #num
-			Game.money = max(Game.money + num_arg, 0)
+			Game.money = Game.money + num_arg
 		
 		"break":
-			brick.break()
+			await brick.break_brick()
 		"break_above": #num
 			var index = Game.stack.bricklist.find(brick)
 			for i in range(index + num_arg, index, -1): # start at up, go down
-				Game.stack.bricklist[i].break()
+				await Game.stack.bricklist[i].break_brick()
 		"break_below": #num
 			var index = Game.stack.bricklist.find(brick)
 			for i in range(index -1, index - num_arg, -1): # start at up, go down
-				Game.stack.bricklist[i].break()
+				if i < 0: break
+				await Game.stack.bricklist[i].break_brick()
 		"break_random_hand": #num
 			var random_brick: Brick = Game.hand.bricklist.pick_random() as Brick
-			random_brick.break()
+			await random_brick.break_brick()
 		"break_random_draw": #num
 			var random_brick: Brick = Game.draw.bricklist.pick_random() as Brick
-			random_brick.break()
+			await random_brick.break_brick()
 		"del_random_draw": #num
 			var random_brick: Brick = Game.draw.bricklist.pick_random() as Brick
 			random_brick.discard()
@@ -57,7 +57,7 @@ static func parse_effect(brick: Brick, input: String):
 		"add_to_draw": #id
 			Game.draw.bricklist.append(Game.make_brick(brick_arg))
 		
-		"play_top_of_deck": #id
+		"play_top_of_deck": # num
 			pass
 		
 		"copy": #id
@@ -70,11 +70,13 @@ static func parse_effect(brick: Brick, input: String):
 		_:
 			printerr("unknown effect: ", effect)
 	
+	await get_tree().create_timer(0.1).timeout
+	
 	#input_as_num = parse_expression(input)
 	# number arguments
 	#if event == "copy_all":
 		
-static func parse_brick(brick: Brick, args: String):
+func parse_brick(brick: Brick, args: String):
 	match args:
 		"random":
 			return BrickLibrary.library.keys().pick_random() # Game.all_bricks.iterate for a random
@@ -102,7 +104,7 @@ const NUM_REFERENCES = [
 	"random_portal",
 ]
 
-static func parse_num_expression(brick: Brick, args: String) -> int:
+func parse_num_expression(brick: Brick, args: String) -> int:
 	var parsed = args
 	
 	for num_reference in NUM_REFERENCES:
@@ -119,39 +121,23 @@ static func parse_num_expression(brick: Brick, args: String) -> int:
 	return expression.execute()
 	
 
-static func parse_num_reference(brick: Brick, args: String) -> int:
+func parse_num_reference(brick: Brick, args: String) -> int:
 	match args:
-		"height":
-			return brick.base_stat.height
-		"stack_height":
-			var height = 0
-			for b in Game.stack.bricklist: height += b.base_stat.height
-			return height
-			#return Game.stack.bricklist.reduce(func(accum, b): return accum + b.base_stat.height, 0))
-		"stack_count":
-			return len(Game.stack.bricklist)
+		"height": return brick.base_stat.height
+		"stack_height": return Game.stack.height()
+		"stack_count": return len(Game.stack.bricklist)
 		
-		"draw_height":
-			var height = 0
-			for b in Game.draw.bricklist: height += b.base_stat.height
-			return height
-		"draw_count":
-			return len(Game.draw.bricklist)
+		"draw_height": return Game.draw.height()
+		"draw_count": return len(Game.draw.bricklist)
 			
-		"money":
-			return Game.money
-		"curr":
-			return Game.stack.bricklist.find(brick)
-		"top":
-			return len(Game.stack) - 1
-		"bottom":
-			return 0
+		"money": return Game.money
+		"curr": return Game.stack.bricklist.find(brick)
+		"top": return len(Game.stack) - 1
+		"bottom": return 0
 		
-		"bricks_placed":
-			return Game.total_bricks_placed
+		"bricks_placed": return Game.round_bricks_placed
 		
-		"random_portal":
-			return parse_num_expression(brick, "top")
+		"random_portal": return parse_num_expression(brick, "top")
 		
 		_:
 			printerr("invalid parse num reference: ", args)

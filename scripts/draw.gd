@@ -1,9 +1,5 @@
 class_name Draw
 extends BrickContainer
 
-func _ready() -> void:
+func _enter_tree() -> void:
 	Game.draw = self
-	super._ready()
-
-func am_hovered(state : bool):
-	Game.is_draw_hovered = state

@@ -31,7 +31,7 @@ enum Rarity {
 @export var is_natural: bool = false
 
 @export var innate: bool = false
-@export var plays_automatically: bool = false
+@export var plays_auto: bool = false
 @export var placed_at_bottom: bool = false
 
 @export var no_draw: bool = false
@@ -59,7 +59,20 @@ enum Rarity {
 @export var on_turn_wait: Array
 @export var on_round_end: Array
 @export var on_break: Array
-@export var on_charged: Array
+@export var on_charge: Array
+
+func set_height(new_height: int) -> BrickStat:
+	height = new_height
+	return self
+
+func get_cost() -> int:
+	match rarity:
+		Rarity.Evil: return 1
+		Rarity.Common: return 3
+		Rarity.Uncommon: return 5
+		Rarity.Rare: return 7
+		Rarity.Legendary: return 9
+	return 0
 
 static func parse_rarity(rarity_str: String):
 	match rarity_str:
@@ -86,7 +99,7 @@ const ARGS = [
 	"is_metal",
 	"is_natural",
 	"innate",
-	"plays_automatically",
+	"plays_auto",
 	"placed_at_bottom",
 	"no_draw",
 	"unplayable",
@@ -101,7 +114,7 @@ const ARGS = [
 	"on_turn_wait",
 	"on_round_end",
 	"on_break",
-	"on_charged",
+	"on_charge",
 ]
 
 static func init(args: Dictionary) -> BrickStat:
@@ -124,7 +137,7 @@ static func init(args: Dictionary) -> BrickStat:
 		args.get("is_metal", false),
 		args.get("is_natural", false),
 		args.get("innate", false),
-		args.get("plays_automatically", false),
+		args.get("plays_auto", false),
 		args.get("placed_at_bottom", false),
 		args.get("no_draw", false),
 		args.get("unplayable", false),
@@ -139,19 +152,19 @@ static func init(args: Dictionary) -> BrickStat:
 		args.get("on_turn_wait", []),
 		args.get("on_round_end", []),
 		args.get("on_break", []),
-		args.get("on_charged", []),
+		args.get("on_charge", []),
 	)
 
 func _init(p_name="brick", p_description="", p_height=0, p_rarity=Rarity.Common, p_min_height=1, p_max_height=1,
 
 		p_is_charged = false, p_is_charge_source = false, p_is_unbreakable = false, p_is_metal = false, 
-		p_is_natural = false, p_innate = false, p_plays_automatically = false, p_placed_at_bottom = false, 
+		p_is_natural = false, p_innate = false, p_plays_auto = false, p_placed_at_bottom = false, 
 		p_no_draw = false, p_unplayable = false, p_is_immovable = false, 
 		
 		p_on_round_start:Array = [], p_on_place:Array = [], p_on_stack_phase:Array = [], 
 		p_on_hand_phase:Array = [], p_on_brick_placed_above:Array = [], 
 		p_on_turn_wait:Array = [], p_on_round_end:Array = [], p_on_break:Array = [], 
-		p_on_charged:Array = []) -> void:
+		p_on_charge:Array = []) -> void:
 	
 	name = p_name
 	description = p_description
@@ -168,7 +181,7 @@ func _init(p_name="brick", p_description="", p_height=0, p_rarity=Rarity.Common,
 	is_metal = p_is_metal
 	is_natural = p_is_natural
 	innate = p_innate
-	plays_automatically = p_plays_automatically
+	plays_auto = p_plays_auto
 	placed_at_bottom = p_placed_at_bottom
 	no_draw = p_no_draw
 	unplayable = p_unplayable
@@ -182,4 +195,4 @@ func _init(p_name="brick", p_description="", p_height=0, p_rarity=Rarity.Common,
 	on_turn_wait = p_on_turn_wait
 	on_round_end = p_on_round_end
 	on_break = p_on_break
-	on_charged = p_on_charged
+	on_charge = p_on_charge

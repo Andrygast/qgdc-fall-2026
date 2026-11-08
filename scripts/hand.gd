@@ -1,9 +1,5 @@
 class_name Hand
 extends BrickContainer
 
-func _ready() -> void:
+func _enter_tree() -> void:
 	Game.hand = self
-	super._ready()
-
-func am_hovered(state : bool):
-	Game.is_hand_hovered = state

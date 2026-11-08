@@ -1,0 +1,186 @@
+[gd_scene format=3 uid="uid://1co0rbfklnat"]
+
+[ext_resource type="Script" uid="uid://chmqjaiq33ad" path="res://scenes/shop.gd" id="1_xfvoa"]
+[ext_resource type="PackedScene" uid="uid://cf50851oyxqs3" path="res://scenes/Brick.tscn" id="2_1l46r"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lrya8"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+
+[node name="Shop" type="Panel" unique_id=495641264]
+custom_minimum_size = Vector2(300, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 300.0
+offset_top = 121.0
+offset_right = -300.0
+offset_bottom = -113.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_lrya8")
+script = ExtResource("1_xfvoa")
+
+[node name="ShopLabel" type="RichTextLabel" parent="." unique_id=316440883]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 78.0
+offset_bottom = 153.0
+grow_horizontal = 2
+theme_override_font_sizes/normal_font_size = 48
+text = "SHOP"
+horizontal_alignment = 1
+
+[node name="ShopContainer" type="Panel" parent="." unique_id=1880596144]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 82.0
+offset_top = 536.0
+offset_right = -910.0
+offset_bottom = -61.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_lrya8")
+
+[node name="ShopLabel2" type="RichTextLabel" parent="ShopContainer" unique_id=1234566332]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = -50.0
+offset_bottom = 25.0
+grow_horizontal = 2
+theme_override_font_sizes/normal_font_size = 32
+text = "n-brick of the day"
+horizontal_alignment = 1
+
+[node name="ShopLabel3" type="RichTextLabel" parent="ShopContainer" unique_id=1589573385]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = -50.0
+offset_bottom = 25.0
+grow_horizontal = 2
+theme_override_font_sizes/normal_font_size = 32
+text = "n-brick of the day"
+horizontal_alignment = 1
+
+[node name="NBrick" type="HBoxContainer" parent="ShopContainer" unique_id=1253124649]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = -81.5
+offset_right = 100.0
+offset_bottom = 81.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Brick6" parent="ShopContainer/NBrick" unique_id=224678843 instance=ExtResource("2_1l46r")]
+layout_mode = 2
+
+[node name="ShopContainer2" type="Panel" parent="." unique_id=568627792]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 78.0
+offset_top = 206.0
+offset_right = -65.0
+offset_bottom = -434.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_lrya8")
+
+[node name="Main" type="HBoxContainer" parent="ShopContainer2" unique_id=1766006548]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+alignment = 1
+script = ExtResource("1_xfvoa")
+
+[node name="Brick" parent="ShopContainer2/Main" unique_id=1622916485 instance=ExtResource("2_1l46r")]
+layout_mode = 2
+
+[node name="Brick2" parent="ShopContainer2/Main" unique_id=1872463558 instance=ExtResource("2_1l46r")]
+layout_mode = 2
+
+[node name="Brick3" parent="ShopContainer2/Main" unique_id=583088112 instance=ExtResource("2_1l46r")]
+layout_mode = 2
+
+[node name="Brick4" parent="ShopContainer2/Main" unique_id=398493972 instance=ExtResource("2_1l46r")]
+layout_mode = 2
+
+[node name="Brick5" parent="ShopContainer2/Main" unique_id=1613030349 instance=ExtResource("2_1l46r")]
+layout_mode = 2
+
+[node name="ShopContainer3" type="Panel" parent="." unique_id=558587817]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 509.0
+offset_top = 536.0
+offset_right = -65.0
+offset_bottom = -61.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_lrya8")
+
+[node name="ShopLabel2" type="RichTextLabel" parent="ShopContainer3" unique_id=98720452]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = -50.0
+grow_horizontal = 2
+theme_override_font_sizes/normal_font_size = 32
+text = "consumables"
+horizontal_alignment = 1
+
+[node name="Consumables" type="HBoxContainer" parent="ShopContainer3" unique_id=1639412566]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+alignment = 1
+script = ExtResource("1_xfvoa")
+
+[node name="Brick" parent="ShopContainer3/Consumables" unique_id=2027556397 instance=ExtResource("2_1l46r")]
+layout_mode = 2
+
+[node name="Brick2" parent="ShopContainer3/Consumables" unique_id=1977475928 instance=ExtResource("2_1l46r")]
+layout_mode = 2
+
+[node name="Brick3" parent="ShopContainer3/Consumables" unique_id=435955035 instance=ExtResource("2_1l46r")]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="." unique_id=633995799]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -379.0
+offset_top = 23.0
+offset_right = -22.0
+offset_bottom = 76.0
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 32
+text = "i am finished shopping"

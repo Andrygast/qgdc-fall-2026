@@ -1,0 +1,51 @@
+extends Container
+class_name BrickContainer
+
+@export var area : Control
+
+var bricklist : Array[Brick] = []
+
+var is_hovered: bool = false
+
+signal brick_added(brick: Brick)
+signal brick_removed(brick: Brick)
+
+func add(brick: Brick):
+	bricklist.append(brick)
+	
+	if brick.get_parent() != null:
+		brick.reparent(self)
+	else:
+		add_child(brick)
+	
+	brick_added.emit(brick)
+
+func remove(brick: Brick):
+	if bricklist.has(brick):
+		bricklist.erase(brick)
+	
+	brick_added.emit(brick)
+
+func length() -> int:
+	return len(bricklist)
+
+func height() -> int:
+	var total_height: int = 0
+	for b: Brick in bricklist: total_height += b.base_stat.height
+	return total_height
+
+
+# UI STUFF
+
+func _process(delta: float) -> void:
+	if area: am_hovered(area.get_rect().has_point(get_global_mouse_position()))
+
+func am_hovered(new_hovered : bool):
+	if (not is_hovered and new_hovered) and Game.hovered_brick_container != self:
+		Game.hovered_brick_container = self
+		#print(name)
+	if (is_hovered and not new_hovered) and Game.hovered_brick_container == self:
+		Game.hovered_brick_container = null
+		#print("null")
+	
+	is_hovered = new_hovered

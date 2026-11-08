@@ -2,22 +2,69 @@
 
 [ext_resource type="Script" uid="uid://qep1j7herbbr" path="res://scripts/brick.gd" id="1_0fr63"]
 [ext_resource type="Resource" uid="uid://bkb8e21aonvsh" path="res://brick_stats/n_brick.tres" id="2_xufbn"]
+[ext_resource type="Texture2D" uid="uid://uiephoki0h3n" path="res://assets/sprites/brick.png" id="3_xufbn"]
 
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_qtmlc"]
-load_path = "res://.godot/imported/texture_09.png-8d2bc9e2109737d0612c84348adab6d7.s3tc.ctex"
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kknv7"]
+bg_color = Color(1, 1, 1, 1)
 
 [node name="Brick" type="Control" unique_id=224678843]
 z_index = 1
-custom_minimum_size = Vector2(200, 40)
-clip_contents = true
+custom_minimum_size = Vector2(200, 32)
 layout_mode = 3
 anchors_preset = 0
+offset_right = 200.0
+offset_bottom = 32.0
+size_flags_vertical = 4
 mouse_filter = 1
 script = ExtResource("1_0fr63")
 base_stat = ExtResource("2_xufbn")
 
+[node name="CostContainer" type="PanelContainer" parent="." unique_id=930439009]
+layout_mode = 0
+offset_left = 5.0
+offset_top = -24.0
+offset_right = 45.0
+offset_bottom = 16.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_kknv7")
+
+[node name="CostLabel" type="RichTextLabel" parent="CostContainer" unique_id=1412759183]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+text = "$5"
+horizontal_alignment = 1
+
+[node name="RarityContainer" type="PanelContainer" parent="." unique_id=1417100011]
+layout_mode = 0
+offset_left = 58.0
+offset_top = -24.0
+offset_right = 195.0
+offset_bottom = 16.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_kknv7")
+
+[node name="RarityLabel" type="RichTextLabel" parent="RarityContainer" unique_id=410484227]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+text = "Common"
+horizontal_alignment = 1
+
+[node name="TextureButton" type="TextureButton" parent="." unique_id=2037388975]
+modulate = Color(1, 0, 0, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+texture_normal = ExtResource("3_xufbn")
+ignore_texture_size = true
+stretch_mode = 1
+
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=150403767]
-custom_minimum_size = Vector2(0, 40)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -30,19 +77,24 @@ theme_override_constants/margin_top = 5
 theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 5
 
-[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer" unique_id=1184945908]
+[node name="BrickLabel" type="RichTextLabel" parent="MarginContainer" unique_id=1184945908]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
+mouse_filter = 2
 text = "brick()"
+scroll_active = false
 vertical_alignment = 1
 
-[node name="TextureButton" type="TextureButton" parent="MarginContainer" unique_id=2037388975]
-custom_minimum_size = Vector2(200, 40)
+[node name="HeightLabel" type="RichTextLabel" parent="MarginContainer" unique_id=1385146427]
+unique_name_in_owner = true
 layout_mode = 2
-mouse_filter = 1
-texture_normal = SubResource("CompressedTexture2D_qtmlc")
-ignore_texture_size = true
+size_flags_vertical = 3
+mouse_filter = 2
+text = "1"
+scroll_active = false
+horizontal_alignment = 2
+vertical_alignment = 1
 
-[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
-[connection signal="button_down" from="MarginContainer/TextureButton" to="." method="_on_texture_button_button_down"]
-[connection signal="button_up" from="MarginContainer/TextureButton" to="." method="_on_texture_button_button_up"]
+[connection signal="button_down" from="TextureButton" to="." method="_on_texture_button_button_down"]
+[connection signal="button_up" from="TextureButton" to="." method="_on_texture_button_button_up"]
