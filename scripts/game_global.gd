@@ -109,6 +109,7 @@ func new_round():
 		win_game()
 		return
 	
+	stack.reset_effects()
 	
 	# reset all curr_stats
 	for brick in draw.bricklist:

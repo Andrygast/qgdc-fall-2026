@@ -10,6 +10,10 @@ var claw_buff = 0
 func _enter_tree() -> void:
 	Game.stack = self
 
+func reset_effects():
+	claw_buff = 0
+	height_buff.clear()
+
 func add_height_buff(turns: int, height: int):
 	for i in range(turns):
 		if len(height_buff) >= i + 1:
