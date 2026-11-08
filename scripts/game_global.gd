@@ -97,7 +97,7 @@ func new_round():
 	if round_number <= len(goal_progression) -1:
 		goal += goal_progression[round_number]
 	else:
-		goal = int(goal * 1.1)
+		goal = int(goal * 1.125)
 	
 	round_number += 1
 	print("next round")
