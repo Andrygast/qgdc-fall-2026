@@ -17,6 +17,7 @@ enum Rarity {
 @export_category("Game Stats")
 @export var height: int = 0
 @export var rarity: Rarity = Rarity.Common
+var cost: int = 0
 
 @export_category("Spawn Stats")
 @export var min_height: int = 1

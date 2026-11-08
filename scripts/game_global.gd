@@ -9,7 +9,7 @@ var discard: Discard
 var shop: Shop
 
 signal money_changed(new_money: int)
-var money: int = 10:
+var money: int = 0:
 	set(val):
 		var new_money = max(0, val)
 		if new_money != money:
@@ -62,12 +62,12 @@ func start_game():
 	var n_brick: BrickStat = BrickLibrary.get_stat("n_brick")
 	
 	# add default cards
-	for i in range(0):
+	for i in range(5):
 		var one_brick: Brick = BRICK.instantiate()
 		one_brick.set_base_stat(n_brick.duplicate().set_height(1))
 		draw.add(one_brick)
 	
-	for i in range(10):
+	for i in range(3):
 		var two_brick: Brick = BRICK.instantiate()
 		two_brick.set_base_stat(n_brick.duplicate().set_height(2))
 		draw.add(two_brick)
@@ -195,3 +195,28 @@ func reset_deck():
 
 func win_game():
 	game_win.emit()
+
+const PARTICLE = preload("uid://c6g40ahjix7o1")
+
+func spawn_particle(type:String, text:String, position:Vector2):
+	var particle: Particle = PARTICLE.instantiate()
+	Game.hud.add_child(particle)
+	particle.set_text(text)
+	match type:
+		"height":
+			particle.set_color(Color.GREEN)
+		"money":
+			particle.set_color(Color.DARK_GOLDENROD)
+		"break":
+			particle.set_font_scale(0.5)
+			particle.set_color(Color.RED)
+		"draw":
+			particle.set_color(Color.BLUE)
+		"charge":
+			particle.set_color(Color.GOLD)
+		"copy":
+			particle.set_color(Color.HOT_PINK)
+		_:
+			particle.set_color(Color.PURPLE)
+	
+	particle.global_position = position

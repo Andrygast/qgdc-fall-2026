@@ -12,14 +12,19 @@ func parse_effect(brick: Brick, input: String):
 	
 	match effect:
 		"set_height": #num
-			brick.base_stat.height = num_arg
+			brick.height = num_arg
+			brick.spawn_particle("height", str(num_arg))
 		"add_height": #num
-			brick.base_stat.height += num_arg
+			brick.height += num_arg
+			brick.spawn_particle("height", "+" + str(num_arg))
 		"mul_height": #num
-			brick.base_stat.height *= num_arg
+			brick.height *= num_arg
+			brick.spawn_particle("height", "x" + str(num_arg))
 		
 		"add_money": #num
 			Game.money = Game.money + num_arg
+			if num_arg > 0: brick.spawn_particle("money", "+" + str(num_arg))
+			else: brick.spawn_particle("money", str(num_arg))
 		
 		"break":
 			await brick.break_brick()
@@ -43,15 +48,16 @@ func parse_effect(brick: Brick, input: String):
 			random_brick.discard()
 			
 		"charge": #num
-			pass
+			brick.height = num_arg
+			brick.spawn_particle("charge", "charged")
 		
 		"jump": #pos
-			pass
+			brick.spawn_particle("jump", "jump!")
 		
 		"draw": #num
-			Game.draw_card()
+			Game.draw_brick()
 		"select": #num
-			pass
+			brick.spawn_particle("jump", "jump!")
 		"add_to_hand": #id
 			Game.stack.bricklist.append(Game.make_brick(brick_arg))
 		"add_to_draw": #id

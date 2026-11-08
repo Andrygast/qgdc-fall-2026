@@ -30,10 +30,16 @@ func refresh():
 	
 	
 	for i in MainSize:
-		MainCont.add(BrickLibrary.generate_random_brick())
+		var new_brick = BrickLibrary.generate_random_brick()
+		new_brick.base_stat.cost = new_brick.base_stat.get_cost()
+		new_brick.show_tags()
+		MainCont.add(new_brick)
 	
 	for i in NSize:
-		NCont.add(BrickLibrary.generate_brick_from_name("n_brick"))
+		var new_brick = BrickLibrary.generate_brick_from_name("n_brick")
+		new_brick.base_stat.cost = new_brick.base_stat.get_cost()
+		new_brick.show_tags()
+		NCont.add(new_brick)
 
 	
 func close():

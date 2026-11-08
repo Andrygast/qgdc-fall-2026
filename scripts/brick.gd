@@ -8,8 +8,12 @@ const BREAK_TRAUMA: float = 0.4
 
 @onready var brick_label: RichTextLabel = %BrickLabel
 
-var height : int = 1
-var pixel_height : int = height * 40
+var height: int:
+	set(val):
+		base_stat.height = val
+		if base_stat.height <= 0: break_brick()
+	get:
+		return base_stat.height
 
 var dragged : bool = false
 var dragged_start_pos := Vector2()
@@ -20,19 +24,13 @@ func _ready() -> void:
 	set_base_stat(base_stat)
 	#modulate = Color(randf_range(0, 1.0), randf_range(0, 1.0), randf_range(0, 1.0))
 
-const PARTICLE = preload("uid://c6g40ahjix7o1")
-
 func spawn_particle(type:String, text:String):
-	var particle: Particle = PARTICLE.instantiate()
-	Game.hud.add_child(particle)
-	particle.set_text(text)
-	match type:
-		"height": particle.set_color(Color.GREEN)
-		"money": particle.set_color(Color.YELLOW)
-		"break": particle.set_color(Color.RED)
-		_: particle.set_color(Color.PURPLE)
-	particle.global_position = global_position
-	print("spawned particle", particle, particle.global_position)
+	if stored_container == Game.stack or stored_container == Game.draw:
+		Game.spawn_particle(type, text, global_position + (size.x + 20) * Vector2.RIGHT)
+	elif stored_container == Game.hand:
+		Game.spawn_particle(type, text, global_position + -50 * Vector2.RIGHT)
+	else: # centered
+		Game.spawn_particle(type, text, global_position + (size.x / 2) * Vector2.RIGHT)
 
 func hide_tags():
 	$CostContainer.hide()
@@ -55,7 +53,7 @@ func break_brick():
 	for break_effect in base_stat.on_break:
 		await EffectParser.parse_effect(self, break_effect)
 	
-	spawn_particle("money", "broke!")
+	spawn_particle("break", "broke!")
 	
 	discard()
 	Game.hud.screenshake(BREAK_TRAUMA)
@@ -98,7 +96,17 @@ func _on_texture_button_button_up() -> void:
 		if Game.hovered_brick_container and \
 			Game.hovered_brick_container != stored_container and \
 			Game.hovered_brick_container.can_input:
-			add_to(Game.hovered_brick_container)
+			
+			if Game.money >= base_stat.cost:
+				Game.money -= base_stat.cost
+				if Game.hovered_brick_container == Game.draw:
+					# this brick has been purchased
+					hide_tags()
+					base_stat.cost = 0
+				add_to(Game.hovered_brick_container)
+			else:
+				position = dragged_start_pos
+				spawn_particle("special", "no money!")
 		else:
 			position = dragged_start_pos
 			#print(stored_container.bricklist.find(self))
