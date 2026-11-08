@@ -1,0 +1,94 @@
+[gd_scene format=3 uid="uid://b2k8smleb4rim"]
+
+[ext_resource type="Script" uid="uid://bq5r7n40slfnl" path="res://scenes/consumable.gd" id="1_n3o06"]
+[ext_resource type="Texture2D" uid="uid://uiephoki0h3n" path="res://assets/sprites/brick.png" id="2_i6ke6"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xufbn"]
+bg_color = Color(0.85, 0.51000005, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_032fp"]
+bg_color = Color(0.85, 0.85, 0.85, 1)
+
+[node name="Consumable" type="Control" unique_id=1086367008]
+z_index = 1
+custom_minimum_size = Vector2(200, 32)
+layout_mode = 3
+anchors_preset = 0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 1
+script = ExtResource("1_n3o06")
+c_name = "strength"
+description = "increase a brick height permanently by one"
+effect = "add_height 1"
+
+[node name="CostContainer" type="PanelContainer" parent="." unique_id=208583473]
+layout_mode = 0
+offset_left = 5.0
+offset_top = -24.0
+offset_right = 45.0
+offset_bottom = 16.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_xufbn")
+
+[node name="CostLabel" type="RichTextLabel" parent="CostContainer" unique_id=1793270456]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+text = "$10"
+horizontal_alignment = 1
+
+[node name="SelectedContainer" type="PanelContainer" parent="." unique_id=463523055]
+visible = false
+layout_mode = 0
+offset_left = 63.0
+offset_top = -24.0
+offset_right = 189.0
+offset_bottom = 16.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_032fp")
+
+[node name="SelectedLabel" type="RichTextLabel" parent="SelectedContainer" unique_id=267935875]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+text = "selected!"
+horizontal_alignment = 1
+
+[node name="TextureButton" type="TextureButton" parent="." unique_id=1828555894]
+modulate = Color(1, 0, 0, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+texture_normal = ExtResource("2_i6ke6")
+ignore_texture_size = true
+stretch_mode = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1670474031]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 31.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="ConsumableLabel" type="RichTextLabel" parent="MarginContainer" unique_id=1540113]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+text = "strength"
+scroll_active = false
+vertical_alignment = 1
+
+[connection signal="button_down" from="TextureButton" to="." method="_on_texture_button_button_down"]
+[connection signal="button_up" from="TextureButton" to="." method="_on_texture_button_button_up"]
+[connection signal="mouse_entered" from="TextureButton" to="." method="_on_texture_button_mouse_entered"]
+[connection signal="mouse_exited" from="TextureButton" to="." method="_on_texture_button_mouse_exited"]

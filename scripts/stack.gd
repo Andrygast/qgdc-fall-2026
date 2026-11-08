@@ -38,9 +38,6 @@ func add(brick: Brick):
 		brick.height += claw_buff
 		await brick.spawn_particle("height", str(claw_buff))
 	
-	
-	print("brick placed on stack")
-	
 	Game.start_turn(brick)
 
 func mode() -> String:

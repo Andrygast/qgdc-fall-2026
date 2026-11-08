@@ -58,6 +58,9 @@ func _process(delta: float) -> void:
 		namebox.text = Game.hovered_brick.curr_stat.name
 		descbox.text = Game.hovered_brick.curr_stat.description + desc_text
 		get_rand_desc = true
+	elif Game.hovered_consumable != null:
+		namebox.text = Game.hovered_consumable.c_name
+		descbox.text = Game.hovered_consumable.description
 	else:
 		checked_attributes = false
 		if get_rand_desc == true:

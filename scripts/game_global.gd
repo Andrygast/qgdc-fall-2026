@@ -28,7 +28,7 @@ var round_number: int = 0
 var winning_round: int = 16
 var turn_number: int = 0
 var game_started: bool = false
-var goal: int = 13
+var goal: int = 20
 var goal_progression: Array[int] = [0, 1, 2, 3, 3, 4, 4, 5, 5]
 
 const ROUND_END_MONEY: int = 4
@@ -46,21 +46,21 @@ const UNIT_SIZE: int = 32
 const HAND_SIZE: int = 5
 var hovered_brick_container: BrickContainer = null
 var hovered_brick :Brick = null
+var hovered_consumable :Consumable = null
+var selected_consumable :Consumable = null
 
 func _ready() -> void:
 	reset_game()
-	
 	await get_tree().process_frame
-	
 	start_game()
 
-#func _process(_delta: float) -> void:
-	#if Input.is_action_just_pressed("debug_skip_round"):
-		#new_round()
-
 func restart_game():
-	#get_tree().reload_current_scene()
+	get_tree().reload_current_scene()
+	await get_tree().process_frame
+	
 	reset_game()
+	await get_tree().process_frame
+	start_game()
 
 func reset_game():
 	round_number = 0
@@ -74,12 +74,12 @@ func start_game():
 	var n_brick: BrickStat = BrickLibrary.get_stat("n_brick")
 	
 	# add default cards
-	for i in range(5):
+	for i in range(1):
 		var one_brick: Brick = BRICK.instantiate()
 		one_brick.set_base_stat(n_brick.duplicate().set_height(1))
 		draw.add(one_brick.permanent())
 	
-	for i in range(3):
+	for i in range(1):
 		var two_brick: Brick = BRICK.instantiate()
 		two_brick.set_base_stat(n_brick.duplicate().set_height(2))
 		draw.add(two_brick.permanent())
@@ -88,9 +88,10 @@ func start_game():
 	three_brick.set_base_stat(n_brick.duplicate().set_height(3))
 	draw.add(three_brick.permanent())
 	
+	for i in range(20):
+		draw.add(BrickLibrary.generate_brick_from_name("bricker_brick").permanent())
+	
 	draw.add(BrickLibrary.generate_brick_from_name("adder_brick").permanent())
-	draw.add(BrickLibrary.generate_brick_from_name("portal_brick").permanent())
-	draw.add(BrickLibrary.generate_brick_from_name("portal_brick").permanent())
 	
 	new_round()
 
@@ -98,6 +99,7 @@ func new_round():
 	goal += goal_progression[round_number]
 	
 	round_number += 1
+	print("next round")
 	
 	if round_number == winning_round:
 		win_game()
@@ -127,6 +129,10 @@ func new_round():
 	stack.set_io(true, false)
 	
 	round_start.emit()
+	
+	if check_loss():
+		lose_game()
+	
 
 func play_top_of_deck() -> bool:
 	if draw.length() == 0: return false
@@ -179,8 +185,6 @@ func start_turn(brick: Brick):
 	for effect in brick.curr_stat.on_place:
 		await EffectParser.parse_effect(brick, effect)
 		await get_tree().create_timer(Delay.PLACE).timeout
-	
-	print("turn end effects started")
 	
 	for i in range(len(stack.bricklist)-1):
 		if i<0: break
@@ -248,20 +252,13 @@ func start_turn(brick: Brick):
 			stack.set_io(true, false)
 
 func check_loss() -> bool:
-	if draw.height() == 0:
-		if hand.height() == 0:
-			print("no more")
-			return true
-		
-		else:
-			for i : Brick in hand.bricklist:
-				if i.base_stat.unplayable == false:
-					print("playable")
-					return false
-			print("no playable")
-			return true
-	print("more to draw")
-	return false
+	if draw.height() == 0 and hand.height() == 0:
+		return true
+	
+	for i : Brick in hand.bricklist:
+		if not i.base_stat.unplayable: return false
+	
+	return true
 
 func end_round():
 	print("round won")

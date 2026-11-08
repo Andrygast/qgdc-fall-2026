@@ -134,6 +134,9 @@ func add_to(new_container : BrickContainer):
 	
 
 func _on_texture_button_button_down() -> void:
+	if Game.selected_consumable != null:
+		Game.selected_consumable.use(Game.hovered_brick)
+	
 	if not stored_container.can_output: return
 	
 	mouse_offset = get_local_mouse_position()
