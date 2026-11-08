@@ -202,6 +202,7 @@ func spawn_particle(type:String, text:String, position:Vector2):
 	var particle: Particle = PARTICLE.instantiate()
 	Game.hud.add_child(particle)
 	particle.set_text(text)
+	
 	match type:
 		"height":
 			particle.set_color(Color.GREEN)
@@ -220,3 +221,5 @@ func spawn_particle(type:String, text:String, position:Vector2):
 			particle.set_color(Color.PURPLE)
 	
 	particle.global_position = position
+	
+	await get_tree().create_timer(0.4).timeout

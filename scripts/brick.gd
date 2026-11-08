@@ -26,11 +26,11 @@ func _ready() -> void:
 
 func spawn_particle(type:String, text:String):
 	if stored_container == Game.stack or stored_container == Game.draw:
-		Game.spawn_particle(type, text, global_position + (size.x + 20) * Vector2.RIGHT)
+		await Game.spawn_particle(type, text, global_position + Vector2(size.x + 20, -24))
 	elif stored_container == Game.hand:
-		Game.spawn_particle(type, text, global_position + -50 * Vector2.RIGHT)
+		await Game.spawn_particle(type, text, global_position + Vector2(-50, -24))
 	else: # centered
-		Game.spawn_particle(type, text, global_position + (size.x / 2) * Vector2.RIGHT)
+		await Game.spawn_particle(type, text, global_position + Vector2(size.x / 2, -24))
 
 func hide_tags():
 	$CostContainer.hide()
@@ -50,17 +50,18 @@ func set_base_stat(new_base: BrickStat):
 	custom_minimum_size.y = Game.UNIT_SIZE * max(1, base_stat.height)
 
 func break_brick():
+	await spawn_particle("break", "broke!")
+	
 	for break_effect in base_stat.on_break:
 		await EffectParser.parse_effect(self, break_effect)
 	
-	spawn_particle("break", "broke!")
-	
 	discard()
 	Game.hud.screenshake(BREAK_TRAUMA)
-	
-	print("awaiting")
 	await get_tree().create_timer(Delay.BREAK).timeout
-	print("finished awaiting")
+	
+	#print("awaiting")
+	#await get_tree().create_timer(Delay.BREAK).timeout
+	#print("finished awaiting")
 	
 
 func charge():

@@ -13,18 +13,18 @@ func parse_effect(brick: Brick, input: String):
 	match effect:
 		"set_height": #num
 			brick.height = num_arg
-			brick.spawn_particle("height", str(num_arg))
+			await brick.spawn_particle("height", str(num_arg))
 		"add_height": #num
 			brick.height += num_arg
-			brick.spawn_particle("height", "+" + str(num_arg))
+			await brick.spawn_particle("height", "+" + str(num_arg))
 		"mul_height": #num
 			brick.height *= num_arg
-			brick.spawn_particle("height", "x" + str(num_arg))
+			await brick.spawn_particle("height", "x" + str(num_arg))
 		
 		"add_money": #num
 			Game.money = Game.money + num_arg
-			if num_arg > 0: brick.spawn_particle("money", "+" + str(num_arg))
-			else: brick.spawn_particle("money", str(num_arg))
+			if num_arg > 0: await brick.spawn_particle("money", "+" + str(num_arg))
+			else: await brick.spawn_particle("money", str(num_arg))
 		
 		"break":
 			await brick.break_brick()
@@ -49,10 +49,10 @@ func parse_effect(brick: Brick, input: String):
 			
 		"charge": #num
 			brick.height = num_arg
-			brick.spawn_particle("charge", "charged")
+			await brick.spawn_particle("charge", "charged")
 		
 		"jump": #pos
-			brick.spawn_particle("jump", "jump!")
+			await brick.spawn_particle("jump", "jump!")
 		
 		"draw": #num
 			Game.draw_brick()
@@ -76,7 +76,7 @@ func parse_effect(brick: Brick, input: String):
 		_:
 			printerr("unknown effect: ", effect)
 	
-	await get_tree().create_timer(0.1).timeout
+	#await get_tree().create_timer(0.1).timeout
 	
 	#input_as_num = parse_expression(input)
 	# number arguments
