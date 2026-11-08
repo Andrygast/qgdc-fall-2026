@@ -50,6 +50,9 @@ func set_base_stat(new_base: BrickStat):
 	if %CostLabel: %CostLabel.text = str(base_stat.get_cost())
 	if %RarityLabel: %RarityLabel.text = BrickStat.Rarity.find_key(base_stat.rarity)
 	custom_minimum_size.y = Game.UNIT_SIZE * max(1, base_stat.height)
+	
+	$TextureButton.modulate = base_stat.color
+	$MarginContainer.modulate = base_stat.tcolor
 
 func break_brick():
 	await spawn_particle("break", "broke!")

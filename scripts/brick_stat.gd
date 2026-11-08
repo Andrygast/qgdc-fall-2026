@@ -14,10 +14,13 @@ enum Rarity {
 @export var name: String = "brick"
 @export var description: String = ""
 
+@export var color: Color = Color.RED
+@export var tcolor: Color = Color.WHITE
+
 @export_category("Game Stats")
 @export var height: int = 0
 @export var rarity: Rarity = Rarity.Common
-var cost: int = 0
+@export var cost: int = 0
 
 @export_category("Spawn Stats")
 @export var min_height: int = 1
@@ -89,8 +92,13 @@ static func parse_rarity(rarity_str: String):
 const ARGS = [
 	"name",
 	"description",
+	"color",
+	"tcolor",
+	
 	"height",
 	"rarity",
+	"cost",
+	
 	"min_height",
 	"max_height",
 	
@@ -127,8 +135,13 @@ static func init(args: Dictionary) -> BrickStat:
 	return BrickStat.new(
 		args.get("name", "brick"),
 		args.get("description", ""),
+		args.get("color", Color.RED),
+		args.get("tcolor", Color.WHITE),
+		
 		args.get("height", 0),
 		parse_rarity(args.get("rarity", "common")),
+		args.get("cost", 0),
+		
 		args.get("min_height", 1),
 		args.get("max_height", 1),
 		
@@ -156,7 +169,8 @@ static func init(args: Dictionary) -> BrickStat:
 		args.get("on_charge", []),
 	)
 
-func _init(p_name="brick", p_description="", p_height=0, p_rarity=Rarity.Common, p_min_height=1, p_max_height=1,
+func _init(p_name="brick", p_description="", p_color=Color.RED, p_tcolor=Color.WHITE, 
+		p_height=0, p_rarity=Rarity.Common, p_cost=0, p_min_height=1, p_max_height=1,
 
 		p_is_charged = false, p_is_charge_source = false, p_is_unbreakable = false, p_is_metal = false, 
 		p_is_natural = false, p_innate = false, p_plays_auto = false, p_placed_at_bottom = false, 
@@ -175,6 +189,10 @@ func _init(p_name="brick", p_description="", p_height=0, p_rarity=Rarity.Common,
 
 	min_height = p_min_height
 	max_height = p_max_height
+	
+	color = p_color
+	tcolor = p_tcolor
+	cost = p_cost
 	
 	is_charged = p_is_charged
 	is_charge_source = p_is_charge_source
