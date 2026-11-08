@@ -28,109 +28,109 @@ func generate_random_brick() -> Brick:
 func get_stat(name: String) -> BrickStat:
 	return library[name]
 
-# PARAMETERS
-"name"
-"description"
-"height"
-"rarity"
-"min_height"
-"max_height"
+'''# PARAMETERS
+[ ] "name"
+[ ] "description"
+[ ] "height"
+[ ] "rarity"
+[ ] "min_height"
+[ ] "max_height"
 
 # FLAGS
-"is_charged"
-"is_charge_source"
-"is_unbreakable"
-"is_metal"
-"is_natural"
-"innate"
-"plays_auto"
-"placed_at_bottom"
-"no_draw"
-"unplayable"
-"is_immovable"
+[ ] "is_charged"
+[ ] "is_charge_source"
+[ ] "is_unbreakable"
+[ ] "is_metal"
+[ ] "is_natural"
+[ ] "innate"
+[ ] "plays_auto"
+[ ] "placed_at_bottom"
+[ ] "no_draw"
+[ ] "unplayable"
+[ ] "is_immovable"
 
 # TRIGGERS
-"on_round_start"
-"on_place"
-"on_stack_phase"
-"on_hand_phase"
+[ ] "on_round_start"
+[X] "on_place"
+[X] "on_stack_phase"
+[X] "on_hand_phase"
 # #-brick-name, #relative position, #total_height_above, #-effect, #brick-effect
-"on_brick_placed_above"
+[ ] "on_brick_placed_above"
 # #turns, #effect
-"on_turn_wait"
-"on_round_end"
-"on_break"
-"on_charge"
+[ ] "on_turn_wait"
+[ ] "on_round_end"
+[X] "on_break"
+[ ] "on_charge"'''
 
 # EFFECTS
 '''
 NUMERICAL REFERENCES, +-#:
-	[ ] height
-	[ ] stack_height
-	[ ] stack_count
-	
-	[ ] draw_height
-	[ ] draw_count
-	
-	[ ] money
-	
-	[ ] curr
-	[ ] top
-	[ ] bottom
-	
-	[ ] bricks_placed
-	
-	[ ] random_portal (excluding current position)
-	
-	[ ] evil_stack_count # for mastermind
+[X] height
+[X] stack_height
+[X] stack_count
+
+[X] draw_height
+[X] draw_count
+
+[X] money
+
+[X] curr
+[X] top
+[X] bottom
+
+[X] bricks_placed
+
+[ ] random_portal (excluding current position)
+
+[ ] evil_stack_count # for mastermind
 '''
 
 '''
 BRICK REFERENCES
-	[ ] random
-	[ ] copy
-	[ ] mode
+[X] random
+[X] copy
+[X] mode
 '''
 
 '''
 EFFECTS:
-	[ ] set_height #
-	[ ] add_height #
-	[ ] mul_height #
-    
-	[ ] add_money #
+[X] set_height #
+[X] add_height #
+[X] mul_height #
 
-	[ ] break
-	[ ] break_above #
-	[ ] break_below #
-	[ ] break_random_hand #cards
-	[ ] break_random_draw #cards
-	[ ] del_random_draw #cards
+[X] add_money #
 
-	[ ] charge # (radius)
-	
-	[ ] jump #
-	
-	[ ] draw #
-	[ ] select #
-	[ ] add_to_hand "id"
-	[ ] add_to_draw "id"
-	
-	[ ] play top of deck
-	
-	[ ] copy "id"
-	[ ] copy_at #
-	[ ] copy_height_at at #
-	
-	[ ] toggle placed_at_bottom for everything in hand
-	[ ] revert placed_at_bottom for everything in hand
-	
-	[ ] factor_b
-	[ ] multiplier_b
-	[ ] shifter
-	[ ] dirt
-	[ ] builder
-	[ ] iterator
+[X] break
+[X] break_above #
+[X] break_below #
+[X] break_random_hand #cards
+[X] break_random_draw #cards
+[X] del_random_draw #cards
+
+[X] charge # (radius)
+
+[X] jump #
+
+[X] draw #
+[X] select #
+[X] add_to_hand "id"
+[X] add_to_draw "id"
+
+[X] play top of deck
+
+[X] copy "id"
+[X] copy_at #
+[X] copy_height_at at #
+
+[ ] toggle placed_at_bottom for everything in hand
+[ ] revert placed_at_bottom for everything in hand
+
+[ ] factor_b
+[ ] multiplier_b
+[ ] shifter
+[ ] dirt
+[ ] builder
+[ ] iterator
 '''
 
 func _enter_tree() -> void:

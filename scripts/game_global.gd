@@ -100,12 +100,19 @@ func new_round():
 	for i in range(5):
 		await draw_brick()
 	
+	turn_number = 0
+	
 	round_start.emit()
 
-func draw_brick():
-	if draw.length() == 0: return
+func play_top_of_deck() -> bool:
+	if draw.length() == 0: return false
+	stack.add(draw.bricklist.pick_random())
+	return true
+
+func draw_brick() -> bool:
+	if draw.length() == 0: return false
 	hand.add(draw.bricklist.pick_random())
-	await get_tree().create_timer(0.2).timeout
+	return true
 
 # GAME
 	# ROUND
@@ -117,6 +124,10 @@ func draw_brick():
 			# BRICK PLACED ABOVE (BOTTOM TO TOP)
 
 func start_turn(brick: Brick):
+	turn_number += 1
+	
+	brick.turn_number_placed = turn_number
+	
 	hand.set_io(false, false)
 	stack.set_io(false, false)
 	
@@ -197,6 +208,22 @@ func reset_deck():
 
 func win_game():
 	game_win.emit()
+
+var seek_quantity: int = 0
+
+func seek(num: int):
+	seek_quantity = num
+	draw.set_io(false, true)
+	hand.set_io(false, false)
+	stack.set_io(true, false)
+
+func reduce_seek():
+	if seek_quantity <= 0: return
+	seek_quantity -= 1
+	if seek_quantity <= 0:
+		draw.set_io(false, false)
+		hand.set_io(false, true)
+		stack.set_io(true, false)
 
 const PARTICLE = preload("uid://c6g40ahjix7o1")
 

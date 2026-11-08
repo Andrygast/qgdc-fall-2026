@@ -7,7 +7,7 @@ func parse_effect(brick: Brick, input: String):
 	var effect: String = splitted[0]
 	var args: String = splitted[1]
 	
-	var brick_arg: BrickStat = parse_brick(brick, args)
+	var brick_arg = parse_brick(brick, args)
 	var num_arg: int = parse_num_expression(brick, args)
 	
 	match effect:
@@ -38,40 +38,72 @@ func parse_effect(brick: Brick, input: String):
 				if i < 0: break
 				await Game.stack.bricklist[i].break_brick()
 		"break_random_hand": #num
-			var random_brick: Brick = Game.hand.bricklist.pick_random() as Brick
-			await random_brick.break_brick()
+			for i in range(num_arg):
+				var random_brick: Brick = Game.hand.bricklist.pick_random() as Brick
+				await random_brick.break_brick()
 		"break_random_draw": #num
-			var random_brick: Brick = Game.draw.bricklist.pick_random() as Brick
-			await random_brick.break_brick()
+			for i in range(num_arg):
+				var random_brick: Brick = Game.draw.bricklist.pick_random() as Brick
+				await random_brick.break_brick()
 		"del_random_draw": #num
-			var random_brick: Brick = Game.draw.bricklist.pick_random() as Brick
-			random_brick.discard()
+			for i in range(num_arg):
+				var random_brick: Brick = Game.draw.bricklist.pick_random() as Brick
+				random_brick.discard()
 			
 		"charge": #num
-			brick.height = num_arg
-			await brick.spawn_particle("charge", "charged")
+			if brick.base_stat.is_charged or brick.base_stat.is_charge_source:
+				var index = Game.stack.bricklist.find(brick)
+				for i in range(index - num_arg, index + num_arg):
+					await Game.stack.bricklist[i].charge()
 		
 		"jump": #pos
+			var blist = brick.stored_container.bricklist
+			blist.pop_at(blist.find(brick))
+			blist.insert(num_arg, brick)
 			await brick.spawn_particle("jump", "jump!")
 		
 		"draw": #num
-			Game.draw_brick()
+			if Game.draw_brick():
+				await brick.spawn_particle("draw", "draw")
+			else:
+				await brick.spawn_particle("draw", "draw empty")
 		"select": #num
-			brick.spawn_particle("jump", "jump!")
+			Game.seek(num_arg)
+			await brick.spawn_particle("seek", "seek")
 		"add_to_hand": #id
-			Game.stack.bricklist.append(Game.make_brick(brick_arg))
+			var new_brick = BrickLibrary.generate_brick_from_name(brick_arg) if brick_arg is String else \
+							BrickLibrary.generate_brick_from_stat(brick_arg)
+			Game.hand.add(new_brick)
+			await brick.spawn_particle("draw", "new!")
 		"add_to_draw": #id
-			Game.draw.bricklist.append(Game.make_brick(brick_arg))
+			var new_brick = BrickLibrary.generate_brick_from_name(brick_arg) if brick_arg is String else \
+							BrickLibrary.generate_brick_from_stat(brick_arg)
+			Game.draw.add(new_brick)
+			await brick.spawn_particle("draw", "new!")
 		
 		"play_top_of_deck": # num
-			pass
+			if Game.play_top_of_deck():
+				await brick.spawn_particle("draw", "play from deck")
+			else:
+				await brick.spawn_particle("draw", "draw empty")
 		
 		"copy": #id
-			pass
+			if brick_arg is String:
+				brick.base_stat = BrickLibrary.library[brick_arg].duplicate()
+				await brick.spawn_particle("copy", brick_arg)
+			elif brick_arg is BrickStat:
+				brick.base_stat = brick_arg.duplicate()
+				await brick.spawn_particle("copy", brick_arg)
+			else:
+				printerr("copied something not a string or brickstat")
 		"copy_at": #pos
-			pass
+			if len(Game.stack.bricklist) > 0:
+				brick.base_stat = Game.stack.bricklist[num_arg].base_stat.duplicate()
+				await brick.spawn_particle("copy", "copy!")
 		"copy_height": #pos
-			pass
+			if len(Game.stack.bricklist) > 0:
+				brick.base_stat.height = Game.stack.bricklist[num_arg].base_stat.height
+				await brick.spawn_particle("height", "copy")
 		
 		_:
 			printerr("unknown effect: ", effect)
@@ -89,7 +121,7 @@ func parse_brick(brick: Brick, args: String):
 		"copy":
 			return brick.base_stat
 		"mode":
-			return "" # Game.Stack.iterate for most common
+			return Game.stack.mode() # Game.Stack.iterate for most common
 
 
 const NUM_REFERENCES = [
@@ -141,9 +173,11 @@ func parse_num_reference(brick: Brick, args: String) -> int:
 		"top": return len(Game.stack) - 1
 		"bottom": return 0
 		
-		"bricks_placed": return Game.round_bricks_placed
+		"bricks_placed": return Game.turn_number - brick.turn_number_placed
 		
-		"random_portal": return parse_num_expression(brick, "top")
+		#"random_portal":
+			#if len(Game.stack.get_indices("portal"))
+			#return Game.stack.get_indices("portal").pop_at(Game.stack.bricklist.find(brick))
 		
 		_:
 			printerr("invalid parse num reference: ", args)

@@ -6,13 +6,36 @@ func _enter_tree() -> void:
 
 func add(brick: Brick):
 	super.add(brick)
-	move_child(brick, 0)
+	if not brick.base_stat.placed_at_bottom: move_child(brick, 0)
 	
 	print("brick placed on stack")
 	
 	Game.start_turn(brick)
-	
 
+func mode() -> String:
+	if bricklist.is_empty(): return ""
+	
+	var counts: Dictionary[String, int] = {}
+	var most_common: String = bricklist[0].base_stat.name
+	var max_count = 0
+	
+	for brick in bricklist:
+		var b_name: String = brick.base_stat.name
+		if counts.has(b_name): counts[b_name] += 1
+		else: counts[b_name] = 1
+			
+		if counts[b_name] > max_count:
+			max_count = counts[b_name]
+			most_common = b_name
+			
+	return most_common
+
+func get_indices(name: String) -> Array[int]:
+	var result = []
+	for i in range(len(bricklist)):
+		if bricklist[i].base_stat.name == name:
+			result.append(i)
+	return result
 
 @export var scroll_speed: float = 64.0
 @export var smooth_speed: float = 15.0

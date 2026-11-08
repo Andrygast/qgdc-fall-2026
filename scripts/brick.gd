@@ -8,6 +8,8 @@ const BREAK_TRAUMA: float = 0.4
 
 @onready var brick_label: RichTextLabel = %BrickLabel
 
+var turn_number_placed: int = 0
+
 var height: int:
 	set(val):
 		base_stat.height = val
@@ -65,8 +67,13 @@ func break_brick():
 	
 
 func charge():
+	if not base_stat.is_metal or base_stat.is_charged: return
+	
+	await spawn_particle("charge", "charged")
+	
 	for charge_effect in base_stat.on_charge:
-		EffectParser.parse_effect(self, charge_effect)
+		await EffectParser.parse_effect(self, charge_effect)
+	
 
 func discard():
 	add_to(Game.discard)
@@ -104,6 +111,11 @@ func _on_texture_button_button_up() -> void:
 					# this brick has been purchased
 					hide_tags()
 					base_stat.cost = 0
+				
+				if Game.hovered_brick_container == Game.hand:
+					# this brick has been seeked
+					Game.reduce_seek()
+				
 				add_to(Game.hovered_brick_container)
 			else:
 				position = dragged_start_pos
