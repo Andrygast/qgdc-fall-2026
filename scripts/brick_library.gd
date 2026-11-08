@@ -197,7 +197,7 @@ func _enter_tree() -> void:
 	add_brick(BrickStat.init({"name": "compiletime_brick", "unplayable":true, "on_hand_phase":["break"], "on_break":["draw 1"], "on_draw":["unity_mod -1"], "rarity":"evil", "height":1, "description":"When held in hand: break \nWhen broken, draw a card", "color":Color(1.0, 1.0, 1.0, 1.0), "tcolor":Color(0.118, 0.867, 0.157, 1.0)}))
 	add_brick(BrickStat.init({"name": "shredder_brick", "on_brick_placed_above":[",1,,,break"], "rarity":"rare", "height":1, "description":"Breaks bricks played above it", "color":Color(0.608, 0.631, 0.765, 1.0), "tcolor":Color(0.4, 0.275, 0.498, 1.0)}))
 	#add_brick(BrickStat.init({"name": "rarity_brick", "<<on_brick_made_in_shop>>":["add_height raritycount"], "rarity":"uncommon", "height":1, "description":"When played: increases its height by the number of bricks of the chosen rarity in the stack", "color":Color(0.0, 0.0, 0.769, 1.0), "tcolor":Color(0.851, 0.535, 0.0, 1.0)}))
-	add_brick(BrickStat.init({"name": "investment_brick", "on_break":["add_money height"], "rarity":"uncommon", "height":1, "description":"When broken: gives money equal to its height", "color":Color(), "tcolor":Color(0.0, 0.729, 0.0, 1.0)}))
+	add_brick(BrickStat.init({"name": "investment_brick", "on_break":["add_money height"], "rarity":"uncommon", "max_height":3, "description":"When broken: gives money equal to its height", "color":Color(), "tcolor":Color(0.0, 0.729, 0.0, 1.0)}))
 	add_brick(BrickStat.init({"name": "plank_brick", "is_natural":true, "rarity":"common", "min_height":1, "max_height":3, "description":"A durable support for your tower", "color":Color(0.565, 0.314, 0.145, 1.0), "tcolor":Color(1.0, 0.711, 0.475, 1.0)}))
 	
 	
