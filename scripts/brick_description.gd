@@ -62,5 +62,5 @@ func _process(delta: float) -> void:
 		checked_attributes = false
 		if get_rand_desc == true:
 			get_rand_desc = false
-			namebox.text = ""
+			namebox.text = "Description"
 			descbox.text = random_decs[randi_range(0, len(random_decs) - 1)]

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://qtsoehmbpnka"]
 
 [ext_resource type="Script" uid="uid://cg7t208peh63i" path="res://end_screen.gd" id="1_kq7ac"]
+[ext_resource type="Texture2D" uid="uid://cxs3oop1xpqi0" path="res://assets/sprites/whtie_stauq.png" id="2_6e1uj"]
 
 [node name="End Screen" type="Control" unique_id=1317142340 node_paths=PackedStringArray("winlabel", "loselabel")]
 layout_mode = 3
@@ -20,13 +21,14 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 
 [node name="Wintext" type="RichTextLabel" parent="Panel" unique_id=1577704500]
+visible = false
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -268.5
+offset_left = -300.0
 offset_top = 350.0
-offset_right = 268.5
+offset_right = 300.0
 offset_bottom = 393.0
 grow_horizontal = 2
 theme_override_font_sizes/normal_font_size = 32
@@ -38,15 +40,16 @@ horizontal_alignment = 1
 vertical_alignment = 3
 
 [node name="Losetext" type="RichTextLabel" parent="Panel" unique_id=498051546]
+visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -259.5
+offset_left = -300.0
 offset_top = -190.0
-offset_right = 259.5
+offset_right = 300.0
 offset_bottom = -147.0
 grow_horizontal = 2
 grow_vertical = 2
@@ -54,6 +57,38 @@ theme_override_font_sizes/normal_font_size = 32
 text = "Loser loser chicken snoozer"
 fit_content = true
 scroll_active = false
-autowrap_mode = 0
 horizontal_alignment = 1
 vertical_alignment = 3
+
+[node name="RestartButton" type="TextureButton" parent="Panel" unique_id=385001067]
+self_modulate = Color(0.20392157, 0.7529412, 0.19215687, 1)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -64.0
+offset_top = -40.0
+offset_right = 64.0
+offset_bottom = 88.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("2_6e1uj")
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="Panel/RestartButton" unique_id=1872012268]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -11.0
+offset_bottom = 11.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Restart"
+horizontal_alignment = 1
+
+[connection signal="pressed" from="Panel/RestartButton" to="." method="_on_restart_button_pressed"]

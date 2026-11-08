@@ -13,7 +13,7 @@ var winendings : Array[String] = [
 	"a spindle that scrapes the stars!"
 ]
 
-var losetext : String = "You've lost! You survived %s rounds. %s"
+var losetext : String = "You've lost! You survived %s rounds. \n%s"
 var loseendings : Array[String] = [
 	"Maybe you should have picked that other brick in the shop instead",
 	"A little more than a leaning tower eh?",
@@ -27,11 +27,13 @@ func _enter_tree() -> void:
 	modulate.a = 0.0
 
 func win():
+	reveal()
 	winlabel.text = wintext % winendings[randi_range(0, len(winendings) - 1)]
 	winlabel.visible = true
 	
 
 func lose():
+	reveal()
 	loselabel.text = losetext % [Game.round_number, loseendings[randi_range(0, len(loseendings) - 1)]]
 	loselabel.visible = true
 
@@ -43,3 +45,7 @@ func reveal():
 		
 	await tween.finished
 	
+
+
+func _on_restart_button_pressed() -> void:
+	get_tree().reload_current_scene()

@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://qtsoehmbpnka" path="res://scenes/end_screen.tscn" id="12_2j0xv"]
 [ext_resource type="AudioStream" uid="uid://cm4nuwtlfi52s" path="res://assets/sounds/BrickBreak-01.wav" id="12_t5txy"]
 [ext_resource type="Script" uid="uid://c3ioiwdcc6q8f" path="res://scenes/audio_manager.gd" id="12_wrbyk"]
+[ext_resource type="PackedScene" uid="uid://mysi7ovfohwx" path="res://scenes/BGTile.tscn" id="13_m31wb"]
 [ext_resource type="AudioStream" uid="uid://dy1wboiv5wmf1" path="res://assets/sounds/BrickBreak-02.wav" id="13_wrbyk"]
 [ext_resource type="AudioStream" uid="uid://mao2enx6uptw" path="res://assets/sounds/BrickBreak-03.wav" id="14_t5bac"]
 [ext_resource type="AudioStream" uid="uid://bp4niychsi14u" path="res://assets/sounds/BrickPlace-01.wav" id="15_2j0xv"]
@@ -29,6 +30,9 @@
 [ext_resource type="AudioStream" uid="uid://dky5lth6j86pv" path="res://assets/sounds/CreateBrick-02.wav" id="25_ucqgo"]
 [ext_resource type="AudioStream" uid="uid://do4fddtsf3giy" path="res://assets/sounds/CreateBrick-03.wav" id="26_r8onc"]
 [ext_resource type="AudioStream" uid="uid://calrmdecqr3lc" path="res://assets/sounds/MoneyDown.wav" id="28_t5bac"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kyol5"]
+bg_color = Color(0, 0, 0, 0.7058824)
 
 [sub_resource type="Theme" id="Theme_fp2qn"]
 
@@ -145,6 +149,7 @@ offset_bottom = 158.0
 
 [node name="PanelContainer5" type="PanelContainer" parent="CanvasLayer/HUD/PanelContainer" unique_id=2002911892]
 layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_kyol5")
 
 [node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/HUD/PanelContainer/PanelContainer5" unique_id=610263416]
 layout_mode = 2
@@ -165,6 +170,7 @@ script = ExtResource("5_no0qy")
 
 [node name="PanelContainer4" type="PanelContainer" parent="CanvasLayer/HUD/PanelContainer" unique_id=1656242770]
 layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_kyol5")
 
 [node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/HUD/PanelContainer/PanelContainer4" unique_id=884597387]
 layout_mode = 2
@@ -196,6 +202,7 @@ grow_vertical = 2
 
 [node name="PanelContainer2" type="PanelContainer" parent="CanvasLayer/HUD/Left" unique_id=1232693185]
 layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_kyol5")
 
 [node name="DrawLabel" type="RichTextLabel" parent="CanvasLayer/HUD/Left/PanelContainer2" unique_id=1031502967 node_paths=PackedStringArray("container")]
 custom_minimum_size = Vector2(0, 77)
@@ -213,6 +220,7 @@ container = NodePath("../../DrawContainer/ScrollContainer/Draw")
 [node name="DrawContainer" type="PanelContainer" parent="CanvasLayer/HUD/Left" unique_id=1996663384]
 layout_mode = 2
 size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_kyol5")
 
 [node name="ScrollContainer" type="ScrollContainer" parent="CanvasLayer/HUD/Left/DrawContainer" unique_id=731665299]
 clip_contents = false
@@ -246,6 +254,7 @@ grow_vertical = 2
 
 [node name="PanelContainer3" type="PanelContainer" parent="CanvasLayer/HUD/Right" unique_id=112088042]
 layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_kyol5")
 
 [node name="HandLabel" type="RichTextLabel" parent="CanvasLayer/HUD/Right/PanelContainer3" unique_id=1854177227 node_paths=PackedStringArray("container")]
 custom_minimum_size = Vector2(0, 77)
@@ -262,6 +271,7 @@ container = NodePath("../../HandContainer/Hand")
 [node name="HandContainer" type="PanelContainer" parent="CanvasLayer/HUD/Right" unique_id=1866825841]
 layout_mode = 2
 size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_kyol5")
 
 [node name="Hand" type="VBoxContainer" parent="CanvasLayer/HUD/Right/HandContainer" unique_id=1266319240 node_paths=PackedStringArray("area")]
 layout_mode = 2
@@ -475,6 +485,13 @@ grow_vertical = 0
 theme_override_font_sizes/font_size = 24
 text = "Drag bricks here from the hand to play them"
 
+[node name="Control" parent="CanvasLayer/HUD" unique_id=2104509931 instance=ExtResource("13_m31wb")]
+layout_mode = 1
+offset_left = 882.0
+offset_top = -350.0
+offset_right = 982.0
+offset_bottom = -250.0
+
 [node name="BackgroundColor" type="ColorRect" parent="CanvasLayer/HUD" unique_id=1427649110]
 z_index = -5
 layout_mode = 1
@@ -485,6 +502,34 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
+
+[node name="Control2" parent="CanvasLayer/HUD" unique_id=580987914 instance=ExtResource("13_m31wb")]
+layout_mode = 1
+offset_left = 92.0
+offset_top = -536.0
+offset_right = 192.0
+offset_bottom = -436.0
+
+[node name="Control3" parent="CanvasLayer/HUD" unique_id=601058457 instance=ExtResource("13_m31wb")]
+layout_mode = 1
+offset_left = 128.0
+offset_top = -726.0
+offset_right = 228.0
+offset_bottom = -626.0
+
+[node name="Control4" parent="CanvasLayer/HUD" unique_id=1522229488 instance=ExtResource("13_m31wb")]
+layout_mode = 0
+offset_left = 734.0
+offset_top = -572.0
+offset_right = 834.0
+offset_bottom = -472.0
+
+[node name="Control5" parent="CanvasLayer/HUD" unique_id=1476233680 instance=ExtResource("13_m31wb")]
+layout_mode = 0
+offset_left = 1356.0
+offset_top = -476.0
+offset_right = 1456.0
+offset_bottom = -376.0
 
 [node name="End Screen" parent="CanvasLayer" unique_id=1317142340 instance=ExtResource("12_2j0xv")]
 visible = false
