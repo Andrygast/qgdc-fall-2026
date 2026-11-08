@@ -6,7 +6,7 @@ func _enter_tree() -> void:
 
 func add(brick: Brick):
 	super.add(brick)
-	if not brick.base_stat.placed_at_bottom: move_child(brick, 0)
+	if not brick.curr_stat.placed_at_bottom: move_child(brick, 0)
 	
 	print("brick placed on stack")
 	
@@ -16,11 +16,11 @@ func mode() -> String:
 	if bricklist.is_empty(): return ""
 	
 	var counts: Dictionary[String, int] = {}
-	var most_common: String = bricklist[0].base_stat.name
+	var most_common: String = bricklist[0].curr_stat.name
 	var max_count = 0
 	
 	for brick in bricklist:
-		var b_name: String = brick.base_stat.name
+		var b_name: String = brick.curr_stat.name
 		if counts.has(b_name): counts[b_name] += 1
 		else: counts[b_name] = 1
 			
@@ -33,7 +33,7 @@ func mode() -> String:
 func get_indices(name: String) -> Array[int]:
 	var result = []
 	for i in range(len(bricklist)):
-		if bricklist[i].base_stat.name == name:
+		if bricklist[i].curr_stat.name == name:
 			result.append(i)
 	return result
 

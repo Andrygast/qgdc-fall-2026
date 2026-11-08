@@ -41,7 +41,7 @@ func length() -> int:
 
 func height() -> int:
 	var total_height: int = 0
-	for b: Brick in bricklist: total_height += b.base_stat.height
+	for b: Brick in bricklist: total_height += b.curr_stat.height
 	return total_height
 
 

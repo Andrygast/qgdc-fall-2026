@@ -78,9 +78,8 @@ func start_game():
 	three_brick.set_base_stat(n_brick.duplicate().set_height(3))
 	draw.add(three_brick)
 	
-	var brick_breaker: Brick = BRICK.instantiate()
-	brick_breaker.set_base_stat(BrickLibrary.get_stat("brick_breaker").duplicate())
-	draw.add(brick_breaker)
+	var additional: Brick = BrickLibrary.generate_brick_from_name("tree_brick")
+	draw.add(additional)
 	
 	new_round()
 
@@ -96,6 +95,10 @@ func new_round():
 	draw.set_io(false, false)
 	hand.set_io(false, true)
 	stack.set_io(true, false)
+	
+	# reset all curr_stats
+	for brick in draw.bricklist:
+		brick.set_curr_stat(brick.base_stat.duplicate())
 	
 	for i in range(5):
 		await draw_brick()
@@ -134,24 +137,27 @@ func start_turn(brick: Brick):
 	await get_tree().create_timer(0.2).timeout
 	
 	# now trigger le effects
-	for effect in brick.base_stat.on_place:
+	for effect in brick.curr_stat.on_place:
 		await EffectParser.parse_effect(brick, effect)
 		await get_tree().create_timer(Delay.PLACE).timeout
 	
 	print("turn end effects started")
 	
-	for stack_brick in stack.bricklist:
-		for stack_phase_effect in stack_brick.base_stat.on_stack_phase:
+	for i in range(len(stack.bricklist)-1):
+		print(i)
+	#for stack_brick in stack.bricklist:
+		var stack_brick = stack.bricklist[i]
+		for stack_phase_effect in stack_brick.curr_stat.on_stack_phase:
 			EffectParser.parse_effect(stack_brick, stack_phase_effect)
 			await get_tree().create_timer(Delay.STACK_PHASE).timeout
 	
 	for hand_brick in hand.bricklist:
-		for hand_phase_effect in hand_brick.base_stat.on_hand_phase:
+		for hand_phase_effect in hand_brick.curr_stat.on_hand_phase:
 			EffectParser.parse_effect(hand_brick, hand_phase_effect)
 			await get_tree().create_timer(Delay.HAND_PHASE).timeout
 	
 	for stack_brick in stack.bricklist:
-		for stack_phase_effect in stack_brick.base_stat.on_brick_placed_above:
+		for stack_phase_effect in stack_brick.curr_stat.on_brick_placed_above:
 			EffectParser.parse_effect(stack_brick, stack_phase_effect)
 			await get_tree().create_timer(Delay.BRICK_PLACED_ABOVE).timeout
 	
@@ -168,7 +174,7 @@ func end_round():
 	round_end.emit()
 	
 	for stack_brick in stack.bricklist:
-		for round_end_effect in stack_brick.base_stat.on_round_end:
+		for round_end_effect in stack_brick.curr_stat.on_round_end:
 			EffectParser.parse_effect(stack_brick, round_end_effect)
 			await get_tree().create_timer(Delay.ROUND_END).timeout
 	
@@ -205,6 +211,12 @@ func reset_deck():
 		var discard_brick = discard.bricklist[i]
 		discard_brick.add_to(draw)
 		await get_tree().create_timer(0.1).timeout
+	
+	#for brick in draw.bricklist:
+		#brick.set_curr_stat(brick.base_stat.duplicate())
+	
+	for brick in draw.bricklist:
+		brick.set_curr_stat(null)
 
 func win_game():
 	game_win.emit()

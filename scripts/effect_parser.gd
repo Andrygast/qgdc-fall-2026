@@ -5,7 +5,7 @@ extends Node
 func parse_effect(brick: Brick, input: String):
 	var splitted = input.split(" ", false, 2)
 	var effect: String = splitted[0]
-	var args: String = splitted[1]
+	var args: String = splitted[1] if len(splitted) >= 2 else ""
 	
 	var brick_arg = parse_brick(brick, args)
 	var num_arg: int = parse_num_expression(brick, args)
@@ -48,10 +48,10 @@ func parse_effect(brick: Brick, input: String):
 		"del_random_draw": #num
 			for i in range(num_arg):
 				var random_brick: Brick = Game.draw.bricklist.pick_random() as Brick
-				random_brick.discard()
+				if random_brick != null: random_brick.discard()
 			
 		"charge": #num
-			if brick.base_stat.is_charged or brick.base_stat.is_charge_source:
+			if brick.curr_stat.is_charged or brick.curr_stat.is_charge_source:
 				var index = Game.stack.bricklist.find(brick)
 				for i in range(index - num_arg, index + num_arg):
 					await Game.stack.bricklist[i].charge()
@@ -89,20 +89,20 @@ func parse_effect(brick: Brick, input: String):
 		
 		"copy": #id
 			if brick_arg is String:
-				brick.base_stat = BrickLibrary.library[brick_arg].duplicate()
+				brick.set_curr_stat(BrickLibrary.library[brick_arg].duplicate())
 				await brick.spawn_particle("copy", brick_arg)
 			elif brick_arg is BrickStat:
-				brick.base_stat = brick_arg.duplicate()
+				brick.set_curr_stat(brick_arg.duplicate())
 				await brick.spawn_particle("copy", brick_arg)
 			else:
 				printerr("copied something not a string or brickstat")
 		"copy_at": #pos
 			if len(Game.stack.bricklist) > 0:
-				brick.base_stat = Game.stack.bricklist[num_arg].base_stat.duplicate()
+				brick.set_curr_stat(Game.stack.bricklist[num_arg].curr_stat.duplicate())
 				await brick.spawn_particle("copy", "copy!")
 		"copy_height": #pos
 			if len(Game.stack.bricklist) > 0:
-				brick.base_stat.height = Game.stack.bricklist[num_arg].base_stat.height
+				brick.height = Game.stack.bricklist[num_arg].height
 				await brick.spawn_particle("height", "copy")
 		
 		_:
@@ -119,9 +119,11 @@ func parse_brick(brick: Brick, args: String):
 		"random":
 			return BrickLibrary.library.keys().pick_random() # Game.all_bricks.iterate for a random
 		"copy":
-			return brick.base_stat
+			return brick.curr_stat
 		"mode":
 			return Game.stack.mode() # Game.Stack.iterate for most common
+		_:
+			return args
 
 
 const NUM_REFERENCES = [
@@ -151,17 +153,19 @@ func parse_num_expression(brick: Brick, args: String) -> int:
 	
 	var expression := Expression.new()
 	var error = expression.parse(parsed)
-	print("brick %s expression %s parsed to %s returned error %s" % [brick.base_stat.name, args, parsed, error])
+	print("brick %s expression %s parsed to %s returned error %s" % [brick.curr_stat.name, args, parsed, error])
 	if error != OK:
-		printerr("brick %s expression %s parsed to %s returned error %s" % [brick.base_stat.name, args, parsed, error])
+		printerr("brick %s expression %s parsed to %s returned error %s" % [brick.curr_stat.name, args, parsed, error])
 		return 0
 	
-	return expression.execute()
+	var result = expression.execute()
+	if result == null: return -1
+	return result
 	
 
 func parse_num_reference(brick: Brick, args: String) -> int:
 	match args:
-		"height": return brick.base_stat.height
+		"height": return brick.curr_stat.height
 		"stack_height": return Game.stack.height()
 		"stack_count": return len(Game.stack.bricklist)
 		

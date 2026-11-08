@@ -32,8 +32,8 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	if Game.hovered_brick != null:
-		namebox.text = Game.hovered_brick.base_stat.name
-		descbox.text = Game.hovered_brick.base_stat.description
+		namebox.text = Game.hovered_brick.curr_stat.name
+		descbox.text = Game.hovered_brick.curr_stat.description
 		get_rand_desc = true
 	else:
 		if get_rand_desc == true:

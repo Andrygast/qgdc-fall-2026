@@ -4,7 +4,12 @@ extends Control
 const BREAK_TRAUMA: float = 0.4
 
 @export var base_stat: BrickStat
-@export var round_stat: BrickStat
+var curr_stat: BrickStat:
+	set(val):
+		curr_stat = val
+	get:
+		if curr_stat == null: return base_stat
+		return curr_stat
 
 @onready var brick_label: RichTextLabel = %BrickLabel
 
@@ -12,10 +17,13 @@ var turn_number_placed: int = 0
 
 var height: int:
 	set(val):
-		base_stat.height = val
-		if base_stat.height <= 0: break_brick()
+		curr_stat.height = val
+		if %HeightLabel: %HeightLabel.text = str(curr_stat.height)
+		custom_minimum_size.y = Game.UNIT_SIZE * max(1, curr_stat.height)
+		
+		if curr_stat.height <= 0: break_brick()
 	get:
-		return base_stat.height
+		return curr_stat.height
 
 var dragged : bool = false
 var dragged_start_pos := Vector2()
@@ -32,7 +40,7 @@ func spawn_particle(type:String, text:String):
 	elif stored_container == Game.hand:
 		await Game.spawn_particle(type, text, global_position + Vector2(-50, -24))
 	else: # centered
-		await Game.spawn_particle(type, text, global_position + Vector2(size.x / 2, -24))
+		await Game.spawn_particle(type, text, global_position + Vector2(size.x / 2 - 40, -24))
 
 func hide_tags():
 	$CostContainer.hide()
@@ -43,21 +51,42 @@ func show_tags():
 	$RarityContainer.show()
 
 func set_base_stat(new_base: BrickStat):
+	print("set_base_stat")
 	base_stat = new_base
 	
-	if %BrickLabel: %BrickLabel.text = base_stat.name
-	if %HeightLabel: %HeightLabel.text = str(base_stat.height)
-	if %CostLabel: %CostLabel.text = str(base_stat.get_cost())
-	if %RarityLabel: %RarityLabel.text = BrickStat.Rarity.find_key(base_stat.rarity)
-	custom_minimum_size.y = Game.UNIT_SIZE * max(1, base_stat.height)
+	if curr_stat == base_stat:
+		# do not update if curr_stat is overriding
+		
+		if %BrickLabel: %BrickLabel.text = base_stat.name
+		if %HeightLabel: %HeightLabel.text = str(base_stat.height)
+		if %CostLabel: %CostLabel.text = str(base_stat.get_cost())
+		if %RarityLabel: %RarityLabel.text = BrickStat.Rarity.find_key(base_stat.rarity)
+		custom_minimum_size.y = Game.UNIT_SIZE * max(1, base_stat.height)
+		print(base_stat.height)
+		
+		$TextureButton.modulate = base_stat.color
+		$MarginContainer.modulate = base_stat.tcolor
+
+func set_curr_stat(new_stat: BrickStat):
+	curr_stat = new_stat
 	
-	$TextureButton.modulate = base_stat.color
-	$MarginContainer.modulate = base_stat.tcolor
+	if new_stat == null:
+		set_base_stat(base_stat)
+		return
+	
+	if %BrickLabel: %BrickLabel.text = curr_stat.name
+	if %HeightLabel: %HeightLabel.text = str(curr_stat.height)
+	if %CostLabel: %CostLabel.text = str(curr_stat.get_cost())
+	if %RarityLabel: %RarityLabel.text = BrickStat.Rarity.find_key(curr_stat.rarity)
+	custom_minimum_size.y = Game.UNIT_SIZE * max(1, curr_stat.height)
+	
+	$TextureButton.modulate = curr_stat.color
+	$MarginContainer.modulate = curr_stat.tcolor
 
 func break_brick():
 	await spawn_particle("break", "broke!")
 	
-	for break_effect in base_stat.on_break:
+	for break_effect in curr_stat.on_break:
 		await EffectParser.parse_effect(self, break_effect)
 	
 	discard()
@@ -70,11 +99,11 @@ func break_brick():
 	
 
 func charge():
-	if not base_stat.is_metal or base_stat.is_charged: return
+	if not curr_stat.is_metal or curr_stat.is_charged: return
 	
 	await spawn_particle("charge", "charged")
 	
-	for charge_effect in base_stat.on_charge:
+	for charge_effect in curr_stat.on_charge:
 		await EffectParser.parse_effect(self, charge_effect)
 	
 
@@ -108,12 +137,12 @@ func _on_texture_button_button_up() -> void:
 			Game.hovered_brick_container != stored_container and \
 			Game.hovered_brick_container.can_input:
 			
-			if Game.money >= base_stat.cost:
-				Game.money -= base_stat.cost
+			if Game.money >= curr_stat.cost:
+				Game.money -= curr_stat.cost
 				if Game.hovered_brick_container == Game.draw:
 					# this brick has been purchased
 					hide_tags()
-					base_stat.cost = 0
+					curr_stat.cost = 0
 				
 				if Game.hovered_brick_container == Game.hand:
 					# this brick has been seeked
