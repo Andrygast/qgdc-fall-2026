@@ -77,22 +77,21 @@ func start_game():
 	for i in range(5):
 		var one_brick: Brick = BRICK.instantiate()
 		one_brick.set_base_stat(n_brick.duplicate().set_height(1))
-		draw.add(one_brick)
+		draw.add(one_brick.permanent())
 	
 	for i in range(3):
 		var two_brick: Brick = BRICK.instantiate()
 		two_brick.set_base_stat(n_brick.duplicate().set_height(2))
-		draw.add(two_brick)
+		draw.add(two_brick.permanent())
 	
 	var three_brick: Brick = BRICK.instantiate()
 	three_brick.set_base_stat(n_brick.duplicate().set_height(3))
-	draw.add(three_brick)
+	draw.add(three_brick.permanent())
 	
-	draw.add(BrickLibrary.generate_brick_from_name("seeker_brick"))
-	#draw.add(BrickLibrary.generate_brick_from_name("loop_brick"))
-	#draw.add(BrickLibrary.generate_brick_from_name("brick_breaker"))
-	#draw.add(BrickLibrary.generate_brick_from_name("tungsten_brick"))
-	#draw.add(BrickLibrary.generate_brick_from_name("hammer"))
+	draw.add(BrickLibrary.generate_brick_from_name("battery_brick").permanent())
+	draw.add(BrickLibrary.generate_brick_from_name("greedy_brick").permanent())
+	draw.add(BrickLibrary.generate_brick_from_name("copper_brick").permanent())
+	draw.add(BrickLibrary.generate_brick_from_name("brick_phone").permanent())
 	
 	new_round()
 
@@ -188,6 +187,10 @@ func start_turn(brick: Brick):
 		var stack_brick = stack.bricklist[i]
 		for stack_phase_effect in stack_brick.curr_stat.on_stack_phase:
 			EffectParser.parse_effect(stack_brick, stack_phase_effect)
+			await get_tree().create_timer(Delay.STACK_PHASE).timeout
+		
+		if stack_brick.curr_stat.is_charge_source or stack_brick.curr_stat.is_charged:
+			EffectParser.parse_effect(stack_brick, "charge 1")
 			await get_tree().create_timer(Delay.STACK_PHASE).timeout
 	
 	for hand_brick in hand.bricklist:
@@ -292,21 +295,31 @@ func reset_deck():
 	# return all hand bricks to draw pile
 	for i in range(len(hand.bricklist)-1, -1, -1):
 		var hand_brick = hand.bricklist[i]
-		hand_brick.add_to(draw)
-		play_sound("draw")
+		if hand_brick.belongs_to_deck:
+			hand_brick.add_to(draw)
+			play_sound("draw")
+		else:
+			hand_brick.delete()
 		await get_tree().create_timer(0.1).timeout
 	
 	# return all stack bricks to draw pile
 	for i in range(len(stack.bricklist)-1, -1, -1):
 		var stack_brick = stack.bricklist[i]
-		stack_brick.add_to(draw)
-		play_sound("draw")
+		if stack_brick.belongs_to_deck:
+			stack_brick.add_to(draw)
+			play_sound("draw")
+		else:
+			stack_brick.delete()
 		await get_tree().create_timer(0.1).timeout
 	
 	# return all discard bricks to draw pile
 	for i in range(len(discard.bricklist)-1, -1, -1):
 		var discard_brick = discard.bricklist[i]
-		discard_brick.add_to(draw)
+		if discard_brick.belongs_to_deck:
+			discard_brick.add_to(draw)
+			play_sound("draw")
+		else:
+			discard_brick.delete()
 		await get_tree().create_timer(0.1).timeout
 	
 	#for brick in draw.bricklist:
