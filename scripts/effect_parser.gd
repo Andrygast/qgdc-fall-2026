@@ -144,6 +144,7 @@ func parse_effect(brick: Brick, input: String):
 			else: brick.stored_container.set_index(brick, index-1)
 			await brick.spawn_particle("jump", "jump!")
 		"claw_b":
+			print("claw buff", num_arg)
 			Game.stack.claw_buff = num_arg
 		"same_add":
 			for draw_brick: Brick in Game.draw.bricklist:

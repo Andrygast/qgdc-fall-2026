@@ -65,7 +65,7 @@ func get_indices(name: String) -> Array[int]:
 
 @export var scroll_speed: float = 64.0
 @export var smooth_speed: float = 15.0
-@onready var target_y: float = position.y
+@onready var target_y: float = 0
 @onready var ground: Panel = $"../Ground"
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -76,14 +76,13 @@ func _unhandled_input(event: InputEvent) -> void:
 				
 			MOUSE_BUTTON_WHEEL_DOWN:
 				target_y -= scroll_speed
-		print(target_y)
 		target_y = max(0, target_y)
 		
 
 func _process(delta: float) -> void:
 	super._process(delta)
-	position.y = lerp(position.y, target_y, smooth_speed * delta)
-	ground.position.y = 1016 + position.y
+	position.y = lerp(position.y, target_y-size.y + 1080 - 64, smooth_speed * delta)
+	ground.position.y = 1016 + position.y - (-size.y + 1080 - 64 )
 
 
 func _on_rtb_button_pressed() -> void:

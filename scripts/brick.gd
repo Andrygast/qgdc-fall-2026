@@ -146,7 +146,7 @@ func _on_texture_button_button_up() -> void:
 			if Game.money < curr_stat.cost:
 				position = dragged_start_pos
 				spawn_particle("money", "no money!")
-			elif curr_stat.unplayable:
+			elif curr_stat.unplayable and Game.hovered_brick_container == Game.stack:
 				position = dragged_start_pos
 				spawn_particle("special", "unplayable")
 			else:
