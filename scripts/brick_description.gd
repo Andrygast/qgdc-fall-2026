@@ -55,13 +55,11 @@ func _process(delta: float) -> void:
 			if Game.hovered_brick.curr_stat.unplayable:
 				desc_text += "\n[color=magenta]Unplayable[/color]"
 			old_brick = Game.hovered_brick
-
 		namebox.text = Game.hovered_brick.curr_stat.name
 		descbox.text = Game.hovered_brick.curr_stat.description + desc_text
 		get_rand_desc = true
 	else:
 		checked_attributes = false
-		desc_text = ""
 		if get_rand_desc == true:
 			get_rand_desc = false
 			namebox.text = ""

@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://qtsoehmbpnka"]
+
+[ext_resource type="Script" uid="uid://cg7t208peh63i" path="res://end_screen.gd" id="1_kq7ac"]
+
+[node name="End Screen" type="Control" unique_id=1317142340 node_paths=PackedStringArray("winlabel", "loselabel")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_kq7ac")
+winlabel = NodePath("Panel/Wintext")
+loselabel = NodePath("Panel/Losetext")
+
+[node name="Panel" type="Panel" parent="." unique_id=1452267929]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Wintext" type="RichTextLabel" parent="Panel" unique_id=1577704500]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -268.5
+offset_top = 350.0
+offset_right = 268.5
+offset_bottom = 393.0
+grow_horizontal = 2
+theme_override_font_sizes/normal_font_size = 32
+text = "Winner winner chicken dinner"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 3
+
+[node name="Losetext" type="RichTextLabel" parent="Panel" unique_id=498051546]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -259.5
+offset_top = -190.0
+offset_right = 259.5
+offset_bottom = -147.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/normal_font_size = 32
+text = "Loser loser chicken snoozer"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 3

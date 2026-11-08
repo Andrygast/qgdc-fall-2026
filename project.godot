@@ -33,6 +33,7 @@ window/stretch/aspect="expand"
 [gui]
 
 theme/custom="uid://b2rvynb0kllvo"
+theme/custom_font="uid://wm6rp6djd6wf"
 
 [physics]
 

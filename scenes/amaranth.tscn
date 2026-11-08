@@ -11,6 +11,7 @@
 [ext_resource type="Script" uid="uid://bv1h5svhxfb6w" path="res://scripts/money_label.gd" id="5_qtmlc"]
 [ext_resource type="Script" uid="uid://bfxpffcyq0nte" path="res://scripts/discard.gd" id="6_qtmlc"]
 [ext_resource type="PackedScene" uid="uid://1co0rbfklnat" path="res://scenes/shop.tscn" id="11_no0qy"]
+[ext_resource type="PackedScene" uid="uid://qtsoehmbpnka" path="res://scenes/end_screen.tscn" id="12_2j0xv"]
 [ext_resource type="AudioStream" uid="uid://cm4nuwtlfi52s" path="res://assets/sounds/BrickBreak-01.wav" id="12_t5txy"]
 [ext_resource type="Script" uid="uid://c3ioiwdcc6q8f" path="res://scenes/audio_manager.gd" id="12_wrbyk"]
 [ext_resource type="AudioStream" uid="uid://dy1wboiv5wmf1" path="res://assets/sounds/BrickBreak-02.wav" id="13_wrbyk"]
@@ -28,6 +29,8 @@
 [ext_resource type="AudioStream" uid="uid://dky5lth6j86pv" path="res://assets/sounds/CreateBrick-02.wav" id="25_ucqgo"]
 [ext_resource type="AudioStream" uid="uid://do4fddtsf3giy" path="res://assets/sounds/CreateBrick-03.wav" id="26_r8onc"]
 [ext_resource type="AudioStream" uid="uid://calrmdecqr3lc" path="res://assets/sounds/MoneyDown.wav" id="28_t5bac"]
+
+[sub_resource type="Theme" id="Theme_fp2qn"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wrbyk"]
 bg_color = Color(0, 0, 0, 0.50980395)
@@ -136,8 +139,8 @@ max_rotation = 5.0
 [node name="PanelContainer" type="VBoxContainer" parent="CanvasLayer/HUD" unique_id=1393381797]
 z_index = 1
 layout_mode = 1
-offset_left = 195.0
-offset_right = 395.0
+offset_left = 250.0
+offset_right = 450.0
 offset_bottom = 158.0
 
 [node name="PanelContainer5" type="PanelContainer" parent="CanvasLayer/HUD/PanelContainer" unique_id=2002911892]
@@ -188,7 +191,7 @@ offset_bottom = 1080.0
 layout_mode = 1
 anchors_preset = 9
 anchor_bottom = 1.0
-offset_right = 200.0
+offset_right = 256.0
 grow_vertical = 2
 
 [node name="PanelContainer2" type="PanelContainer" parent="CanvasLayer/HUD/Left" unique_id=1232693185]
@@ -212,11 +215,14 @@ layout_mode = 2
 size_flags_vertical = 3
 
 [node name="ScrollContainer" type="ScrollContainer" parent="CanvasLayer/HUD/Left/DrawContainer" unique_id=731665299]
+clip_contents = false
 layout_mode = 2
 
 [node name="Draw" type="VBoxContainer" parent="CanvasLayer/HUD/Left/DrawContainer/ScrollContainer" unique_id=1824514249 node_paths=PackedStringArray("area")]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
 theme_override_constants/separation = 16
 script = ExtResource("4_lqk6q")
 area = NodePath("../../../../DrawArea")
@@ -228,7 +234,7 @@ offset_right = 1920.0
 offset_bottom = 1080.0
 
 [node name="Right" type="VBoxContainer" parent="CanvasLayer/HUD" unique_id=1720231096]
-custom_minimum_size = Vector2(200, 0)
+custom_minimum_size = Vector2(256, 0)
 layout_mode = 1
 anchors_preset = 11
 anchor_left = 1.0
@@ -266,6 +272,7 @@ area = NodePath("../../../HandArea")
 [node name="PanelContainer2" type="PanelContainer" parent="CanvasLayer/HUD/Right" unique_id=1666354945]
 custom_minimum_size = Vector2(0, 300)
 layout_mode = 2
+theme = SubResource("Theme_fp2qn")
 theme_override_styles/panel = SubResource("StyleBoxFlat_wrbyk")
 
 [node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/HUD/Right/PanelContainer2" unique_id=453620069]
@@ -326,9 +333,9 @@ area = NodePath("../StackArea")
 
 [node name="RTB button" type="Button" parent="CanvasLayer/HUD" unique_id=1716445749]
 layout_mode = 0
-offset_left = 1590.0
+offset_left = 1535.0
 offset_top = 890.0
-offset_right = 1700.0
+offset_right = 1645.0
 offset_bottom = 1000.0
 theme_override_font_sizes/font_size = 24
 text = "Return to bottom"
@@ -390,9 +397,9 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 195.0
+offset_left = 250.0
 offset_top = 0.5
-offset_right = -200.0
+offset_right = -250.0
 offset_bottom = -0.5
 grow_horizontal = 2
 grow_vertical = 2
@@ -435,12 +442,28 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -760.0
+offset_left = -704.0
 offset_top = -64.0
-offset_right = 760.0
+offset_right = 704.0
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_styles/panel = SubResource("StyleBoxFlat_lrya8")
+
+[node name="Label" type="Label" parent="CanvasLayer/HUD/Ground" unique_id=2009034623]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -206.5
+offset_top = -22.0
+offset_right = 206.5
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 24
+text = "Drag bricks here from the hand to play them"
 
 [node name="BackgroundColor" type="ColorRect" parent="CanvasLayer/HUD" unique_id=1427649110]
 z_index = -5
@@ -452,6 +475,10 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
+
+[node name="End Screen" parent="CanvasLayer" unique_id=1317142340 instance=ExtResource("12_2j0xv")]
+visible = false
+z_index = 3
 
 [node name="AudioManager" type="Node" parent="." unique_id=623954672 node_paths=PackedStringArray("breakaudio", "placeaudio", "drawaudio", "chargeaudio", "explodeaudio", "createaudio", "buyaudio")]
 script = ExtResource("12_wrbyk")

@@ -9,6 +9,7 @@ var discard: Discard
 var shop: Shop
 var descriptor: BrickDescription
 var audiomanager: AudioManager
+var endscreen : EndScreen
 
 var goal_line: GoalLine
 
@@ -38,6 +39,7 @@ signal game_start()
 signal round_start()
 signal round_end()
 signal game_win()
+signal game_lose()
 
 const BRICK: PackedScene = preload("uid://cf50851oyxqs3")
 const UNIT_SIZE: int = 32
@@ -227,6 +229,8 @@ func start_turn(brick: Brick):
 	if stack.height() >= goal:
 		end_round()
 	else:
+		if check_loss():
+			lose_game()
 		if brick.curr_stat.no_draw:
 			await brick.spawn_particle("draw", "no draw!")
 		else:
@@ -236,6 +240,22 @@ func start_turn(brick: Brick):
 			draw.set_io(false, false)
 			hand.set_io(false, true)
 			stack.set_io(true, false)
+
+func check_loss() -> bool:
+	if draw.height() == 0:
+		if hand.height() == 0:
+			print("no more")
+			return true
+		
+		else:
+			for i : Brick in hand.bricklist:
+				if i.base_stat.unplayable == false:
+					print("playable")
+					return false
+			print("no playable")
+			return true
+	print("more to draw")
+	return false
 
 func end_round():
 	print("round won")
@@ -294,6 +314,13 @@ func reset_deck():
 
 func win_game():
 	game_win.emit()
+	endscreen.win()
+
+func lose_game():
+	print("gameover")
+	game_lose.emit()
+	endscreen.visible = true
+	endscreen.lose()
 
 var seek_quantity: int = 0
 
