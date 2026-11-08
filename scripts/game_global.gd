@@ -89,6 +89,9 @@ func start_game():
 	draw.add(three_brick)
 	
 	draw.add(BrickLibrary.generate_brick_from_name("seeker_brick"))
+	#draw.add(BrickLibrary.generate_brick_from_name("loop_brick"))
+	#draw.add(BrickLibrary.generate_brick_from_name("brick_breaker"))
+	#draw.add(BrickLibrary.generate_brick_from_name("tungsten_brick"))
 	#draw.add(BrickLibrary.generate_brick_from_name("hammer"))
 	
 	new_round()
@@ -325,6 +328,9 @@ func lose_game():
 var seek_quantity: int = 0
 
 func seek(num: int):
+	if draw.length() <= 0:
+		seek_quantity = 0
+		return
 	seek_quantity = num
 	draw.set_io(false, true)
 	hand.set_io(true, false)
@@ -333,7 +339,7 @@ func seek(num: int):
 func reduce_seek():
 	if seek_quantity <= 0: return
 	seek_quantity -= 1
-	if seek_quantity <= 0:
+	if draw.length() <= 0 or seek_quantity <= 0:
 		draw.set_io(false, false)
 		hand.set_io(false, true)
 		stack.set_io(true, false)

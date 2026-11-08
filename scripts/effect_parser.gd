@@ -34,11 +34,13 @@ func parse_effect(brick: Brick, input: String):
 				var index = Game.stack.bricklist.find(brick)
 				if index + i >= Game.stack.length(): break
 				await Game.stack.bricklist[index+1].break_brick()
+				if Game.stack.bricklist[index+1].curr_stat.is_unbreakable: break
 		"break_below": #num
 			for i in range(num_arg):
 				var index = Game.stack.bricklist.find(brick)
 				if index-i < 0: break
 				await Game.stack.bricklist[index-1].break_brick()
+				if Game.stack.bricklist[index-1].curr_stat.is_unbreakable: break
 		"break_random_hand": #num
 			for i in range(num_arg):
 				var random_brick: Brick = Game.hand.bricklist.pick_random() as Brick
@@ -97,15 +99,18 @@ func parse_effect(brick: Brick, input: String):
 				if newstat.height == 0: newstat.height = randi_range(newstat.min_height, newstat.max_height)
 				brick.set_curr_stat(newstat)
 				await brick.spawn_particle("copy", brick_arg)
+				for place_effect in brick.curr_stat.on_place: await EffectParser.parse_effect(brick, place_effect)
 			elif brick_arg is BrickStat:
 				brick.set_curr_stat(brick_arg.duplicate())
 				await brick.spawn_particle("copy", brick_arg)
+				for place_effect in brick.curr_stat.on_place: await EffectParser.parse_effect(brick, place_effect)
 			else:
 				printerr("copied something not a string or brickstat")
 		"copy_at": #pos
 			if len(Game.stack.bricklist) > 0:
 				brick.set_curr_stat(Game.stack.bricklist[num_arg].curr_stat.duplicate())
 				await brick.spawn_particle("copy", "copy!")
+				for place_effect in brick.curr_stat.on_place: await EffectParser.parse_effect(brick, place_effect)
 		"copy_height": #pos
 			if len(Game.stack.bricklist) > 0:
 				brick.height = Game.stack.bricklist[num_arg].height
@@ -115,7 +120,7 @@ func parse_effect(brick: Brick, input: String):
 			Game.stack.next_placed_at_bottom = true
 		"height_buff":
 			Game.stack.add_height_buff(num_arg, brick.height)
-			await brick.spawn_particle("height", "height buff")
+			#await brick.spawn_particle("height", "height buff")
 		"factor_b":
 			if Game.stack.length() >= 2:
 				if Game.stack.undertop().curr_stat.name == "factor_brick":
@@ -127,7 +132,7 @@ func parse_effect(brick: Brick, input: String):
 		"multiplier_b":
 			# multiply by the first n-brick below it
 			var index = Game.stack.bricklist.find(brick)
-			for i in range(index -1, 0, -1):
+			for i in range(index -1, -1, -1):
 				if i < 0: break
 				if Game.stack.bricklist[i].curr_stat.name == "n_brick":
 					brick.height *= Game.stack.bricklist[i].height
@@ -202,13 +207,13 @@ const NUM_REFERENCES = [
 	"height",
 	"money",
 	"curr",
+	"undertop",
 	"top",
 	"bottom",
 	
 	"bricks_placed",
 	
 	"random_portal",
-	
 ]
 
 func parse_num_expression(brick: Brick, args: String) -> float:
@@ -234,14 +239,15 @@ func parse_num_reference(brick: Brick, args: String) -> int:
 	match args:
 		"height": return brick.curr_stat.height
 		"stack_height": return Game.stack.height()
-		"stack_count": return len(Game.stack.bricklist)
+		"stack_count": return Game.stack.length()
 		
 		"draw_height": return Game.draw.height()
-		"draw_count": return len(Game.draw.bricklist)
+		"draw_count": return Game.draw.length()
 			
 		"money": return Game.money
 		"curr": return Game.stack.bricklist.find(brick)
-		"top": return len(Game.stack.bricklist) - 1
+		"undertop": return Game.stack.length() - 2 if Game.stack.length() >= 2 else Game.stack.length()-1
+		"top": return Game.stack.length() - 1
 		"bottom": return 0
 		
 		"bricks_placed": return Game.turn_number - brick.turn_number_placed

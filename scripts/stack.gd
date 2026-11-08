@@ -27,11 +27,11 @@ func add(brick: Brick):
 	if len(height_buff) > 0:
 		var buff = height_buff.pop_front()
 		brick.height += buff
-		await brick.spawn_particle("height", buff)
+		await brick.spawn_particle("height", str(buff))
 	
 	if claw_buff > 0 and brick.curr_stat.name == "claw_brick":
 		brick.height += claw_buff
-		await brick.spawn_particle("height", claw_buff)
+		await brick.spawn_particle("height", str(claw_buff))
 	
 	
 	print("brick placed on stack")
