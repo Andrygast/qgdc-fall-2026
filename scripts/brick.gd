@@ -79,12 +79,12 @@ func _process(delta: float) -> void:
 
 
 func add_to(new_container : BrickContainer):
-	if stored_container: stored_container.remove(self)
 	new_container.add(self)
-	stored_container = new_container
 	
 
 func _on_texture_button_button_down() -> void:
+	if not stored_container.can_output: return
+	
 	mouse_offset = get_local_mouse_position()
 	dragged = true
 	dragged_start_pos = position
@@ -95,7 +95,9 @@ func _on_texture_button_button_up() -> void:
 		dragged = false
 		z_index = 0
 		
-		if Game.hovered_brick_container and Game.hovered_brick_container != stored_container:
+		if Game.hovered_brick_container and \
+			Game.hovered_brick_container != stored_container and \
+			Game.hovered_brick_container.can_input:
 			add_to(Game.hovered_brick_container)
 		else:
 			position = dragged_start_pos

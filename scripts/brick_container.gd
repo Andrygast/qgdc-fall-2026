@@ -3,6 +3,13 @@ class_name BrickContainer
 
 @export var area : Control
 
+@export var can_output: bool = false
+@export var can_input: bool = false
+
+func set_io(can_in:bool, can_out:bool):
+	can_input = can_in
+	can_output = can_out
+
 var bricklist : Array[Brick] = []
 
 var is_hovered: bool = false
@@ -13,10 +20,13 @@ signal brick_removed(brick: Brick)
 func add(brick: Brick):
 	bricklist.append(brick)
 	
-	if brick.get_parent() != null:
-		brick.reparent(self)
-	else:
-		add_child(brick)
+	if brick.stored_container and brick.stored_container != self:
+		brick.stored_container.remove(brick)
+	
+	if brick.get_parent() != null: brick.reparent(self)
+	else: add_child(brick)
+	
+	brick.stored_container = self
 	
 	brick_added.emit(brick)
 

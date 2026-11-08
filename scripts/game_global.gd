@@ -91,7 +91,19 @@ func new_round():
 	
 	goal += goal_progression[round_number]
 	
+	draw.set_io(false, false)
+	hand.set_io(false, true)
+	stack.set_io(true, false)
+	
+	for i in range(5):
+		await draw_brick()
+	
 	round_start.emit()
+
+func draw_brick():
+	if draw.length() == 0: return
+	hand.add(draw.bricklist.pick_random())
+	await get_tree().create_timer(0.2).timeout
 
 # GAME
 	# ROUND
@@ -102,7 +114,17 @@ func new_round():
 			# HAND PHASE (TOP TO BOTTOM)
 			# BRICK PLACED ABOVE (BOTTOM TO TOP)
 
-func end_turn(played_brick: Brick):
+func start_turn(brick: Brick):
+	hand.set_io(false, false)
+	stack.set_io(false, false)
+	
+	await get_tree().create_timer(0.2).timeout
+	
+	# now trigger le effects
+	for effect in brick.base_stat.on_place:
+		await EffectParser.parse_effect(brick, effect)
+		await get_tree().create_timer(Delay.PLACE).timeout
+	
 	print("turn end effects started")
 	
 	for stack_brick in stack.bricklist:
@@ -122,6 +144,10 @@ func end_turn(played_brick: Brick):
 	
 	if stack.height() >= goal:
 		end_round()
+	else:
+		draw_brick()
+		hand.set_io(false, true)
+		stack.set_io(true, false)
 
 func end_round():
 	print("round won")
@@ -143,7 +169,7 @@ func end_round():
 	
 	await get_tree().create_timer(1.0).timeout
 	
-	open_shop()
+	shop.open()
 
 func reset_deck():
 	for i in range(-1, -1, -1):
@@ -166,9 +192,6 @@ func reset_deck():
 		var discard_brick = discard.bricklist[i]
 		discard_brick.add_to(draw)
 		await get_tree().create_timer(0.1).timeout
-	
-func open_shop():
-	shop.open()
 
 func win_game():
 	game_win.emit()

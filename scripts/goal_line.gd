@@ -8,6 +8,7 @@ func _enter_tree() -> void:
 
 func _process(delta: float) -> void:
 	$Stacknumber.text = str(Game.stack.height())
+	position.y = Game.stack.position.y + Game.stack.size.y - Game.UNIT_SIZE * Game.goal
 
 func set_goal():
 	$GoalText.text = goaltexttemplate % Game.goal

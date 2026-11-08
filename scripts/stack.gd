@@ -10,11 +10,27 @@ func add(brick: Brick):
 	
 	print("brick placed on stack")
 	
-	await get_tree().create_timer(0.2).timeout
+	Game.start_turn(brick)
 	
-	# now trigger le effects
-	for effect in brick.base_stat.on_place:
-		await EffectParser.parse_effect(brick, effect)
-	
-	
-	Game.end_turn(brick)
+
+
+@export var scroll_speed: float = 64.0
+@export var smooth_speed: float = 15.0
+@onready var target_y: float = position.y
+@onready var ground: Panel = $"../Ground"
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.pressed:
+		match event.button_index:
+			MOUSE_BUTTON_WHEEL_UP:
+				target_y -= scroll_speed
+				
+			MOUSE_BUTTON_WHEEL_DOWN:
+				target_y += scroll_speed
+		print(target_y)
+		target_y = clampf(target_y, 0, 1000)
+
+func _process(delta: float) -> void:
+	super._process(delta)
+	position.y = lerp(position.y, target_y, smooth_speed * delta)
+	ground.position.y = 1016 + position.y

@@ -12,13 +12,12 @@ func _ready() -> void:
 	Game.shop = self
 
 func open():
+	Game.draw.set_io(true, false)
+	Game.stack.set_io(false, false)
+	Game.hand.set_io(false, false)
+	
 	visible = true
 	refresh()
-	# get 5 bricks in the shop
-	
-	# generate item tags with 
-	
-	pass
 
 func refresh():
 	for brick : Brick in MainCont.bricklist:
@@ -31,18 +30,10 @@ func refresh():
 	
 	
 	for i in MainSize:
-		print("made brick")
-		MainCont.add(generate())
+		MainCont.add(BrickLibrary.generate_random_brick())
 	
 	for i in NSize:
-		NCont.add(gen_n())
-	
-
-func generate() -> Brick:
-	return BrickLibrary.generate_random_brick()
-
-func gen_n():
-	return BrickLibrary.generate_brick_from_name("n_brick")
+		NCont.add(BrickLibrary.generate_brick_from_name("n_brick"))
 
 	
 func close():

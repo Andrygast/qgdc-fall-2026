@@ -15,6 +15,9 @@
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lqk6q"]
 bg_color = Color(1, 1, 1, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lrya8"]
+bg_color = Color(1, 1, 1, 1)
+
 [node name="Amaranth" type="Node2D" unique_id=969222511]
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1244215122]
@@ -114,17 +117,20 @@ horizontal_alignment = 1
 vertical_alignment = 1
 script = ExtResource("4_a3iyl")
 format_text = "DRAW: {length}"
-container = NodePath("../../DrawContainer/Draw")
+container = NodePath("../../DrawContainer/ScrollContainer/Draw")
 
 [node name="DrawContainer" type="PanelContainer" parent="CanvasLayer/HUD/Left" unique_id=1996663384]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Draw" type="VBoxContainer" parent="CanvasLayer/HUD/Left/DrawContainer" unique_id=1824514249 node_paths=PackedStringArray("area")]
+[node name="ScrollContainer" type="ScrollContainer" parent="CanvasLayer/HUD/Left/DrawContainer" unique_id=731665299]
+layout_mode = 2
+
+[node name="Draw" type="VBoxContainer" parent="CanvasLayer/HUD/Left/DrawContainer/ScrollContainer" unique_id=1824514249 node_paths=PackedStringArray("area")]
 unique_name_in_owner = true
 layout_mode = 2
 script = ExtResource("4_lqk6q")
-area = NodePath("../../../DrawArea")
+area = NodePath("../../../../DrawArea")
 
 [node name="HandArea" type="Control" parent="CanvasLayer/HUD" unique_id=827594126]
 anchors_preset = 0
@@ -204,8 +210,10 @@ anchor_right = 0.5
 anchor_bottom = 1.0
 offset_left = -100.0
 offset_right = 100.0
+offset_bottom = -64.0
 grow_horizontal = 2
 grow_vertical = 2
+pivot_offset_ratio = Vector2(0, 1)
 mouse_filter = 2
 theme_override_constants/separation = 0
 alignment = 2
@@ -219,10 +227,11 @@ anchors_preset = 14
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
-offset_top = -2.5
-offset_bottom = 2.5
+offset_top = -540.0
+offset_bottom = -535.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 script = ExtResource("5_ay3et")
 
 [node name="GoalText" type="RichTextLabel" parent="CanvasLayer/HUD/Goal" unique_id=1855003977]
@@ -243,15 +252,15 @@ fit_content = true
 autowrap_mode = 0
 
 [node name="Panel" type="Panel" parent="CanvasLayer/HUD/Goal" unique_id=1249965625]
-custom_maximum_size = Vector2(-1, 1)
+custom_maximum_size = Vector2(-1, 4)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 195.0
-offset_top = 2.0
+offset_top = 0.5
 offset_right = -200.0
-offset_bottom = -2.5
+offset_bottom = -0.5
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_lqk6q")
@@ -285,9 +294,20 @@ offset_bottom = 963.0
 grow_horizontal = 1
 grow_vertical = 1
 
-[node name="BackgroundColor" type="ColorRect" parent="CanvasLayer/HUD" unique_id=1427649110]
-visible = false
+[node name="Ground" type="Panel" parent="CanvasLayer/HUD" unique_id=2102195267]
 z_index = -1
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -64.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_lrya8")
+
+[node name="BackgroundColor" type="ColorRect" parent="CanvasLayer/HUD" unique_id=1427649110]
+z_index = -5
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
