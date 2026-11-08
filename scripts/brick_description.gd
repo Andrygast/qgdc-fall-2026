@@ -4,9 +4,11 @@ extends VBoxContainer
 @export var namebox : RichTextLabel
 @export var descbox : RichTextLabel
 
-
+var old_brick : Brick
+var desc_text : String
 
 var get_rand_desc : bool = true
+var checked_attributes = false
 var random_decs  : Array[String] = [
 	"Hello there, I am a description",
 	"Give this game [wave]full points[/wave] in your jam review!",
@@ -34,10 +36,32 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	if Game.hovered_brick != null:
+		if old_brick != Game.hovered_brick:
+			desc_text = ""
+			if Game.hovered_brick.curr_stat.is_charged:
+				desc_text += "\n[color=gold]Charged![/color]"
+			if Game.hovered_brick.curr_stat.is_charge_source:
+				desc_text += "\n[color=yellow]Charger[/color]"
+			if Game.hovered_brick.curr_stat.is_immovable:
+				desc_text += "\n[color=indigo]Unmovable[/color]"
+			if Game.hovered_brick.curr_stat.is_metal:
+				desc_text += "\n[color=web_gray]Conductor[/color]"
+			if Game.hovered_brick.curr_stat.is_unbreakable:
+				desc_text += "\n[color=medium_blue]Unbreakable[/color]"
+			if Game.hovered_brick.curr_stat.no_draw:
+				desc_text += "\n[color=dark_red]No Draw[/color]"
+			if Game.hovered_brick.curr_stat.plays_auto:
+				desc_text += "\n[color=orange]Plays Automatically[/color]"
+			if Game.hovered_brick.curr_stat.unplayable:
+				desc_text += "\n[color=magenta]Unplayable[/color]"
+			old_brick = Game.hovered_brick
+
 		namebox.text = Game.hovered_brick.curr_stat.name
-		descbox.text = Game.hovered_brick.curr_stat.description
+		descbox.text = Game.hovered_brick.curr_stat.description + desc_text
 		get_rand_desc = true
 	else:
+		checked_attributes = false
+		desc_text = ""
 		if get_rand_desc == true:
 			get_rand_desc = false
 			namebox.text = ""
