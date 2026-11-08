@@ -7,20 +7,21 @@ extends VBoxContainer
 var get_rand_desc : bool = true
 var random_decs  : Array[String] = [
 	"Hello there, I am a description",
-	"Give this game full points in your jam review!",
-	"Hit the like and subscribe button to never miss another upload",
-	"Wishlist Superant on Steam!",
+	"Give this game [wave]full points[/wave] in your jam review!",
+	"Hit the [color=dodger_blue]like[/color] and [color=red]subscribe[/color] button to never miss another upload",
+	"[rainbow freq=12.0, speed=0.02]Wishlist Superant on Steam![/rainbow]",
 	"Consider joining Queen's Indie Development Studio!",
 	"Wow, your hand looks bricked up!",
 	"Wow, your deck looks bricked up!",
 	"Wow, your tower looks bricked up!",
 	"Hopefully nobody tries to slay your spire!",
-	"Reach the goal exactly to get extra money!",
+	"Hit the goal exactly to get extra [wave amp = 30.0][color=dark_goldenrod]money[/color]!",
 	"Play another brick already",
-	"Surely the next brick will be good",
+	"[tornado radius=8]Surely[/tornado] the next brick will be good",
 	"May a legendary bless you in the next shop",
 	"Balalala",
-	"Note to self: add more descriptions if there is time"
+	"Note to self: add more descriptions if there is time",
+	"Careful with that thing!"
 ]
 
 # Called when the node enters the scene tree for the first time.

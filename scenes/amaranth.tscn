@@ -27,8 +27,11 @@
 [ext_resource type="AudioStream" uid="uid://dky5lth6j86pv" path="res://assets/sounds/CreateBrick-02.wav" id="25_ucqgo"]
 [ext_resource type="AudioStream" uid="uid://do4fddtsf3giy" path="res://assets/sounds/CreateBrick-03.wav" id="26_r8onc"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wrbyk"]
+bg_color = Color(0, 0, 0, 0.50980395)
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lqk6q"]
-bg_color = Color(1, 1, 1, 1)
+bg_color = Color(0.21176471, 1, 0.91764706, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lrya8"]
 bg_color = Color(1, 1, 1, 1)
@@ -122,6 +125,51 @@ script = ExtResource("1_lqk6q")
 max_shake = 20.0
 max_rotation = 5.0
 
+[node name="PanelContainer" type="VBoxContainer" parent="CanvasLayer/HUD" unique_id=1393381797]
+layout_mode = 1
+offset_left = 195.0
+offset_right = 395.0
+offset_bottom = 158.0
+
+[node name="PanelContainer5" type="PanelContainer" parent="CanvasLayer/HUD/PanelContainer" unique_id=2002911892]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/HUD/PanelContainer/PanelContainer5" unique_id=610263416]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="RoundLabel" type="RichTextLabel" parent="CanvasLayer/HUD/PanelContainer/PanelContainer5/MarginContainer" unique_id=1455112563]
+modulate = Color(0.21176471, 1, 0.91764706, 1)
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 32
+text = "ROUND: "
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+script = ExtResource("5_no0qy")
+
+[node name="PanelContainer4" type="PanelContainer" parent="CanvasLayer/HUD/PanelContainer" unique_id=1656242770]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/HUD/PanelContainer/PanelContainer4" unique_id=884597387]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="MoneyLabel" type="RichTextLabel" parent="CanvasLayer/HUD/PanelContainer/PanelContainer4/MarginContainer" unique_id=191711557]
+modulate = Color(0.72156864, 0.5254902, 0.043137256, 1)
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 32
+text = "MONEY: "
+fit_content = true
+scroll_active = false
+script = ExtResource("5_qtmlc")
+
 [node name="DrawArea" type="Control" parent="CanvasLayer/HUD" unique_id=196082522]
 anchors_preset = 0
 offset_right = 300.0
@@ -134,45 +182,16 @@ anchor_bottom = 1.0
 offset_right = 200.0
 grow_vertical = 2
 
-[node name="PanelContainer5" type="PanelContainer" parent="CanvasLayer/HUD/Left" unique_id=2002911892]
-layout_mode = 2
-
-[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/HUD/Left/PanelContainer5" unique_id=610263416]
-layout_mode = 2
-theme_override_constants/margin_left = 16
-theme_override_constants/margin_top = 16
-theme_override_constants/margin_right = 16
-theme_override_constants/margin_bottom = 16
-
-[node name="RoundLabel" type="RichTextLabel" parent="CanvasLayer/HUD/Left/PanelContainer5/MarginContainer" unique_id=1455112563]
-layout_mode = 2
-text = "ROUND: "
-fit_content = true
-script = ExtResource("5_no0qy")
-
-[node name="PanelContainer4" type="PanelContainer" parent="CanvasLayer/HUD/Left" unique_id=1656242770]
-layout_mode = 2
-
-[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/HUD/Left/PanelContainer4" unique_id=884597387]
-layout_mode = 2
-theme_override_constants/margin_left = 16
-theme_override_constants/margin_top = 16
-theme_override_constants/margin_right = 16
-theme_override_constants/margin_bottom = 16
-
-[node name="MoneyLabel" type="RichTextLabel" parent="CanvasLayer/HUD/Left/PanelContainer4/MarginContainer" unique_id=191711557]
-layout_mode = 2
-text = "MONEY: "
-fit_content = true
-script = ExtResource("5_qtmlc")
-
 [node name="PanelContainer2" type="PanelContainer" parent="CanvasLayer/HUD/Left" unique_id=1232693185]
 layout_mode = 2
 
 [node name="DrawLabel" type="RichTextLabel" parent="CanvasLayer/HUD/Left/PanelContainer2" unique_id=1031502967 node_paths=PackedStringArray("container")]
-custom_minimum_size = Vector2(0, 40)
+custom_minimum_size = Vector2(0, 77)
 layout_mode = 2
+theme_override_font_sizes/normal_font_size = 40
 text = "DRAW"
+fit_content = true
+scroll_active = false
 horizontal_alignment = 1
 vertical_alignment = 1
 script = ExtResource("4_a3iyl")
@@ -214,9 +233,11 @@ grow_vertical = 2
 layout_mode = 2
 
 [node name="HandLabel" type="RichTextLabel" parent="CanvasLayer/HUD/Right/PanelContainer3" unique_id=1854177227 node_paths=PackedStringArray("container")]
-custom_minimum_size = Vector2(0, 40)
+custom_minimum_size = Vector2(0, 77)
 layout_mode = 2
+theme_override_font_sizes/normal_font_size = 40
 text = "HAND"
+fit_content = true
 horizontal_alignment = 1
 vertical_alignment = 1
 script = ExtResource("4_a3iyl")
@@ -235,6 +256,7 @@ area = NodePath("../../../HandArea")
 
 [node name="PanelContainer2" type="PanelContainer" parent="CanvasLayer/HUD/Right" unique_id=1666354945]
 layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_wrbyk")
 
 [node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/HUD/Right/PanelContainer2" unique_id=453620069]
 layout_mode = 2
@@ -251,17 +273,21 @@ descbox = NodePath("Description")
 
 [node name="Name" type="RichTextLabel" parent="CanvasLayer/HUD/Right/PanelContainer2/MarginContainer/BrickDescription" unique_id=1308647281]
 custom_minimum_size = Vector2(0, 40)
+clip_contents = false
 layout_mode = 2
-theme_override_font_sizes/normal_font_size = 32
+theme_override_font_sizes/normal_font_size = 28
+bbcode_enabled = true
 text = "Name"
 fit_content = true
 
 [node name="Description" type="RichTextLabel" parent="CanvasLayer/HUD/Right/PanelContainer2/MarginContainer/BrickDescription" unique_id=2066972108]
+clip_contents = false
 layout_mode = 2
 theme_override_font_sizes/normal_font_size = 24
 bbcode_enabled = true
 text = "afdajfalkjdflaklfjklajljldfjakldfjakfdjklafjdlakjfjdklafjadsklfjladsklfjsakldfjlkafjlafkjaslkfjalldkfjajfklajdfklasjfjakfldjalkfdjalfjdlajlfkajklfjlakfdjasdklfjlkasjlfjdsjakfkadsfladkkfadsjklfjakl"
 fit_content = true
+vertical_alignment = 3
 
 [node name="StackArea" type="Control" parent="CanvasLayer/HUD" unique_id=1241480279]
 anchors_preset = 0
@@ -365,11 +391,14 @@ grow_vertical = 1
 [node name="Ground" type="Panel" parent="CanvasLayer/HUD" unique_id=2102195267]
 z_index = -1
 layout_mode = 1
-anchors_preset = 12
+anchors_preset = 7
+anchor_left = 0.5
 anchor_top = 1.0
-anchor_right = 1.0
+anchor_right = 0.5
 anchor_bottom = 1.0
+offset_left = -760.0
 offset_top = -64.0
+offset_right = 760.0
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_styles/panel = SubResource("StyleBoxFlat_lrya8")
