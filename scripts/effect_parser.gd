@@ -56,9 +56,11 @@ func parse_effect(brick: Brick, input: String):
 			
 		"charge": #num
 			if brick.curr_stat.is_charged or brick.curr_stat.is_charge_source:
+				#await brick.spawn_particle("charge", "charge_source")
 				var index = Game.stack.bricklist.find(brick)
-				for i in range(index - num_arg, index + num_arg):
+				for i in range(index - num_arg, index + num_arg+1):
 					await Game.stack.bricklist[i].charge()
+				
 		
 		"jump": #pos
 			var blist = brick.stored_container.set_index(brick, num_arg)
@@ -232,6 +234,10 @@ func parse_num_expression(brick: Brick, args: String) -> float:
 		return 0
 	
 	var result = expression.execute()
+	if expression.has_execute_failed():
+		printerr("brick %s expression %s parsed to %s failed to parse" % [brick.curr_stat.name, args, parsed])
+		return 0
+	
 	if result == null: return -1
 	return result
 	

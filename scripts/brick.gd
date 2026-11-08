@@ -15,6 +15,8 @@ var curr_stat: BrickStat:
 
 var turn_number_placed: int = 0
 
+var belongs_to_deck: bool = false
+
 var height: int:
 	set(val):
 		curr_stat.height = val
@@ -101,12 +103,19 @@ func break_brick():
 	#print("awaiting")
 	#await get_tree().create_timer(Delay.BREAK).timeout
 	#print("finished awaiting")
-	
+
+func delete():
+	queue_free()
+	stored_container.remove(self)
 
 func charge():
+	if curr_stat.is_charge_source:
+		curr_stat.is_charged = true
+		return
 	if not curr_stat.is_metal or curr_stat.is_charged: return
 	
 	Game.play_sound("charge")
+	curr_stat.is_charged = true
 	await spawn_particle("charge", "charged")
 	
 	for charge_effect in curr_stat.on_charge:
@@ -134,6 +143,10 @@ func _on_texture_button_button_down() -> void:
 	dragged_start_pos = position
 	z_index = 1
 
+func permanent() -> Brick:
+	belongs_to_deck = true
+	return self
+
 func _on_texture_button_button_up() -> void:
 	if dragged:
 		dragged = false
@@ -153,6 +166,7 @@ func _on_texture_button_button_up() -> void:
 				Game.money -= curr_stat.cost
 				if Game.hovered_brick_container == Game.draw:
 					# this brick has been purchased
+					belongs_to_deck = true
 					hide_tags()
 					curr_stat.cost = 0
 				
