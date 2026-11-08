@@ -17,6 +17,7 @@
 [ext_resource type="AudioStream" uid="uid://dky5lth6j86pv" path="res://assets/sounds/CreateBrick-02.wav" id="15_2fqsb"]
 [ext_resource type="AudioStream" uid="uid://do4fddtsf3giy" path="res://assets/sounds/CreateBrick-03.wav" id="16_fcxyy"]
 [ext_resource type="AudioStream" uid="uid://calrmdecqr3lc" path="res://assets/sounds/MoneyDown.wav" id="17_1y43m"]
+[ext_resource type="AudioStream" uid="uid://whb6t48jjybp" path="res://assets/sounds/BrickyBlockyStackyTheme.wav" id="18_m1k83"]
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_n5mnn"]
 random_pitch = 1.1892071
@@ -112,3 +113,10 @@ bus = &"SFX"
 
 [node name="BuyBrick" type="AudioStreamPlayer" parent="." unique_id=951871684]
 stream = SubResource("AudioStreamRandomizer_wrbyk")
+
+[node name="MusicPlayer" type="AudioStreamPlayer" parent="." unique_id=2021803417]
+stream = ExtResource("18_m1k83")
+volume_db = -4.0
+autoplay = true
+
+[connection signal="finished" from="MusicPlayer" to="." method="_on_music_player_finished"]

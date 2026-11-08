@@ -99,29 +99,20 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 script = ExtResource("1_lqk6q")
 max_time = 0.8
 max_shake = 48.0
 max_rotation = 5.0
 
-[node name="PanelContainer5" type="PanelContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/HUD" unique_id=645643584]
-layout_mode = 0
-offset_left = 250.0
-offset_top = 841.0
-offset_right = 425.0
-offset_bottom = 1016.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_kyol5")
-
-[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/HUD/PanelContainer5" unique_id=503048992]
-layout_mode = 2
-theme_override_constants/margin_left = 16
-theme_override_constants/margin_top = 16
-theme_override_constants/margin_right = 16
-theme_override_constants/margin_bottom = 16
-
-[node name="RestartButton" type="Button" parent="CanvasLayer/SubViewportContainer/SubViewport/HUD/PanelContainer5/MarginContainer" unique_id=673929299]
+[node name="RestartButton" type="Button" parent="CanvasLayer/SubViewportContainer/SubViewport/HUD" unique_id=673929299]
 modulate = Color(0.5582103, 1.3596937e-06, 3.85046e-07, 1)
-layout_mode = 2
+layout_mode = 0
+offset_left = 266.0
+offset_top = 857.0
+offset_right = 409.0
+offset_bottom = 1000.0
+mouse_filter = 1
 text = "Restart Game"
 
 [node name="PanelContainer" type="VBoxContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/HUD" unique_id=1393381797]
@@ -251,18 +242,22 @@ horizontal_alignment = 1
 vertical_alignment = 1
 script = ExtResource("4_a3iyl")
 format_text = "HAND: {length}"
-container = NodePath("../../HandContainer/Hand")
+container = NodePath("../../HandContainer/ScrollContainer/Hand")
 
 [node name="HandContainer" type="PanelContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/HUD/Right" unique_id=1866825841]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_kyol5")
 
-[node name="Hand" type="VBoxContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/HUD/Right/HandContainer" unique_id=1266319240 node_paths=PackedStringArray("area")]
+[node name="ScrollContainer" type="ScrollContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/HUD/Right/HandContainer" unique_id=1637507473]
+clip_contents = false
+layout_mode = 2
+
+[node name="Hand" type="VBoxContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/HUD/Right/HandContainer/ScrollContainer" unique_id=1266319240 node_paths=PackedStringArray("area")]
 layout_mode = 2
 theme_override_constants/separation = 16
 script = ExtResource("1_xnkhx")
-area = NodePath("../../../HandArea")
+area = NodePath("../../../../HandArea")
 
 [node name="PanelContainer2" type="PanelContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/HUD/Right" unique_id=1666354945]
 custom_minimum_size = Vector2(0, 300)
@@ -541,7 +536,6 @@ mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
 [node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=111189001]
-visible = false
 z_index = 5
 material = SubResource("ShaderMaterial_wda14")
 anchors_preset = 15
@@ -553,5 +547,6 @@ mouse_filter = 2
 
 [node name="AudioManager" parent="." unique_id=735130270 instance=ExtResource("14_5ellm")]
 
+[connection signal="pressed" from="CanvasLayer/SubViewportContainer/SubViewport/HUD/RestartButton" to="CanvasLayer/SubViewportContainer/SubViewport/HUD" method="_on_restart_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/SubViewportContainer/SubViewport/HUD/RTB button" to="CanvasLayer/SubViewportContainer/SubViewport/HUD/Stack" method="_on_rtb_button_pressed"]
 [connection signal="drag_ended" from="CanvasLayer/SubViewportContainer/SubViewport/HUD/HSlider" to="CanvasLayer/SubViewportContainer/SubViewport/HUD/HSlider" method="_on_drag_ended"]

@@ -28,7 +28,7 @@ var round_number: int = 0
 var winning_round: int = 16
 var turn_number: int = 0
 var game_started: bool = false
-var goal: int = 20
+var goal: int = 13
 var goal_progression: Array[int] = [0, 1, 2, 3, 3, 4, 4, 5, 5]
 
 const ROUND_END_MONEY: int = 4
@@ -64,6 +64,9 @@ func restart_game():
 
 func reset_game():
 	round_number = 0
+	turn_number = 0
+	goal = 13
+	money = 0
 	game_started = false
 	game_reset.emit()
 

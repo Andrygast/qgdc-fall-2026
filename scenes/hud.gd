@@ -38,3 +38,8 @@ func shake_screen():
 	rotation_degrees = r
 	
 	position = displacement + Vector2(x, y)
+
+
+func _on_restart_button_pressed() -> void:
+	print("restart")
+	Game.restart_game()
