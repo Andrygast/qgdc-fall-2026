@@ -4,6 +4,8 @@ extends VBoxContainer
 @export var namebox : RichTextLabel
 @export var descbox : RichTextLabel
 
+
+
 var get_rand_desc : bool = true
 var random_decs  : Array[String] = [
 	"Hello there, I am a description",

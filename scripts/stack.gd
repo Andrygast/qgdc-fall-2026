@@ -72,14 +72,19 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed:
 		match event.button_index:
 			MOUSE_BUTTON_WHEEL_UP:
-				target_y -= scroll_speed
+				target_y += scroll_speed
 				
 			MOUSE_BUTTON_WHEEL_DOWN:
-				target_y += scroll_speed
+				target_y -= scroll_speed
 		print(target_y)
-		target_y = clampf(target_y, 0, 1000)
+		target_y = max(0, target_y)
+		
 
 func _process(delta: float) -> void:
 	super._process(delta)
 	position.y = lerp(position.y, target_y, smooth_speed * delta)
 	ground.position.y = 1016 + position.y
+
+
+func _on_rtb_button_pressed() -> void:
+	target_y = 0

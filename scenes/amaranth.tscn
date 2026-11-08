@@ -322,6 +322,16 @@ alignment = 2
 script = ExtResource("1_kc5bi")
 area = NodePath("../StackArea")
 
+[node name="RTB button" type="Button" parent="CanvasLayer/HUD" unique_id=1716445749]
+layout_mode = 0
+offset_left = 1590.0
+offset_top = 890.0
+offset_right = 1700.0
+offset_bottom = 1000.0
+theme_override_font_sizes/font_size = 24
+text = "Return to bottom"
+autowrap_mode = 3
+
 [node name="Goal" type="Control" parent="CanvasLayer/HUD" unique_id=1652459492]
 custom_minimum_size = Vector2(0, 5)
 layout_mode = 1
@@ -465,3 +475,5 @@ bus = &"SFX"
 
 [node name="BuyBrick" type="AudioStreamPlayer" parent="AudioManager" unique_id=1173375075]
 stream = SubResource("AudioStreamRandomizer_wrbyk")
+
+[connection signal="pressed" from="CanvasLayer/HUD/RTB button" to="CanvasLayer/HUD/Stack" method="_on_rtb_button_pressed"]
