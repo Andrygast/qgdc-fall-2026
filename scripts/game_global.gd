@@ -74,12 +74,12 @@ func start_game():
 	var n_brick: BrickStat = BrickLibrary.get_stat("n_brick")
 	
 	# add default cards
-	for i in range(1):
+	for i in range(5):
 		var one_brick: Brick = BRICK.instantiate()
 		one_brick.set_base_stat(n_brick.duplicate().set_height(1))
 		draw.add(one_brick.permanent())
 	
-	for i in range(1):
+	for i in range(3):
 		var two_brick: Brick = BRICK.instantiate()
 		two_brick.set_base_stat(n_brick.duplicate().set_height(2))
 		draw.add(two_brick.permanent())
@@ -90,7 +90,6 @@ func start_game():
 	
 	
 	draw.add(BrickLibrary.generate_brick_from_name("adder_brick").permanent())
-	draw.add(BrickLibrary.generate_brick_from_name("brick_breaker").permanent())
 	
 	new_round()
 
