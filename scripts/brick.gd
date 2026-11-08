@@ -84,7 +84,9 @@ func set_curr_stat(new_stat: BrickStat):
 	$MarginContainer.modulate = curr_stat.tcolor
 
 func break_brick():
-	if curr_stat.is_unbreakable: return
+	if curr_stat.is_unbreakable:
+		await spawn_particle("unbreakable", "unbreakable!")
+		return
 	
 	await spawn_particle("break", "broke!")
 	

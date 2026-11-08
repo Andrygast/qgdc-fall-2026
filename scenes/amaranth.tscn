@@ -134,6 +134,7 @@ max_shake = 20.0
 max_rotation = 5.0
 
 [node name="PanelContainer" type="VBoxContainer" parent="CanvasLayer/HUD" unique_id=1393381797]
+z_index = 1
 layout_mode = 1
 offset_left = 195.0
 offset_right = 395.0
@@ -333,6 +334,7 @@ text = "Return to bottom"
 autowrap_mode = 3
 
 [node name="Goal" type="Control" parent="CanvasLayer/HUD" unique_id=1652459492]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 5)
 layout_mode = 1
 anchors_preset = 14
@@ -343,6 +345,7 @@ offset_top = -540.0
 offset_bottom = -535.0
 grow_horizontal = 2
 grow_vertical = 2
+pivot_offset_ratio = Vector2(0.39, 0)
 mouse_filter = 2
 script = ExtResource("5_ay3et")
 
@@ -360,6 +363,23 @@ offset_bottom = 16.0
 grow_horizontal = 2
 grow_vertical = 2
 text = "Goal: -1"
+fit_content = true
+autowrap_mode = 0
+
+[node name="GoalText2" type="RichTextLabel" parent="CanvasLayer/HUD/Goal" unique_id=495775800]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -532.0
+offset_top = -24.5
+offset_right = -304.0
+offset_bottom = 15.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "win = 4$, hit goal EXACTLY+3$"
 fit_content = true
 autowrap_mode = 0
 
@@ -456,7 +476,7 @@ bus = &"SFX"
 
 [node name="DrawBrick" type="AudioStreamPlayer" parent="AudioManager" unique_id=1363924961]
 stream = SubResource("AudioStreamRandomizer_4k353")
-volume_db = 24.0
+volume_db = 6.0
 bus = &"SFX"
 
 [node name="ChargeBrick" type="AudioStreamPlayer" parent="AudioManager" unique_id=1034044213]

@@ -30,13 +30,14 @@ func parse_effect(brick: Brick, input: String):
 			await brick.break_brick()
 		"break_above": #num
 			var index = Game.stack.bricklist.find(brick)
-			for i in range(index + num_arg, index, -1): # start at up, go down
-				await Game.stack.bricklist[i].break_brick()
+			for i in range(2): # start at up, go down
+				if i >= Game.stack.length(): break
+				await Game.stack.bricklist[index+1].break_brick()
 		"break_below": #num
 			var index = Game.stack.bricklist.find(brick)
-			for i in range(index -1, index - num_arg, -1): # start at up, go down
+			for i in range(2):
 				if i < 0: break
-				await Game.stack.bricklist[i].break_brick()
+				await Game.stack.bricklist[index-1].break_brick()
 		"break_random_hand": #num
 			for i in range(num_arg):
 				var random_brick: Brick = Game.hand.bricklist.pick_random() as Brick
@@ -73,11 +74,13 @@ func parse_effect(brick: Brick, input: String):
 			var new_brick = BrickLibrary.generate_brick_from_name(brick_arg) if brick_arg is String else \
 							BrickLibrary.generate_brick_from_stat(brick_arg)
 			Game.hand.add(new_brick)
+			Game.play_sound("create")
 			await brick.spawn_particle("draw", "new!")
 		"add_to_draw": #id
 			var new_brick = BrickLibrary.generate_brick_from_name(brick_arg) if brick_arg is String else \
 							BrickLibrary.generate_brick_from_stat(brick_arg)
 			Game.draw.add(new_brick)
+			Game.play_sound("create")
 			await brick.spawn_particle("draw", "new!")
 		
 		"play_top_of_deck": # num
@@ -232,7 +235,7 @@ func parse_num_reference(brick: Brick, args: String) -> int:
 			
 		"money": return Game.money
 		"curr": return Game.stack.bricklist.find(brick)
-		"top": return len(Game.stack) - 1
+		"top": return len(Game.stack.bricklist) - 1
 		"bottom": return 0
 		
 		"bricks_placed": return Game.turn_number - brick.turn_number_placed

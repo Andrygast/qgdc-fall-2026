@@ -10,8 +10,10 @@ var shop: Shop
 var descriptor: BrickDescription
 var audiomanager: AudioManager
 
+var goal_line: GoalLine
+
 signal money_changed(new_money: int)
-var money: int = 0:
+var money: int = 1000000:
 	set(val):
 		var new_money = max(0, val)
 		if new_money != money:
@@ -39,7 +41,7 @@ signal game_win()
 
 const BRICK: PackedScene = preload("uid://cf50851oyxqs3")
 const UNIT_SIZE: int = 32
-const HAND_SIZE: int = 5
+const HAND_SIZE: int = 10
 var hovered_brick_container: BrickContainer = null
 var hovered_brick :Brick = null
 
@@ -132,9 +134,12 @@ func draw_brick() -> bool:
 		await brick.spawn_particle("auto-play", "auto-play!")
 		await stack.add(brick)
 	else:
+		play_sound("draw")
 		hand.add(brick)
 		for draw_effect in brick.curr_stat.on_draw:
 			await EffectParser.parse_effect(brick, draw_effect)
+	
+	await get_tree().create_timer(0.2).timeout
 	
 	return true
 
@@ -149,6 +154,7 @@ func draw_brick() -> bool:
 			# BRICK PLACED ABOVE (BOTTOM TO TOP)
 
 func start_turn(brick: Brick):
+	
 	turn_number += 1
 	
 	brick.turn_number_placed = turn_number
@@ -167,8 +173,6 @@ func start_turn(brick: Brick):
 	
 	for i in range(len(stack.bricklist)-1):
 		if i<0: break
-		#print(i)
-	#for stack_brick in stack.bricklist:
 		var stack_brick = stack.bricklist[i]
 		for stack_phase_effect in stack_brick.curr_stat.on_stack_phase:
 			EffectParser.parse_effect(stack_brick, stack_phase_effect)
@@ -180,17 +184,20 @@ func start_turn(brick: Brick):
 			await get_tree().create_timer(Delay.HAND_PHASE).timeout
 	
 	# #turns, #effect
-	for stack_brick in stack.bricklist:
+	for i in range(len(stack.bricklist)-1):
+		if i<0: break
+		var stack_brick = stack.bricklist[i]
 		for turn_wait_args: String in stack_brick.curr_stat.on_turn_wait:
 			var args = turn_wait_args.split(",", true)
-			var turn_wait = args[0]
+			var turn_wait = int(args[0])
 			var turn_wait_effect = args[1]
 			if turn_number - stack_brick.turn_number_placed == turn_wait:
 				EffectParser.parse_effect(stack_brick, turn_wait_effect)
 				await get_tree().create_timer(Delay.TURN_WAIT).timeout
 	
 	#-brick-name, #relative position, #total_height_above, #-effect, #brick-effect
-	for i in range(stack.bricklist):
+	for i in range(len(stack.bricklist)-1):
+		if i<0: break
 		var stack_brick: Brick = stack.bricklist[i]
 		for brick_placed_above_args in stack_brick.curr_stat.on_brick_placed_above:
 			var args = brick_placed_above_args.split(",", true)
@@ -228,9 +235,12 @@ func end_round():
 			await get_tree().create_timer(Delay.ROUND_END).timeout
 	
 	money += ROUND_END_MONEY
+	await spawn_particle("money", "won +4$", goal_line.global_position + goal_line.size/4 + Vector2.UP*32)
 	await get_tree().create_timer(Delay.ROUND_END).timeout
 	
-	if stack.height() == goal: money += HIT_GOAL_MONEY
+	if stack.height() == goal:
+		money += HIT_GOAL_MONEY
+		await spawn_particle("money", "perfect! +3$", goal_line.global_position + goal_line.size/3 + Vector2.UP*32)
 	await get_tree().create_timer(Delay.ROUND_END).timeout
 	
 	await reset_deck()

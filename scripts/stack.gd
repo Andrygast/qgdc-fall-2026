@@ -12,17 +12,17 @@ func _enter_tree() -> void:
 
 func add_height_buff(turns: int, height: int):
 	for i in range(turns):
-		if len(height_buff) >= i:
+		if len(height_buff) >= i + 1:
 			height_buff[i] += height
 		else:
-			height_buff[i] = height_buff
+			height_buff.append(height)
 
 func add(brick: Brick):
 	super.add(brick)
 	if not brick.curr_stat.placed_at_bottom and not next_placed_at_bottom: move_child(brick, 0)
 	next_placed_at_bottom = false
 	
-	#Game.play_sound("place")
+	Game.play_sound("place")
 	
 	if len(height_buff) > 0:
 		var buff = height_buff.pop_front()
@@ -32,7 +32,7 @@ func add(brick: Brick):
 	if claw_buff > 0 and brick.curr_stat.name == "claw_brick":
 		brick.height += claw_buff
 		await brick.spawn_particle("height", claw_buff)
-		
+	
 	
 	print("brick placed on stack")
 	
