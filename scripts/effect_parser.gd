@@ -8,7 +8,7 @@ func parse_effect(brick: Brick, input: String):
 	var args: String = splitted[1] if len(splitted) >= 2 else ""
 	
 	var brick_arg = parse_brick(brick, args)
-	var num_arg: int = parse_num_expression(brick, args)
+	var num_arg: float = parse_num_expression(brick, args)
 	
 	match effect:
 		"set_height": #num
@@ -29,14 +29,14 @@ func parse_effect(brick: Brick, input: String):
 		"break":
 			await brick.break_brick()
 		"break_above": #num
-			var index = Game.stack.bricklist.find(brick)
-			for i in range(2): # start at up, go down
-				if i >= Game.stack.length(): break
+			for i in range(num_arg): # start at up, go down
+				var index = Game.stack.bricklist.find(brick)
+				if index + i >= Game.stack.length(): break
 				await Game.stack.bricklist[index+1].break_brick()
 		"break_below": #num
-			var index = Game.stack.bricklist.find(brick)
-			for i in range(2):
-				if i < 0: break
+			for i in range(num_arg):
+				var index = Game.stack.bricklist.find(brick)
+				if index-i < 0: break
 				await Game.stack.bricklist[index-1].break_brick()
 		"break_random_hand": #num
 			for i in range(num_arg):
@@ -84,14 +84,17 @@ func parse_effect(brick: Brick, input: String):
 			await brick.spawn_particle("draw", "new!")
 		
 		"play_top_of_deck": # num
-			if Game.play_top_of_deck():
-				await brick.spawn_particle("draw", "play from deck")
-			else:
-				await brick.spawn_particle("draw", "draw empty")
+			for i in range(num_arg):
+				if Game.play_top_of_deck():
+					await brick.spawn_particle("draw", "play from deck")
+				else:
+					await brick.spawn_particle("draw", "draw empty")
 		
 		"copy": #id
 			if brick_arg is String:
-				brick.set_curr_stat(BrickLibrary.library[brick_arg].duplicate())
+				var newstat = BrickLibrary.library[brick_arg].duplicate()
+				if newstat.height == 0: newstat.height = randi_range(newstat.min_height, newstat.max_height)
+				brick.set_curr_stat(newstat)
 				await brick.spawn_particle("copy", brick_arg)
 			elif brick_arg is BrickStat:
 				brick.set_curr_stat(brick_arg.duplicate())
@@ -113,7 +116,7 @@ func parse_effect(brick: Brick, input: String):
 			Game.stack.add_height_buff(num_arg, brick.height)
 			await brick.spawn_particle("height", "height buff")
 		"factor_b":
-			if len(Game.stack) >= 2:
+			if Game.stack.length() >= 2:
 				if Game.stack.undertop().curr_stat.name == "factor_brick":
 					brick.height = Game.stack.bot().height * Game.stack.undertop().base_stat.height
 					await brick.spawn_particle("height", str(Game.stack.bot().height)+"x"+str(Game.stack.undertop().base_stat.height))
@@ -188,13 +191,13 @@ func parse_brick(brick: Brick, args: String):
 
 
 const NUM_REFERENCES = [
-	"height",
 	"stack_height",
 	"stack_count",
 	
 	"draw_height",
 	"draw_count",
 		
+	"height",
 	"money",
 	"curr",
 	"top",
@@ -205,7 +208,7 @@ const NUM_REFERENCES = [
 	"random_portal",
 ]
 
-func parse_num_expression(brick: Brick, args: String) -> int:
+func parse_num_expression(brick: Brick, args: String) -> float:
 	var parsed = args
 	
 	for num_reference in NUM_REFERENCES:

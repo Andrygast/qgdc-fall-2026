@@ -41,12 +41,15 @@ signal game_win()
 
 const BRICK: PackedScene = preload("uid://cf50851oyxqs3")
 const UNIT_SIZE: int = 32
-const HAND_SIZE: int = 10
+const HAND_SIZE: int = 5
 var hovered_brick_container: BrickContainer = null
 var hovered_brick :Brick = null
 
 func _ready() -> void:
 	reset_game()
+	
+	await get_tree().process_frame
+	
 	start_game()
 
 #func _process(_delta: float) -> void:
@@ -83,8 +86,8 @@ func start_game():
 	three_brick.set_base_stat(n_brick.duplicate().set_height(3))
 	draw.add(three_brick)
 	
-	var additional: Brick = BrickLibrary.generate_brick_from_name("tree_brick")
-	draw.add(additional)
+	draw.add(BrickLibrary.generate_brick_from_name("proxybrick"))
+	#draw.add(BrickLibrary.generate_brick_from_name("hammer"))
 	
 	new_round()
 
@@ -108,7 +111,7 @@ func new_round():
 	for brick in draw.bricklist:
 		if brick.curr_stat.innate:
 			await brick.spawn_particle("innate", "innate!")
-			await hand.add(brick)
+			draw_specific(brick)
 			round_hand_size -= 1
 	
 	for i in range(round_hand_size):
@@ -126,10 +129,7 @@ func play_top_of_deck() -> bool:
 	stack.add(draw.bricklist.pick_random())
 	return true
 
-func draw_brick() -> bool:
-	if draw.length() == 0: return false
-	
-	var brick = draw.bricklist.pick_random()
+func draw_specific(brick: Brick):
 	if brick.curr_stat.plays_auto:
 		await brick.spawn_particle("auto-play", "auto-play!")
 		await stack.add(brick)
@@ -140,6 +140,13 @@ func draw_brick() -> bool:
 			await EffectParser.parse_effect(brick, draw_effect)
 	
 	await get_tree().create_timer(0.2).timeout
+
+
+func draw_brick() -> bool:
+	if draw.length() == 0: return false
+	
+	var brick = draw.bricklist.pick_random()
+	await draw_specific(brick)
 	
 	return true
 
@@ -202,13 +209,16 @@ func start_turn(brick: Brick):
 		for brick_placed_above_args in stack_brick.curr_stat.on_brick_placed_above:
 			var args = brick_placed_above_args.split(",", true)
 			var brick_name = args[0]
-			var rel_position = args[1]
-			var total_height_above = args[2]
+			var rel_position = EffectParser.parse_num_expression(stack_brick, args[1])
+			var total_height_above = EffectParser.parse_num_expression(stack_brick, args[2])
 			var brick_effect = args[3]
 			var brick_placed_above_effect = args[4]
-			if (brick_name == "" or brick_name == brick.curr_stat.name) and \
-				(rel_position == "" or int(rel_position) == len(stack.bricklist)-1-i) and \
-				(total_height_above == "" or int(total_height_above) == stack.height_above(i)):
+			
+			print(brick_placed_above_args, rel_position, int(rel_position), len(stack.bricklist)-1-i)
+			
+			if (args[0] == "" or brick_name == brick.curr_stat.name) and \
+				(args[1] == "" or int(rel_position) == len(stack.bricklist)-1-i) and \
+				(args[2] == "" or int(total_height_above) == stack.height_above(i)):
 					
 				if brick_effect != "": 				EffectParser.parse_effect(stack_brick, brick_effect)
 				if brick_placed_above_effect != "": EffectParser.parse_effect(brick, brick_placed_above_effect)
