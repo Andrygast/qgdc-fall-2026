@@ -86,7 +86,7 @@ func start_game():
 	three_brick.set_base_stat(n_brick.duplicate().set_height(3))
 	draw.add(three_brick)
 	
-	draw.add(BrickLibrary.generate_brick_from_name("proxybrick"))
+	draw.add(BrickLibrary.generate_brick_from_name("seeker_brick"))
 	#draw.add(BrickLibrary.generate_brick_from_name("hammer"))
 	
 	new_round()
@@ -231,8 +231,11 @@ func start_turn(brick: Brick):
 			await brick.spawn_particle("draw", "no draw!")
 		else:
 			await draw_brick()
-		hand.set_io(false, true)
-		stack.set_io(true, false)
+		
+		if seek_quantity == 0:
+			draw.set_io(false, false)
+			hand.set_io(false, true)
+			stack.set_io(true, false)
 
 func end_round():
 	print("round won")
@@ -297,8 +300,8 @@ var seek_quantity: int = 0
 func seek(num: int):
 	seek_quantity = num
 	draw.set_io(false, true)
-	hand.set_io(false, false)
-	stack.set_io(true, false)
+	hand.set_io(true, false)
+	stack.set_io(false, false)
 
 func reduce_seek():
 	if seek_quantity <= 0: return

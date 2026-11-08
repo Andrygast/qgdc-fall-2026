@@ -8,7 +8,8 @@ func parse_effect(brick: Brick, input: String):
 	var args: String = splitted[1] if len(splitted) >= 2 else ""
 	
 	var brick_arg = parse_brick(brick, args)
-	var num_arg: float = parse_num_expression(brick, args)
+	var num_arg = parse_num_expression(brick, args)
+	if fmod(num_arg, 1.0) == 0: num_arg = int(num_arg)
 	
 	match effect:
 		"set_height": #num
@@ -67,7 +68,7 @@ func parse_effect(brick: Brick, input: String):
 				await brick.spawn_particle("draw", "draw")
 			else:
 				await brick.spawn_particle("draw", "draw empty")
-		"select": #num
+		"seek": #num
 			Game.seek(num_arg)
 			await brick.spawn_particle("seek", "seek")
 		"add_to_hand": #id
@@ -191,6 +192,7 @@ func parse_brick(brick: Brick, args: String):
 
 
 const NUM_REFERENCES = [
+	"evil_stack_count",
 	"stack_height",
 	"stack_count",
 	
@@ -206,6 +208,7 @@ const NUM_REFERENCES = [
 	"bricks_placed",
 	
 	"random_portal",
+	
 ]
 
 func parse_num_expression(brick: Brick, args: String) -> float:
