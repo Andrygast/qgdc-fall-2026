@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://1co0rbfklnat" path="res://scenes/shop.tscn" id="11_no0qy"]
 [ext_resource type="PackedScene" uid="uid://qtsoehmbpnka" path="res://scenes/end_screen.tscn" id="12_2j0xv"]
 [ext_resource type="PackedScene" uid="uid://mysi7ovfohwx" path="res://scenes/BGTile.tscn" id="13_m31wb"]
+[ext_resource type="Script" uid="uid://6yjpc3o44034" path="res://scenes/EngineSpeedSlider.gd" id="13_wda14"]
 [ext_resource type="PackedScene" uid="uid://14m1aah7tf13" path="res://scenes/audio_manager.tscn" id="14_5ellm"]
 [ext_resource type="Shader" uid="uid://d00tmhhbt3unn" path="res://scenes/crt.gdshader" id="14_jgykd"]
 
@@ -103,6 +104,26 @@ max_time = 0.8
 max_shake = 48.0
 max_rotation = 5.0
 
+[node name="PanelContainer5" type="PanelContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/HUD" unique_id=645643584]
+layout_mode = 0
+offset_left = 250.0
+offset_top = 841.0
+offset_right = 425.0
+offset_bottom = 1016.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_kyol5")
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/HUD/PanelContainer5" unique_id=503048992]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="RestartButton" type="Button" parent="CanvasLayer/SubViewportContainer/SubViewport/HUD/PanelContainer5/MarginContainer" unique_id=673929299]
+modulate = Color(0.5582103, 1.3596937e-06, 3.85046e-07, 1)
+layout_mode = 2
+text = "Restart Game"
+
 [node name="PanelContainer" type="VBoxContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/HUD" unique_id=1393381797]
 z_index = 1
 layout_mode = 1
@@ -146,10 +167,11 @@ theme_override_constants/margin_bottom = 16
 modulate = Color(0.72156864, 0.5254902, 0.043137256, 1)
 layout_mode = 2
 theme_override_font_sizes/normal_font_size = 32
-text = "MONEY: "
+text = "CREDITS: "
 fit_content = true
 scroll_active = false
 script = ExtResource("5_qtmlc")
+format_text = "CREDITS: {money}"
 
 [node name="DrawArea" type="Control" parent="CanvasLayer/SubViewportContainer/SubViewport/HUD" unique_id=196082522]
 anchors_preset = 0
@@ -367,8 +389,8 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_font_sizes/normal_font_size = 20
 bbcode_enabled = true
-text = "win = [color=yellow]4$[/color]
-hit goal [color=yellow]+3$[/color]"
+text = "win = [color=dark_goldenrod]4$[/color]
+hit goal exactly [color=dark_goldenrod]+3$[/color]"
 fit_content = true
 autowrap_mode = 0
 horizontal_alignment = 2
@@ -483,6 +505,27 @@ offset_top = -476.0
 offset_right = 1456.0
 offset_bottom = -376.0
 
+[node name="Label" type="Label" parent="CanvasLayer/SubViewportContainer/SubViewport/HUD" unique_id=1319584180]
+layout_mode = 0
+offset_left = 1200.0
+offset_top = 40.0
+offset_right = 1600.0
+offset_bottom = 62.0
+theme_override_font_sizes/font_size = 20
+text = "Game Speed (May Cause Bugs)"
+horizontal_alignment = 1
+
+[node name="HSlider" type="HSlider" parent="CanvasLayer/SubViewportContainer/SubViewport/HUD" unique_id=1916248098]
+layout_mode = 0
+offset_left = 1200.0
+offset_top = 80.0
+offset_right = 1584.0
+offset_bottom = 96.0
+min_value = -1.0
+max_value = 1.0
+step = 0.01
+script = ExtResource("13_wda14")
+
 [node name="End Screen" parent="CanvasLayer/SubViewportContainer/SubViewport" unique_id=1317142340 instance=ExtResource("12_2j0xv")]
 visible = false
 z_index = 3
@@ -498,6 +541,7 @@ mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
 [node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=111189001]
+visible = false
 z_index = 5
 material = SubResource("ShaderMaterial_wda14")
 anchors_preset = 15
@@ -510,3 +554,4 @@ mouse_filter = 2
 [node name="AudioManager" parent="." unique_id=735130270 instance=ExtResource("14_5ellm")]
 
 [connection signal="pressed" from="CanvasLayer/SubViewportContainer/SubViewport/HUD/RTB button" to="CanvasLayer/SubViewportContainer/SubViewport/HUD/Stack" method="_on_rtb_button_pressed"]
+[connection signal="drag_ended" from="CanvasLayer/SubViewportContainer/SubViewport/HUD/HSlider" to="CanvasLayer/SubViewportContainer/SubViewport/HUD/HSlider" method="_on_drag_ended"]

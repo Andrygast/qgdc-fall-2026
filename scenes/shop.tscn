@@ -32,12 +32,25 @@ ConCont = NodePath("ShopContainer3/Consumables")
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
-offset_top = 78.0
-offset_bottom = 153.0
+offset_top = 38.0
+offset_bottom = 113.0
 grow_horizontal = 2
 theme_override_font_sizes/normal_font_size = 48
 text = "SHOP"
 horizontal_alignment = 1
+
+[node name="Label" type="Label" parent="." unique_id=925445971]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_top = 100.0
+offset_right = 20.0
+offset_bottom = 132.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 24
+text = "Drag bricks to your deck to buy them!"
 
 [node name="ShopContainer" type="Panel" parent="." unique_id=1880596144]
 custom_minimum_size = Vector2(300, 0)
@@ -158,5 +171,25 @@ offset_bottom = 76.0
 grow_horizontal = 0
 theme_override_font_sizes/font_size = 32
 text = "i am finished shopping"
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=234588428]
+layout_mode = 1
+anchors_preset = -1
+anchor_bottom = 0.047000002
+offset_left = 491.0
+offset_top = 765.0
+offset_right = 1300.103
+offset_bottom = 765.238
+rotation = -0.31415927
+
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=493579939]
+layout_mode = 1
+anchors_preset = -1
+anchor_bottom = 0.047000002
+offset_left = 505.0
+offset_top = 518.0
+offset_right = 1314.103
+offset_bottom = 518.238
+rotation = 0.31415927
 
 [connection signal="button_down" from="Button" to="." method="_on_button_button_down"]

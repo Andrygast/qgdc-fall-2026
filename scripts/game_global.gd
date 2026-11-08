@@ -88,10 +88,9 @@ func start_game():
 	three_brick.set_base_stat(n_brick.duplicate().set_height(3))
 	draw.add(three_brick.permanent())
 	
-	for i in range(20):
-		draw.add(BrickLibrary.generate_brick_from_name("bricker_brick").permanent())
 	
 	draw.add(BrickLibrary.generate_brick_from_name("adder_brick").permanent())
+	draw.add(BrickLibrary.generate_brick_from_name("brick_breaker").permanent())
 	
 	new_round()
 
