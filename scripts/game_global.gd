@@ -104,11 +104,6 @@ func new_round():
 	turn_number = 0
 	
 	for brick in draw.bricklist:
-		if brick.curr_stat.plays_auto:
-			await brick.spawn_particle("auto-play", "auto-play!")
-			await stack.add(brick)
-	
-	for brick in draw.bricklist:
 		if brick.curr_stat.innate:
 			await brick.spawn_particle("innate", "innate!")
 			await hand.add(brick)
@@ -131,7 +126,16 @@ func play_top_of_deck() -> bool:
 
 func draw_brick() -> bool:
 	if draw.length() == 0: return false
-	hand.add(draw.bricklist.pick_random())
+	
+	var brick = draw.bricklist.pick_random()
+	if brick.curr_stat.plays_auto:
+		await brick.spawn_particle("auto-play", "auto-play!")
+		await stack.add(brick)
+	else:
+		hand.add(brick)
+		for draw_effect in brick.curr_stat.on_draw:
+			await EffectParser.parse_effect(brick, draw_effect)
+	
 	return true
 
 # GAME
@@ -141,6 +145,7 @@ func draw_brick() -> bool:
 		# END OF TURN
 			# STACK PHASE (TOP TO BOTTOM)
 			# HAND PHASE (TOP TO BOTTOM)
+			# WAIT TURN (BOTTOM TO TOP)
 			# BRICK PLACED ABOVE (BOTTOM TO TOP)
 
 func start_turn(brick: Brick):
@@ -161,7 +166,8 @@ func start_turn(brick: Brick):
 	print("turn end effects started")
 	
 	for i in range(len(stack.bricklist)-1):
-		print(i)
+		if i<0: break
+		#print(i)
 	#for stack_brick in stack.bricklist:
 		var stack_brick = stack.bricklist[i]
 		for stack_phase_effect in stack_brick.curr_stat.on_stack_phase:
@@ -173,10 +179,33 @@ func start_turn(brick: Brick):
 			EffectParser.parse_effect(hand_brick, hand_phase_effect)
 			await get_tree().create_timer(Delay.HAND_PHASE).timeout
 	
+	# #turns, #effect
 	for stack_brick in stack.bricklist:
-		for stack_phase_effect in stack_brick.curr_stat.on_brick_placed_above:
-			EffectParser.parse_effect(stack_brick, stack_phase_effect)
-			await get_tree().create_timer(Delay.BRICK_PLACED_ABOVE).timeout
+		for turn_wait_args: String in stack_brick.curr_stat.on_turn_wait:
+			var args = turn_wait_args.split(",", true)
+			var turn_wait = args[0]
+			var turn_wait_effect = args[1]
+			if turn_number - stack_brick.turn_number_placed == turn_wait:
+				EffectParser.parse_effect(stack_brick, turn_wait_effect)
+				await get_tree().create_timer(Delay.TURN_WAIT).timeout
+	
+	#-brick-name, #relative position, #total_height_above, #-effect, #brick-effect
+	for i in range(stack.bricklist):
+		var stack_brick: Brick = stack.bricklist[i]
+		for brick_placed_above_args in stack_brick.curr_stat.on_brick_placed_above:
+			var args = brick_placed_above_args.split(",", true)
+			var brick_name = args[0]
+			var rel_position = args[1]
+			var total_height_above = args[2]
+			var brick_effect = args[3]
+			var brick_placed_above_effect = args[4]
+			if (brick_name == "" or brick_name == brick.curr_stat.name) and \
+				(rel_position == "" or int(rel_position) == len(stack.bricklist)-1-i) and \
+				(total_height_above == "" or int(total_height_above) == stack.height_above(i)):
+					
+				if brick_effect != "": 				EffectParser.parse_effect(stack_brick, brick_effect)
+				if brick_placed_above_effect != "": EffectParser.parse_effect(brick, brick_placed_above_effect)
+				await get_tree().create_timer(Delay.BRICK_PLACED_ABOVE).timeout
 	
 	if stack.height() >= goal:
 		end_round()

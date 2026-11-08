@@ -44,16 +44,16 @@ func get_stat(name: String) -> BrickStat:
 [X] "is_charge_source"
 [X] "is_unbreakable"
 [X] "is_metal"
-[ ] "is_natural"
+[-] "is_natural"
 [X] "innate"
 [X] "plays_auto"
 [X] "placed_at_bottom"
 [X] "no_draw"
 [X] "unplayable"
-[ ] "is_immovable"
+[-] "is_immovable"
 
 # TRIGGERS
-[ ] "on_round_start"
+[-] "on_round_start"
 [X] "on_place"
 [X] "on_stack_phase"
 [X] "on_hand_phase"
@@ -61,10 +61,10 @@ func get_stat(name: String) -> BrickStat:
 [ ] "on_brick_placed_above"
 # #turns, #effect
 [ ] "on_turn_wait"
-[ ] "on_round_end"
+[X] "on_round_end"
 [X] "on_break"
-[ ] "on_charge"
-[ ] "on_draw"
+[X] "on_charge"
+[X] "on_draw"
 '''
 
 # EFFECTS
@@ -165,9 +165,9 @@ func _enter_tree() -> void:
 	add_brick(BrickStat.init({"name": "claw_brick", "place":["claw_b height"], "rarity":"common", "height":1, "description":"Increases the height of the next claw brick by its height", "color":Color(0.2, 0.294, 0.471, 1.0), "tcolor":Color(0.686, 0.153, 0.149, 1.0)}))
 	#add_brick(BrickStat.init({"name": "factory_brick", "rarity":"uncommon", "height":1, "description":"creates an n-brick when it charges another brick", "color":Color(), "tcolor":Color(1.0, 0.357, 0.196, 1.0)})) #not implememted
 	add_brick(BrickStat.init({"name": "bomb_brick", "on_turn_wait":["2, break_above 2", "2, break_below 2", "2, break"], "on_break":["break_above 2", "break_below 2"], "rarity":"uncommon", "height":1, "description":"After 2 turns or if broken: breaks EVERYTHING within 2 bricks of it", "color":Color(), "tcolor":Color(1.0, 0.533, 0.0, 1.0)}))
-	add_brick(BrickStat.init({"name": "c4_brick", "on_turn_wait":["5, break_above 3", "5, break_below 3", "5, break"], "on_break":["break_above 3", "break_below 3"], "on_charge":["break_above 3", "break_below 3", "break"], "rarity":"uncommon", "height":2, "description":"After 5 turns or if broken or charged: breaks EVERYTHING within 3 bricks of it", "color":Color(0.314, 0.314, 0.314, 1.0), "tcolor":Color(0.737, 0.718, 0.02, 1.0)}))
+	add_brick(BrickStat.init({"name": "c4_brick", "is_metal":true, "on_turn_wait":["5, break_above 3", "5, break_below 3", "5, break"], "on_break":["break_above 3", "break_below 3"], "on_charge":["break_above 3", "break_below 3", "break"], "rarity":"uncommon", "height":2, "description":"After 5 turns or if broken or charged: breaks EVERYTHING within 3 bricks of it", "color":Color(0.314, 0.314, 0.314, 1.0), "tcolor":Color(0.737, 0.718, 0.02, 1.0)}))
 	add_brick(BrickStat.init({"name": "tungsten_brick", "is_metal":true, "is_unbreakable":true, "is_immovable":true, "rarity":"common", "height":3, "description":"Tungy brick!!", "color":Color(0.0, 0.18, 0.341, 1.0), "tcolor":Color(0.247, 0.494, 0.553, 1.0)}))
-	add_brick(BrickStat.init({"name": "printer_brick", "on_charge":["add_money 3"], "rarity":"uncommon", "height":1, "description":"When charged: gives 2 dollars ", "color":Color(), "tcolor":Color(1.0, 1.0, 1.0, 1.0)}))
+	add_brick(BrickStat.init({"name": "printer_brick", "is_metal":true, "on_charge":["add_money 3"], "rarity":"uncommon", "height":1, "description":"When charged: gives 2 dollars ", "color":Color(), "tcolor":Color(1.0, 1.0, 1.0, 1.0)}))
 	add_brick(BrickStat.init({"name": "arc_brick", "on_stack_phase":["charge height"], "rarity":"rare", "min_height":2, "max_height":3, "description":"Can be charged and charge from its height bricks away", "color":Color(0.332, 0.332, 0.332, 1.0), "tcolor":Color(0.996, 0.91, 0.0, 1.0)}))
 	add_brick(BrickStat.init({"name": "black_brick", "on_break":["add_to_hand copy"], "rarity":"uncommon", "height":1, "description":"When broken: goes back to hand", "color":Color(), "tcolor":Color(0.949, 0.38, 0.161, 1.0)}))
 	#add_brick(BrickStat.init({"name": "protobrick", "on_brick_placed_above":["n_brick,,,, copy copy"], "rarity":"uncommon", "height":1, "description":"N-bricks placed above copy this brick", "color":Color(0.639, 0.675, 0.22, 1.0), "tcolor":Color(0.233, 0.247, 0.056, 1.0)})) #incomplete?

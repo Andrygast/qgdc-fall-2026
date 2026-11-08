@@ -44,6 +44,12 @@ func height() -> int:
 	for b: Brick in bricklist: total_height += b.curr_stat.height
 	return total_height
 
+func height_above(index: int) -> int:
+	var total_height: int = 0
+	for i in range(index+1, len(bricklist)):
+		total_height += bricklist[i].curr_stat.height
+	return total_height
+
 func get_rarity_height(rarity: BrickStat.Rarity) -> int:
 	var total_height: int = 0
 	for b: Brick in bricklist:

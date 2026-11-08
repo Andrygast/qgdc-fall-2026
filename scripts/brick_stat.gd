@@ -64,6 +64,7 @@ enum Rarity {
 @export var on_round_end: Array
 @export var on_break: Array
 @export var on_charge: Array
+@export var on_draw: Array
 
 func set_height(new_height: int) -> BrickStat:
 	height = new_height
@@ -124,6 +125,7 @@ const ARGS = [
 	"on_round_end",
 	"on_break",
 	"on_charge",
+	"on_draw",
 ]
 
 static func init(args: Dictionary) -> BrickStat:
@@ -167,6 +169,7 @@ static func init(args: Dictionary) -> BrickStat:
 		args.get("on_round_end", []),
 		args.get("on_break", []),
 		args.get("on_charge", []),
+		args.get("on_draw", []),
 	)
 
 func _init(p_name="brick", p_description="", p_color=Color.RED, p_tcolor=Color.WHITE, 
@@ -179,7 +182,7 @@ func _init(p_name="brick", p_description="", p_color=Color.RED, p_tcolor=Color.W
 		p_on_round_start:Array = [], p_on_place:Array = [], p_on_stack_phase:Array = [], 
 		p_on_hand_phase:Array = [], p_on_brick_placed_above:Array = [], 
 		p_on_turn_wait:Array = [], p_on_round_end:Array = [], p_on_break:Array = [], 
-		p_on_charge:Array = []) -> void:
+		p_on_charge:Array = [], p_on_draw:Array = []) -> void:
 	
 	name = p_name
 	description = p_description
@@ -215,3 +218,4 @@ func _init(p_name="brick", p_description="", p_color=Color.RED, p_tcolor=Color.W
 	on_round_end = p_on_round_end
 	on_break = p_on_break
 	on_charge = p_on_charge
+	on_draw = p_on_draw

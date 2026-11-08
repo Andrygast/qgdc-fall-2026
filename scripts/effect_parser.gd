@@ -61,7 +61,8 @@ func parse_effect(brick: Brick, input: String):
 			await brick.spawn_particle("jump", "jump!")
 		
 		"draw": #num
-			if Game.draw_brick():
+			if Game.draw.length() > 0:
+				await Game.draw_brick()
 				await brick.spawn_particle("draw", "draw")
 			else:
 				await brick.spawn_particle("draw", "draw empty")
