@@ -112,8 +112,10 @@ func parse_effect(brick: Brick, input: String):
 			if len(Game.stack) >= 2:
 				if Game.stack.undertop().curr_stat.name == "factor_brick":
 					brick.height = Game.stack.bot().height * Game.stack.undertop().base_stat.height
+					await brick.spawn_particle("height", str(Game.stack.bot().height)+"x"+str(Game.stack.undertop().base_stat.height))
 				else:
 					brick.height = Game.stack.bot().height * Game.stack.undertop().height
+					await brick.spawn_particle("height", str(Game.stack.bot().height)+"x"+str(Game.stack.undertop().height))
 		"multiplier_b":
 			# multiply by the first n-brick below it
 			var index = Game.stack.bricklist.find(brick)
@@ -121,15 +123,36 @@ func parse_effect(brick: Brick, input: String):
 				if i < 0: break
 				if Game.stack.bricklist[i].curr_stat.name == "n_brick":
 					brick.height *= Game.stack.bricklist[i].height
+					await brick.spawn_particle("height", "x"+str(Game.stack.bricklist[i].height))
+					break
 		"shifter_b":
 			var index = Game.stack.bricklist.find(brick)
 			if randf() > 0.5: brick.stored_container.set_index(brick, index+1)
 			else: brick.stored_container.set_index(brick, index-1)
+			await brick.spawn_particle("jump", "jump!")
 		"claw_b":
+			Game.stack.claw_buff = num_arg
+		"same_add":
 			for draw_brick: Brick in Game.draw.bricklist:
 				if draw_brick.curr_stat.name == brick.name:
 					draw_brick.height += brick.height
-					await draw_brick.spawn_particle("height", str(brick.height))
+					await draw_brick.spawn_particle("height", str(num_arg))
+		"mode_add":
+			var mode: String = Game.stack.mode()
+			for stack_brick: Brick in Game.stack.bricklist:
+				if stack_brick.curr_stat.name == mode:
+					stack_brick.height += num_arg
+					await stack_brick.spawn_particle("height", str(num_arg))
+		"godot_b":
+			if randf() > 0.5:
+				brick.height += num_arg
+				brick.base_stat.height += num_arg
+				await brick.spawn_particle("special", str(num_arg))
+		"unity_mod":
+			for stack_brick: Brick in Game.stack.bricklist:
+				if stack_brick.curr_stat.name == "unity_brick":
+					stack_brick.height += num_arg
+					await stack_brick.spawn_particle("height", str(num_arg))
 		
 		_:
 			printerr("unknown effect: ", effect)
@@ -204,6 +227,8 @@ func parse_num_reference(brick: Brick, args: String) -> int:
 		"bottom": return 0
 		
 		"bricks_placed": return Game.turn_number - brick.turn_number_placed
+		
+		"evil_stack_count": return Game.stack.get_rarity_height(BrickStat.Rarity.Evil)
 		
 		#"random_portal":
 			#if len(Game.stack.get_indices("portal"))

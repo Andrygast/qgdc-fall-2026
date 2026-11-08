@@ -5,6 +5,8 @@ var next_placed_at_bottom: bool = false
 
 var height_buff = []
 
+var claw_buff = 0
+
 func _enter_tree() -> void:
 	Game.stack = self
 
@@ -22,7 +24,15 @@ func add(brick: Brick):
 	
 	#Game.play_sound("place")
 	
-	if len(height_buff) > 0: brick.height += height_buff.pop_front()
+	if len(height_buff) > 0:
+		var buff = height_buff.pop_front()
+		brick.height += buff
+		await brick.spawn_particle("height", buff)
+	
+	if claw_buff > 0 and brick.curr_stat.name == "claw_brick":
+		brick.height += claw_buff
+		await brick.spawn_particle("height", claw_buff)
+		
 	
 	print("brick placed on stack")
 	
