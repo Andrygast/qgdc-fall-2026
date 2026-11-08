@@ -38,7 +38,8 @@ signal round_end()
 signal game_win()
 
 const BRICK: PackedScene = preload("uid://cf50851oyxqs3")
-const UNIT_SIZE: int = 32 
+const UNIT_SIZE: int = 32
+const HAND_SIZE: int = 5
 var hovered_brick_container: BrickContainer = null
 var hovered_brick :Brick = null
 
@@ -94,18 +95,32 @@ func new_round():
 	
 	goal += goal_progression[round_number]
 	
-	draw.set_io(false, false)
-	hand.set_io(false, true)
-	stack.set_io(true, false)
-	
 	# reset all curr_stats
 	for brick in draw.bricklist:
 		brick.set_curr_stat(brick.base_stat.duplicate())
 	
-	for i in range(5):
-		await draw_brick()
+	var round_hand_size = HAND_SIZE
 	
 	turn_number = 0
+	
+	for brick in draw.bricklist:
+		if brick.curr_stat.plays_auto:
+			await brick.spawn_particle("auto-play", "auto-play!")
+			await stack.add(brick)
+	
+	for brick in draw.bricklist:
+		if brick.curr_stat.innate:
+			await brick.spawn_particle("innate", "innate!")
+			await hand.add(brick)
+			round_hand_size -= 1
+	
+	for i in range(round_hand_size):
+		if i < 0: break
+		await draw_brick()
+	
+	draw.set_io(false, false)
+	hand.set_io(false, true)
+	stack.set_io(true, false)
 	
 	round_start.emit()
 
@@ -166,7 +181,10 @@ func start_turn(brick: Brick):
 	if stack.height() >= goal:
 		end_round()
 	else:
-		draw_brick()
+		if brick.curr_stat.no_draw:
+			await brick.spawn_particle("draw", "no draw!")
+		else:
+			await draw_brick()
 		hand.set_io(false, true)
 		stack.set_io(true, false)
 

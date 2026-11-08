@@ -84,6 +84,8 @@ func set_curr_stat(new_stat: BrickStat):
 	$MarginContainer.modulate = curr_stat.tcolor
 
 func break_brick():
+	if curr_stat.is_unbreakable: return
+	
 	await spawn_particle("break", "broke!")
 	
 	for break_effect in curr_stat.on_break:
@@ -139,7 +141,13 @@ func _on_texture_button_button_up() -> void:
 			Game.hovered_brick_container != stored_container and \
 			Game.hovered_brick_container.can_input:
 			
-			if Game.money >= curr_stat.cost:
+			if Game.money < curr_stat.cost:
+				position = dragged_start_pos
+				spawn_particle("money", "no money!")
+			elif curr_stat.unplayable:
+				position = dragged_start_pos
+				spawn_particle("special", "unplayable")
+			else:
 				Game.money -= curr_stat.cost
 				if Game.hovered_brick_container == Game.draw:
 					# this brick has been purchased
@@ -151,9 +159,6 @@ func _on_texture_button_button_up() -> void:
 					Game.reduce_seek()
 				
 				add_to(Game.hovered_brick_container)
-			else:
-				position = dragged_start_pos
-				spawn_particle("special", "no money!")
 		else:
 			position = dragged_start_pos
 			#print(stored_container.bricklist.find(self))

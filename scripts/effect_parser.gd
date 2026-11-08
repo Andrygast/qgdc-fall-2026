@@ -153,6 +153,14 @@ func parse_effect(brick: Brick, input: String):
 				if stack_brick.curr_stat.name == "unity_brick":
 					stack_brick.height += num_arg
 					await stack_brick.spawn_particle("height", str(num_arg))
+		"portal_b":
+			var index = Game.stack.bricklist.find(brick)
+			if len(Game.stack.bricklist) >= index + 1:
+				var brick_on_top: Brick = Game.stack.bricklist[index + 1]
+				var portal_indices = Game.stack.get_indices("portal")
+				portal_indices.erase(index)
+				if len(portal_indices) > 0:
+					Game.stack.set_index(brick_on_top, portal_indices.pick_random())
 		
 		_:
 			printerr("unknown effect: ", effect)
@@ -229,10 +237,6 @@ func parse_num_reference(brick: Brick, args: String) -> int:
 		"bricks_placed": return Game.turn_number - brick.turn_number_placed
 		
 		"evil_stack_count": return Game.stack.get_rarity_height(BrickStat.Rarity.Evil)
-		
-		#"random_portal":
-			#if len(Game.stack.get_indices("portal"))
-			#return Game.stack.get_indices("portal").pop_at(Game.stack.bricklist.find(brick))
 		
 		_:
 			printerr("invalid parse num reference: ", args)

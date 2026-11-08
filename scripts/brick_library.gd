@@ -29,24 +29,27 @@ func get_stat(name: String) -> BrickStat:
 	return library[name]
 
 '''# PARAMETERS
-[ ] "name"
-[ ] "description"
-[ ] "height"
-[ ] "rarity"
-[ ] "min_height"
-[ ] "max_height"
+[X] "name"
+[X] "description"
+[X] "height"
+[X] "rarity"
+[X] "min_height"
+[X] "max_height"
+[X] "cost"
+[X] "color"
+[X] "tcolor"
 
 # FLAGS
-[ ] "is_charged"
-[ ] "is_charge_source"
-[ ] "is_unbreakable"
-[ ] "is_metal"
+[X] "is_charged"
+[X] "is_charge_source"
+[X] "is_unbreakable"
+[X] "is_metal"
 [ ] "is_natural"
-[ ] "innate"
-[ ] "plays_auto"
-[ ] "placed_at_bottom"
-[ ] "no_draw"
-[ ] "unplayable"
+[X] "innate"
+[X] "plays_auto"
+[X] "placed_at_bottom"
+[X] "no_draw"
+[X] "unplayable"
 [ ] "is_immovable"
 
 # TRIGGERS
@@ -81,10 +84,6 @@ NUMERICAL REFERENCES, +-#:
 [X] bottom
 
 [X] bricks_placed
-
-[ ] random_portal (excluding current position)
-
-[ ] evil_stack_count # for mastermind
 '''
 
 '''
@@ -161,7 +160,7 @@ func _enter_tree() -> void:
 	add_brick(BrickStat.init({"name": "factor_brick", "on_place":["factor_b"],  "rarity":"uncommon", "height":1, "description":"When placed: set its height to the height of the brick below it multiplied by the height of the bottom brick", "color":Color(1.0, 1.0, 1.0, 1.0), "tcolor":Color(0.808, 0.0, 0.0, 1.0)}))
 	add_brick(BrickStat.init({"name": "multiplier_brick", "on_place":["multiplier_b"],  "rarity":"common", "height":2, "description":"When placed: set its height to its height multiplied by the first n-brick below it", "color":Color(1.0, 1.0, 1.0, 1.0), "tcolor":Color(0.0, 0.0, 0.867, 1.0)}))
 	add_brick(BrickStat.init({"name": "shifter_brick", "on_stack_phase":["shifter_b"],  "rarity":"common", "height":3, "description":"Moves up or down randomly", "color":Color(0.329, 0.404, 0.29, 1.0), "tcolor":Color(0.706, 0.502, 0.424, 1.0)}))
-	add_brick(BrickStat.init({"name": "portal_brick", "on_stack_phase":["portal_brick"],  "rarity":"common", "min_height":1, "max_height":3, "description":"If there is another portal brick in the stack, when a brick equal or smaller than its height is played above it, it will move to be above the other portal", "color":Color(0.016, 0.0, 0.047, 1.0), "tcolor":Color(0.553, 0.263, 0.906, 1.0)})) #incomplete hc
+	add_brick(BrickStat.init({"name": "portal_brick", "on_stack_phase":["portal_b"],  "rarity":"common", "min_height":1, "max_height":3, "description":"If there is another portal brick in the stack, when a brick equal or smaller than its height is played above it, it will move to be above the other portal", "color":Color(0.016, 0.0, 0.047, 1.0), "tcolor":Color(0.553, 0.263, 0.906, 1.0)}))
 	add_brick(BrickStat.init({"name": "foundation_brick", "innate":true, "plays_auto":true, "is_unbreakable":true, "rarity":"uncommon", "height":3, "description":"They call it a strong start", "color":Color(0.576, 0.541, 0.475, 1.0), "tcolor":Color(0.209, 0.209, 0.209, 1.0)}))
 	add_brick(BrickStat.init({"name": "claw_brick", "place":["claw_b height"], "rarity":"common", "height":1, "description":"Increases the height of the next claw brick by its height", "color":Color(0.2, 0.294, 0.471, 1.0), "tcolor":Color(0.686, 0.153, 0.149, 1.0)}))
 	#add_brick(BrickStat.init({"name": "factory_brick", "rarity":"uncommon", "height":1, "description":"creates an n-brick when it charges another brick", "color":Color(), "tcolor":Color(1.0, 0.357, 0.196, 1.0)})) #not implememted
@@ -171,7 +170,7 @@ func _enter_tree() -> void:
 	add_brick(BrickStat.init({"name": "printer_brick", "on_charge":["add_money 3"], "rarity":"uncommon", "height":1, "description":"When charged: gives 2 dollars ", "color":Color(), "tcolor":Color(1.0, 1.0, 1.0, 1.0)}))
 	add_brick(BrickStat.init({"name": "arc_brick", "on_stack_phase":["charge height"], "rarity":"rare", "min_height":2, "max_height":3, "description":"Can be charged and charge from its height bricks away", "color":Color(0.332, 0.332, 0.332, 1.0), "tcolor":Color(0.996, 0.91, 0.0, 1.0)}))
 	add_brick(BrickStat.init({"name": "black_brick", "on_break":["add_to_hand copy"], "rarity":"uncommon", "height":1, "description":"When broken: goes back to hand", "color":Color(), "tcolor":Color(0.949, 0.38, 0.161, 1.0)}))
-	add_brick(BrickStat.init({"name": "protobrick", "on_brick_placed_above":["n_brick,,,, copy copy"], "rarity":"uncommon", "height":1, "description":"N-bricks placed above copy this brick", "color":Color(0.639, 0.675, 0.22, 1.0), "tcolor":Color(0.233, 0.247, 0.056, 1.0)})) #incomplete?
+	#add_brick(BrickStat.init({"name": "protobrick", "on_brick_placed_above":["n_brick,,,, copy copy"], "rarity":"uncommon", "height":1, "description":"N-bricks placed above copy this brick", "color":Color(0.639, 0.675, 0.22, 1.0), "tcolor":Color(0.233, 0.247, 0.056, 1.0)})) #incomplete?
 	add_brick(BrickStat.init({"name": "proxybrick", "on_place":["copy mode"], "rarity":"rare", "height":1, "description":"When placed: copies the most commonly occuring brick below it", "color":Color(0.523, 0.523, 0.523, 1.0), "tcolor":Color(0.0, 0.396, 0.565, 1.0)}))
 	add_brick(BrickStat.init({"name": "iterator_brick", "on_stack_phase":["mode_add 1"], "rarity":"rare", "height":1, "description":"When placed: add 1 to the height of the most common brick in the stack", "color":Color(0.953, 0.698, 0.78, 1.0), "tcolor":Color(0.196, 0.439, 0.267, 1.0)}))
 	add_brick(BrickStat.init({"name": "diamond_brick", "on_place":["add_height 3*money", "add_money -money"], "rarity":"common", "height":1, "description":"When placed: increase its height by 3 multiplied by your credits, lose all your credits", "color":Color(0.553, 0.929, 1.0, 1.0), "tcolor":Color(1.0, 0.561, 0.749, 1.0)}))
@@ -179,23 +178,23 @@ func _enter_tree() -> void:
 	add_brick(BrickStat.init({"name": "import_brick", "cost":1, "rarity":"evil", "height":3, "description":"When placed: lose 1 credit", "color":Color(0.737, 0.451, 0.259, 1.0), "tcolor":Color(0.773, 0.149, 0.137, 1.0)}))
 	add_brick(BrickStat.init({"name": "log_brick", "is_natural":true, "on_break":["add_to_hand plank_brick"], "rarity":"common", "height":3, "description":"When broken: add 2 plank bricks to your hand", "color":Color(0.388, 0.217, 0.043, 1.0), "tcolor":Color(0.988, 0.714, 0.537, 1.0)}))
 	add_brick(BrickStat.init({"name": "nokia_brick", "is_charge_source":true, "is_unbreakable":true, "on_stack_phase":["charge 2"], "rarity":"legendary", "height":4, "description":"Charges up to 2 bricks away", "color":Color(0.345, 0.373, 0.404, 1.0), "tcolor":Color(0.706, 0.694, 0.6, 1.0)}))
-	add_brick(BrickStat.init({"name": "recycler_brick", "rarity":"rare", "height":1, "description":"When 3 bricks are broken: add an n-brick to your hand", "color":Color(0.106, 0.098, 0.784, 1.0), "tcolor":Color(0.176, 0.784, 0.376, 1.0)})) #incomplete hc
+	#add_brick(BrickStat.init({"name": "recycler_brick", "rarity":"rare", "height":1, "description":"When 3 bricks are broken: add an n-brick to your hand", "color":Color(0.106, 0.098, 0.784, 1.0), "tcolor":Color(0.176, 0.784, 0.376, 1.0)})) #incomplete hc
 	add_brick(BrickStat.init({"name": "heavy_brick", "no_draw":true, "rarity":"common", "height":5, "description":"Big fella coming through", "color":Color(0.574, 0.0, 0.0, 1.0), "tcolor":Color(1.0, 1.0, 1.0, 1.0)}))
-	add_brick(BrickStat.init({"name": "adder_brick", "no_draw":true, "rarity":"common", "max_height":2, "description":"Add one height to the next brick played", "color":Color(0.894, 0.0, 0.208, 1.0), "tcolor":Color(0.224, 0.224, 0.224, 1.0)})) #incomplete 
+	add_brick(BrickStat.init({"name": "adder_brick", "no_draw":true, "rarity":"common", "max_height":2, "on_place":["height_buff 1"], "description":"Add its own height to the next brick played", "color":Color(0.894, 0.0, 0.208, 1.0), "tcolor":Color(0.224, 0.224, 0.224, 1.0)}))
 	add_brick(BrickStat.init({"name": "flywheel_brick", "on_place":["play_top_of_deck height"], "rarity":"common", "min_height":1, "max_height":2, "description":"When placed: play cards from the top of your deck equal to its height", "color":Color(0.235, 0.235, 0.235, 1.0), "tcolor":Color(0.714, 0.647, 0.357, 1.0)}))
-	add_brick(BrickStat.init({"name": "creator_brick", "on_brick_placed_above":["<<generate card of rarity of top + bottom>>"], "rarity":"rare", "height":2, "description":"When a brick is played above it: if the brick above and below are the same rarity, give a random brick of that rarity", "color":Color(1.0, 0.678, 0.0, 1.0), "tcolor":Color(0.0, 0.757, 0.0, 1.0)})) #incomplete hc
+	#add_brick(BrickStat.init({"name": "creator_brick", "on_brick_placed_above":["<<generate card of rarity of top + bottom>>"], "rarity":"rare", "height":2, "description":"When a brick is played above it: if the brick above and below are the same rarity, give a random brick of that rarity", "color":Color(1.0, 0.678, 0.0, 1.0), "tcolor":Color(0.0, 0.757, 0.0, 1.0)})) #incomplete hc
 	add_brick(BrickStat.init({"name": "evil_brick", "on_stack_phase":["add_to_draw bricker_brick"], "on_break":["add_to_draw bricker_brick"], "rarity":"evil", "height":6, "description":"Add a bricker brick to your draw pile \nWhen broken: add a bricker brick to your draw pile", "color":Color(0.259, 0.0, 0.471, 1.0), "tcolor":Color(0.678, 0.0, 0.0, 1.0)}))
 	add_brick(BrickStat.init({"name": "bricker_brick", "is_unbreakable":true, "on_hand_phase":["break"], "rarity":"evil", "height":6, "description":"Bricked", "color":Color(), "tcolor":Color(0.808, 0.0, 0.0, 1.0)}))
 	add_brick(BrickStat.init({"name": "excited_brick", "plays_auto":true, "rarity":"common", "height":3, "description":"Whimsical and joyous", "color":Color(0.941, 0.267, 0.0, 1.0), "tcolor":Color(0.914, 0.973, 0.004, 1.0)})) 
 	add_brick(BrickStat.init({"name": "deck_brick", "on_place":["mul_height draw_height/10"], "rarity":"common", "height":1, "description":"When placed: increase its height by the height of all the bricks in your draw pile divided by 10 (rounded down)", "color":Color(0.0, 0.467, 1.0, 1.0), "tcolor":Color()})) 
 	add_brick(BrickStat.init({"name": "pandemic_brick", "on_stack_phase":["del_random_draw 1", "add_to_draw copy"], "rarity":"evil", "height":1, "description":"Transform a random brick in your draw pile into a copy of this brick", "color":Color(0.137, 0.824, 0.0, 1.0), "tcolor":Color(0.769, 0.0, 0.094, 1.0)})) 
 	add_brick(BrickStat.init({"name": "mastermind_brick", "on_stack_phase":["add_height evil_stack_count * 2"], "rarity":"evil", "height":1, "description":"Increases its height by 2 per evil brick in the stack", "color":Color(), "tcolor":Color(0.435, 0.0, 0.827, 1.0)}))
-	add_brick(BrickStat.init({"name": "henchmen_brick", "on_brick_placed_above":["nonevil,,,,add_height -1"], "rarity":"evil", "height":1, "description":"Decrease the height of the next non-evil brick by 1", "color":Color(), "tcolor":Color(0.526, 0.526, 0.526, 1.0)})) #incomplete hc
+	#add_brick(BrickStat.init({"name": "henchmen_brick", "on_brick_placed_above":["nonevil,,,,add_height -1"], "rarity":"evil", "height":1, "description":"Decrease the height of the next non-evil brick by 1", "color":Color(), "tcolor":Color(0.526, 0.526, 0.526, 1.0)})) #incomplete hc
 	add_brick(BrickStat.init({"name": "godot_brick", "on_place":["godot_b 1"], "rarity":"legendary", "height":2, "description":"When played: has a 50% chance of permanently increasing its height by 1", "color":Color(0.278, 0.549, 0.749, 1.0), "tcolor":Color(0.102, 0.102, 0.102, 1.0)}))
 	add_brick(BrickStat.init({"name": "unity_brick", "on_stack_phase":["add_to_draw compiletime_brick"], "rarity":"evil", "height":5, "description":"Adds a compiletime brick to your draw pile \nWhen a compiletime brick is drawn, decrease the height of this brick by 1", "color":Color(0.345, 0.388, 0.424, 1.0), "tcolor":Color(0.773, 0.8, 0.82, 1.0)}))
 	add_brick(BrickStat.init({"name": "compiletime_brick", "unplayable":true, "on_hand_phase":["break"], "on_break":["draw 1"], "on_draw":["unity_mod -1"], "rarity":"evil", "height":1, "description":"When held in hand: break \nWhen broken, draw a card", "color":Color(1.0, 1.0, 1.0, 1.0), "tcolor":Color(0.118, 0.867, 0.157, 1.0)}))
 	add_brick(BrickStat.init({"name": "shredder_brick", "on_brick_placed_above":[",1,,,break"], "rarity":"rare", "height":1, "description":"Breaks bricks played above it", "color":Color(0.608, 0.631, 0.765, 1.0), "tcolor":Color(0.4, 0.275, 0.498, 1.0)}))
-	add_brick(BrickStat.init({"name": "rarity_brick", "<<on_brick_made_in_shop>>":["add_height raritycount"], "rarity":"uncommon", "height":1, "description":"When played: increases its height by the number of bricks of the chosen rarity in the stack", "color":Color(0.0, 0.0, 0.769, 1.0), "tcolor":Color(0.851, 0.535, 0.0, 1.0)}))
+	#add_brick(BrickStat.init({"name": "rarity_brick", "<<on_brick_made_in_shop>>":["add_height raritycount"], "rarity":"uncommon", "height":1, "description":"When played: increases its height by the number of bricks of the chosen rarity in the stack", "color":Color(0.0, 0.0, 0.769, 1.0), "tcolor":Color(0.851, 0.535, 0.0, 1.0)}))
 	add_brick(BrickStat.init({"name": "investment_brick", "on_break":["add_money height"], "rarity":"uncommon", "height":1, "description":"When broken: gives money equal to its height", "color":Color(), "tcolor":Color(0.0, 0.729, 0.0, 1.0)}))
 	add_brick(BrickStat.init({"name": "plank_brick", "is_natural":true, "rarity":"common", "min_height":1, "max_height":3, "description":"A durable support for your tower", "color":Color(0.565, 0.314, 0.145, 1.0), "tcolor":Color(0.912, 0.508, 0.0, 1.0)}))
 	
