@@ -7,6 +7,7 @@ var hand: Hand
 var stack: Stack
 var discard: Discard
 var shop: Shop
+var descriptor: BrickDescription
 
 signal money_changed(new_money: int)
 var money: int = 0:
@@ -37,6 +38,7 @@ signal game_win()
 const BRICK: PackedScene = preload("uid://cf50851oyxqs3")
 const UNIT_SIZE: int = 32 
 var hovered_brick_container: BrickContainer = null
+var hovered_brick :Brick = null
 
 func _ready() -> void:
 	reset_game()

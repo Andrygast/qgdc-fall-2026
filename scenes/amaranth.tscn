@@ -20,7 +20,7 @@
 [ext_resource type="AudioStream" uid="uid://cpvjoaea85w7y" path="res://assets/sounds/BrickPlace-04.wav" id="18_hpvc8"]
 [ext_resource type="AudioStream" uid="uid://b16rpbcqe1k4a" path="res://assets/sounds/BrickPlace-05.wav" id="19_0me45"]
 [ext_resource type="AudioStream" uid="uid://ppulnocm5qtu" path="res://assets/sounds/BrickPlace-07.wav" id="20_7w3kn"]
-[ext_resource type="AudioStream" uid="uid://b5wkivlefmoxc" path="res://assets/sounds/DrawBrick.wav" id="21_dxc0j"]
+[ext_resource type="AudioStream" uid="uid://b5wkivlefmoxc" path="res://assets/sounds/drawbrick.wav" id="21_dxc0j"]
 [ext_resource type="AudioStream" uid="uid://d2vk7fs1e74nd" path="res://assets/sounds/night-vision-on.mp3" id="22_t442j"]
 [ext_resource type="AudioStream" uid="uid://c3pe18n7jy3if" path="res://assets/sounds/small-explosion.wav" id="23_grw6w"]
 [ext_resource type="AudioStream" uid="uid://gylmp3yanycd" path="res://assets/sounds/CreateBrick-01.wav" id="24_pe818"]
@@ -32,6 +32,7 @@ bg_color = Color(1, 1, 1, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lrya8"]
 bg_color = Color(1, 1, 1, 1)
+
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_n5mnn"]
 random_pitch = 1.1892071
 random_volume_offset_db = 2.5
@@ -242,17 +243,23 @@ theme_override_constants/margin_top = 5
 theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 5
 
-[node name="BrickDescription" type="VBoxContainer" parent="CanvasLayer/HUD/Right/PanelContainer2/MarginContainer" unique_id=386293408]
+[node name="BrickDescription" type="VBoxContainer" parent="CanvasLayer/HUD/Right/PanelContainer2/MarginContainer" unique_id=386293408 node_paths=PackedStringArray("namebox", "descbox")]
 layout_mode = 2
 script = ExtResource("3_qtmlc")
+namebox = NodePath("Name")
+descbox = NodePath("Description")
 
 [node name="Name" type="RichTextLabel" parent="CanvasLayer/HUD/Right/PanelContainer2/MarginContainer/BrickDescription" unique_id=1308647281]
 custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
-text = "Description"
+theme_override_font_sizes/normal_font_size = 32
+text = "Name"
+fit_content = true
 
 [node name="Description" type="RichTextLabel" parent="CanvasLayer/HUD/Right/PanelContainer2/MarginContainer/BrickDescription" unique_id=2066972108]
 layout_mode = 2
+theme_override_font_sizes/normal_font_size = 24
+bbcode_enabled = true
 text = "afdajfalkjdflaklfjklajljldfjakldfjakfdjklafjdlakjfjdklafjadsklfjladsklfjsakldfjlkafjlafkjaslkfjalldkfjajfklajdfklasjfjakfldjalkfdjalfjdlajlfkajklfjlakfdjasdklfjlkasjlfjdsjakfkadsfladkkfadsjklfjakl"
 fit_content = true
 

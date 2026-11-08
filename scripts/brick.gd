@@ -112,3 +112,12 @@ func _on_texture_button_button_up() -> void:
 			position = dragged_start_pos
 			#print(stored_container.bricklist.find(self))
 			#stored_container.move_child(self, stored_container.bricklist.find(self))
+
+
+func _on_texture_button_mouse_entered() -> void:
+	Game.hovered_brick = self
+
+
+func _on_texture_button_mouse_exited() -> void:
+	if Game.hovered_brick == self:
+		Game.hovered_brick = null
