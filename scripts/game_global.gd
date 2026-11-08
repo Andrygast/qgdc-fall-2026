@@ -8,6 +8,7 @@ var stack: Stack
 var discard: Discard
 var shop: Shop
 var descriptor: BrickDescription
+var audiomanager: AudioManager
 
 signal money_changed(new_money: int)
 var money: int = 0:
@@ -16,6 +17,7 @@ var money: int = 0:
 		if new_money != money:
 			money = new_money
 			money_changed.emit(money)
+			play_sound("buy")
 	get:
 		return money
 
@@ -198,12 +200,14 @@ func reset_deck():
 	for i in range(len(hand.bricklist)-1, -1, -1):
 		var hand_brick = hand.bricklist[i]
 		hand_brick.add_to(draw)
+		play_sound("draw")
 		await get_tree().create_timer(0.1).timeout
 	
 	# return all stack bricks to draw pile
 	for i in range(len(stack.bricklist)-1, -1, -1):
 		var stack_brick = stack.bricklist[i]
 		stack_brick.add_to(draw)
+		play_sound("draw")
 		await get_tree().create_timer(0.1).timeout
 	
 	# return all discard bricks to draw pile
@@ -264,3 +268,20 @@ func spawn_particle(type:String, text:String, position:Vector2):
 	particle.global_position = position
 	
 	await get_tree().create_timer(0.4).timeout
+
+func play_sound(type : String):
+	match type:
+		"break":
+			audiomanager.breakaudio.play()
+		"place":
+			audiomanager.placeaudio.play()
+		"draw":
+			audiomanager.drawaudio.play()
+		"charge":
+			audiomanager.chargeaudio.play()
+		"explode":
+			audiomanager.explodeaudio.play()
+		"create":
+			audiomanager.createaudio.play()
+		"buy":
+			audiomanager.buyaudio.play()

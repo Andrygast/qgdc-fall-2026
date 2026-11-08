@@ -89,6 +89,7 @@ func break_brick():
 	for break_effect in curr_stat.on_break:
 		await EffectParser.parse_effect(self, break_effect)
 	
+	Game.play_sound("break")
 	discard()
 	Game.hud.screenshake(BREAK_TRAUMA)
 	await get_tree().create_timer(Delay.BREAK).timeout
@@ -101,6 +102,7 @@ func break_brick():
 func charge():
 	if not curr_stat.is_metal or curr_stat.is_charged: return
 	
+	Game.play_sound("charge")
 	await spawn_particle("charge", "charged")
 	
 	for charge_effect in curr_stat.on_charge:

@@ -12,6 +12,7 @@
 [ext_resource type="Script" uid="uid://bfxpffcyq0nte" path="res://scripts/discard.gd" id="6_qtmlc"]
 [ext_resource type="PackedScene" uid="uid://1co0rbfklnat" path="res://scenes/shop.tscn" id="11_no0qy"]
 [ext_resource type="AudioStream" uid="uid://cm4nuwtlfi52s" path="res://assets/sounds/BrickBreak-01.wav" id="12_t5txy"]
+[ext_resource type="Script" uid="uid://c3ioiwdcc6q8f" path="res://scenes/audio_manager.gd" id="12_wrbyk"]
 [ext_resource type="AudioStream" uid="uid://dy1wboiv5wmf1" path="res://assets/sounds/BrickBreak-02.wav" id="13_wrbyk"]
 [ext_resource type="AudioStream" uid="uid://mao2enx6uptw" path="res://assets/sounds/BrickBreak-03.wav" id="14_t5bac"]
 [ext_resource type="AudioStream" uid="uid://bp4niychsi14u" path="res://assets/sounds/BrickPlace-01.wav" id="15_2j0xv"]
@@ -26,6 +27,7 @@
 [ext_resource type="AudioStream" uid="uid://gylmp3yanycd" path="res://assets/sounds/CreateBrick-01.wav" id="24_pe818"]
 [ext_resource type="AudioStream" uid="uid://dky5lth6j86pv" path="res://assets/sounds/CreateBrick-02.wav" id="25_ucqgo"]
 [ext_resource type="AudioStream" uid="uid://do4fddtsf3giy" path="res://assets/sounds/CreateBrick-03.wav" id="26_r8onc"]
+[ext_resource type="AudioStream" uid="uid://calrmdecqr3lc" path="res://assets/sounds/MoneyDown.wav" id="28_t5bac"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wrbyk"]
 bg_color = Color(0, 0, 0, 0.50980395)
@@ -80,6 +82,12 @@ streams_count = 3
 stream_0/stream = ExtResource("24_pe818")
 stream_1/stream = ExtResource("25_ucqgo")
 stream_2/stream = ExtResource("26_r8onc")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_wrbyk"]
+random_pitch = 1.0594631
+random_volume_offset_db = 1.2
+streams_count = 1
+stream_0/stream = ExtResource("28_t5bac")
 
 [node name="Amaranth" type="Node2D" unique_id=969222511]
 
@@ -414,33 +422,46 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
-[node name="BreakBrick" type="AudioStreamPlayer" parent="." unique_id=909783739]
+[node name="AudioManager" type="Node" parent="." unique_id=623954672 node_paths=PackedStringArray("breakaudio", "placeaudio", "drawaudio", "chargeaudio", "explodeaudio", "createaudio", "buyaudio")]
+script = ExtResource("12_wrbyk")
+breakaudio = NodePath("BreakBrick")
+placeaudio = NodePath("PlaceBrick")
+drawaudio = NodePath("DrawBrick")
+chargeaudio = NodePath("ChargeBrick")
+explodeaudio = NodePath("ExplodeBrick")
+createaudio = NodePath("CreateBrick")
+buyaudio = NodePath("BuyBrick")
+
+[node name="BreakBrick" type="AudioStreamPlayer" parent="AudioManager" unique_id=909783739]
 stream = SubResource("AudioStreamRandomizer_n5mnn")
 volume_db = 3.0
 pitch_scale = 0.95
 bus = &"SFX"
 
-[node name="PlaceBrick" type="AudioStreamPlayer" parent="." unique_id=1708773553]
+[node name="PlaceBrick" type="AudioStreamPlayer" parent="AudioManager" unique_id=1708773553]
 stream = SubResource("AudioStreamRandomizer_soken")
 volume_db = 10.0
 pitch_scale = 1.2
 bus = &"SFX"
 
-[node name="DrawBrick" type="AudioStreamPlayer" parent="." unique_id=1363924961]
+[node name="DrawBrick" type="AudioStreamPlayer" parent="AudioManager" unique_id=1363924961]
 stream = SubResource("AudioStreamRandomizer_4k353")
 volume_db = 24.0
 bus = &"SFX"
 
-[node name="ChargeBrick" type="AudioStreamPlayer" parent="." unique_id=1034044213]
+[node name="ChargeBrick" type="AudioStreamPlayer" parent="AudioManager" unique_id=1034044213]
 stream = SubResource("AudioStreamRandomizer_8lv1m")
 bus = &"SFX"
 
-[node name="ExplodeBrick" type="AudioStreamPlayer" parent="." unique_id=1377724296]
+[node name="ExplodeBrick" type="AudioStreamPlayer" parent="AudioManager" unique_id=1377724296]
 stream = SubResource("AudioStreamRandomizer_isnia")
 volume_db = -1.2
 pitch_scale = 0.9
 bus = &"SFX"
 
-[node name="CreateBrick" type="AudioStreamPlayer" parent="." unique_id=286231708]
+[node name="CreateBrick" type="AudioStreamPlayer" parent="AudioManager" unique_id=286231708]
 stream = SubResource("AudioStreamRandomizer_f8rqr")
 bus = &"SFX"
+
+[node name="BuyBrick" type="AudioStreamPlayer" parent="AudioManager" unique_id=1173375075]
+stream = SubResource("AudioStreamRandomizer_wrbyk")
