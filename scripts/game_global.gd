@@ -25,10 +25,10 @@ var money: int = 0:
 		return money
 
 var round_number: int = 0
-var winning_round: int = 15
+var winning_round: int = 16
 var turn_number: int = 0
 var game_started: bool = false
-var goal: int = 20
+var goal: int = 13
 var goal_progression: Array[int] = [0, 1, 2, 3, 3, 4, 4, 5, 5]
 
 const ROUND_END_MONEY: int = 4
@@ -95,13 +95,14 @@ func start_game():
 	new_round()
 
 func new_round():
+	goal += goal_progression[round_number]
+	
 	round_number += 1
 	
 	if round_number == winning_round:
 		win_game()
 		return
 	
-	goal += goal_progression[round_number]
 	
 	# reset all curr_stats
 	for brick in draw.bricklist:

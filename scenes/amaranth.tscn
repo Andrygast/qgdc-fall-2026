@@ -99,7 +99,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_lqk6q")
-max_shake = 20.0
+max_time = 0.8
+max_shake = 48.0
 max_rotation = 5.0
 
 [node name="PanelContainer" type="VBoxContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/HUD" unique_id=1393381797]
