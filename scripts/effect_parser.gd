@@ -1,15 +1,17 @@
 extends Node
 
 # effects are of the syntax:
-# effect args
+# effect num_arg/brick_arg container
 func parse_effect(brick: Brick, input: String):
 	var splitted = input.split(" ", false, 2)
 	var effect: String = splitted[0]
-	var args: String = splitted[1] if len(splitted) >= 2 else ""
+	var arg_1: String = splitted[1] if len(splitted) >= 2 else ""
+	var arg_2: String = splitted[2] if len(splitted) >= 3 else ""
 	
-	var brick_arg = parse_brick(brick, args)
-	var num_arg = parse_num_expression(brick, args)
+	var brick_arg = parse_brick(brick, arg_1) # a BrickStat or StringID
+	var num_arg = parse_num_expression(brick, arg_1) # a float or int
 	if fmod(num_arg, 1.0) == 0: num_arg = int(num_arg)
+	var container_arg: BrickContainer = parse_container(brick, arg_2) # a BrickContainer
 	
 	match effect:
 		"set_height": #num
@@ -41,19 +43,34 @@ func parse_effect(brick: Brick, input: String):
 				if index-1 < 0: break
 				await Game.stack.bricklist[index-1].break_brick()
 				if Game.stack.bricklist[index-1].curr_stat.is_unbreakable: break
-		"break_random_hand": #num
+		
+		"break_random": #num #container
 			for i in range(num_arg):
-				var random_brick: Brick = Game.hand.bricklist.pick_random() as Brick
-				await random_brick.break_brick()
-		"break_random_draw": #num
+				var random_brick: Brick = container_arg.bricklist.pick_random() as Brick
+				if random_brick: await random_brick.break_brick()
+		
+		"del_random": #num #container
 			for i in range(num_arg):
-				var random_brick: Brick = Game.draw.bricklist.pick_random() as Brick
-				await random_brick.break_brick()
-		"del_random_draw": #num
-			for i in range(num_arg):
-				var random_brick: Brick = Game.draw.bricklist.pick_random() as Brick
-				if random_brick != null: random_brick.discard()
-			
+				var random_brick: Brick = container_arg.bricklist.pick_random() as Brick
+				if random_brick:
+					await random_brick.discard()
+		
+		"break_random_transform": #id #container
+			if len(container_arg.bricklist) > 0:
+				var random_brick: Brick = container_arg.bricklist.pick_random() as Brick
+				if random_brick:
+					await random_brick.break_brick()
+					var new_brick: Brick = container_arg.create(brick_arg)
+					await new_brick.spawn_particle("transform", "transform!")
+		
+		"del_random_transform": #id #container
+			if len(container_arg.bricklist) > 0:
+				var random_brick: Brick = container_arg.bricklist.pick_random() as Brick
+				if random_brick:
+					await random_brick.discard()
+					var new_brick: Brick = container_arg.create(brick_arg)
+					await new_brick.spawn_particle("transform", "transform!")
+		
 		"charge": #num
 			if brick.curr_stat.is_charged or brick.curr_stat.is_charge_source:
 				#await brick.spawn_particle("charge", "charge_source")
@@ -63,7 +80,7 @@ func parse_effect(brick: Brick, input: String):
 				
 		
 		"jump": #pos
-			var blist = brick.stored_container.set_index(brick, num_arg)
+			brick.stored_container.set_index(brick, num_arg)
 			await brick.spawn_particle("jump", "jump!")
 		
 		"draw": #num
@@ -75,17 +92,8 @@ func parse_effect(brick: Brick, input: String):
 		"seek": #num
 			Game.seek(num_arg)
 			await brick.spawn_particle("seek", "seek")
-		"add_to_hand": #id
-			var new_brick = BrickLibrary.generate_brick_from_name(brick_arg) if brick_arg is String else \
-							BrickLibrary.generate_brick_from_stat(brick_arg)
-			Game.hand.add(new_brick)
-			Game.play_sound("create")
-			await brick.spawn_particle("draw", "new!")
-		"add_to_draw": #id
-			var new_brick = BrickLibrary.generate_brick_from_name(brick_arg) if brick_arg is String else \
-							BrickLibrary.generate_brick_from_stat(brick_arg)
-			Game.draw.add(new_brick)
-			Game.play_sound("create")
+		"add_brick": #id #container
+			container_arg.create(brick_arg)
 			await brick.spawn_particle("draw", "new!")
 		
 		"play_top_of_deck": # num
@@ -194,7 +202,20 @@ func parse_effect(brick: Brick, input: String):
 	#input_as_num = parse_expression(input)
 	# number arguments
 	#if event == "copy_all":
-		
+
+func parse_container(_brick: Brick, args: String) -> BrickContainer:
+	match args:
+		"draw":
+			return Game.draw
+		"hand":
+			return Game.hand
+		"discard":
+			return Game.discard
+		"stack":
+			return Game.stack
+		_:
+			return Game.stack 
+
 func parse_brick(brick: Brick, args: String):
 	match args:
 		"random":
@@ -241,7 +262,7 @@ func parse_num_expression(brick: Brick, args: String) -> float:
 		printerr("brick %s expression %s parsed to %s returned error %s" % [brick.curr_stat.name, args, parsed, error])
 		return 0
 	
-	var result = expression.execute()
+	var result = expression.execute([], null, false)
 	if expression.has_execute_failed():
 		printerr("brick %s expression %s parsed to %s failed to parse" % [brick.curr_stat.name, args, parsed])
 		return 0

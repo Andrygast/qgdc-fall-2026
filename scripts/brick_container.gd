@@ -30,6 +30,13 @@ func add(brick: Brick):
 	
 	brick_added.emit(brick)
 
+func create(brick_arg) -> Brick:
+	var new_brick = BrickLibrary.generate_brick_from_name(brick_arg) if brick_arg is String else \
+							BrickLibrary.generate_brick_from_stat(brick_arg)
+	add(new_brick)
+	Game.play_sound("create")
+	return new_brick
+
 func remove(brick: Brick):
 	if bricklist.has(brick):
 		bricklist.erase(brick)

@@ -31,6 +31,8 @@ func add(brick: Brick):
 	Game.play_sound("place")
 	Game.hud.screenshake(PLACE_TRAUMA)
 	
+	Game.start_turn(brick)
+	
 	if len(height_buff) > 0:
 		await get_tree().process_frame # wait one frame for the brick to go in the right place
 		var buff = height_buff.pop_front()
@@ -41,8 +43,6 @@ func add(brick: Brick):
 		await get_tree().process_frame # wait one frame for the brick to go in the right place
 		brick.height += claw_buff
 		await brick.spawn_particle("height", str(claw_buff))
-	
-	Game.start_turn(brick)
 
 func mode() -> String:
 	if bricklist.is_empty(): return ""

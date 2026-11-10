@@ -65,7 +65,7 @@ func restart_game():
 func reset_game():
 	round_number = 0
 	turn_number = 0
-	goal = 13
+	goal = 30
 	money = 0
 	game_started = false
 	game_reset.emit()
@@ -93,6 +93,8 @@ func start_game():
 	
 	
 	draw.add(BrickLibrary.generate_brick_from_name("adder_brick").permanent())
+	draw.add(BrickLibrary.generate_brick_from_name("pandemic_brick").permanent())
+	draw.add(BrickLibrary.generate_brick_from_name("greedy_brick").permanent())
 	
 	new_round()
 
@@ -104,10 +106,6 @@ func new_round():
 	
 	round_number += 1
 	print("next round")
-	
-	if round_number == winning_round:
-		win_game()
-		return
 	
 	stack.reset_effects()
 	
@@ -268,6 +266,10 @@ func check_loss() -> bool:
 func end_round():
 	print("round won")
 	
+	if round_number == winning_round:
+		win_game()
+		return
+	
 	round_end.emit()
 	
 	for stack_brick in stack.bricklist:
@@ -327,8 +329,14 @@ func reset_deck():
 	#for brick in draw.bricklist:
 		#brick.set_curr_stat(brick.base_stat.duplicate())
 	
-	for brick in draw.bricklist:
-		brick.set_curr_stat(null)
+	for i in range(len(draw.bricklist)-1, -1, -1):
+		var deck_brick = draw.bricklist[i]
+		if deck_brick.belongs_to_deck:
+			deck_brick.set_curr_stat(null)
+		else:
+			deck_brick.delete()
+		#await get_tree().create_timer(0.1).timeout
+	
 
 func win_game():
 	game_win.emit()
