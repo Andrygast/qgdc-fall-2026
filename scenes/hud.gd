@@ -43,3 +43,8 @@ func shake_screen():
 func _on_restart_button_pressed() -> void:
 	print("restart")
 	Game.restart_game()
+
+
+func _on_res_pressed() -> void:
+	print("restart")
+	Game.restart_game()

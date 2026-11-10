@@ -107,17 +107,6 @@ max_time = 0.8
 max_shake = 48.0
 max_rotation = 5.0
 
-[node name="RestartButton" type="Button" parent="CanvasLayer/SubViewportContainer/SubViewport/HUD" unique_id=673929299]
-visible = false
-modulate = Color(0.5582103, 1.3596937e-06, 3.85046e-07, 1)
-layout_mode = 0
-offset_left = 266.0
-offset_top = 857.0
-offset_right = 409.0
-offset_bottom = 1000.0
-mouse_filter = 1
-text = "Restart Game"
-
 [node name="PanelContainer" type="VBoxContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/HUD" unique_id=1393381797]
 z_index = 1
 layout_mode = 1
@@ -336,6 +325,16 @@ theme_override_font_sizes/font_size = 24
 text = "Return to bottom"
 autowrap_mode = 3
 
+[node name="RestartButton" type="Button" parent="CanvasLayer/SubViewportContainer/SubViewport/HUD" unique_id=1811680647]
+layout_mode = 0
+offset_left = 266.0
+offset_top = 857.0
+offset_right = 409.0
+offset_bottom = 1000.0
+theme_override_font_sizes/font_size = 24
+text = "Return to bottom"
+autowrap_mode = 3
+
 [node name="Goal" type="Control" parent="CanvasLayer/SubViewportContainer/SubViewport/HUD" unique_id=1652459492]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 5)
@@ -524,7 +523,6 @@ text = "Game Speed (May Cause Bugs)"
 horizontal_alignment = 1
 
 [node name="MusicVol" type="HSlider" parent="CanvasLayer/SubViewportContainer/SubViewport/HUD" unique_id=51803677]
-visible = false
 layout_mode = 0
 offset_left = 1200.0
 offset_top = 160.0
@@ -545,7 +543,6 @@ text = "Music Vol"
 horizontal_alignment = 1
 
 [node name="SoundVol" type="HSlider" parent="CanvasLayer/SubViewportContainer/SubViewport/HUD" unique_id=124373717]
-visible = false
 layout_mode = 0
 offset_left = 1200.0
 offset_top = 240.0
@@ -591,8 +588,8 @@ mouse_filter = 2
 
 [node name="AudioManager" parent="." unique_id=735130270 instance=ExtResource("14_5ellm")]
 
-[connection signal="pressed" from="CanvasLayer/SubViewportContainer/SubViewport/HUD/RestartButton" to="CanvasLayer/SubViewportContainer/SubViewport/HUD" method="_on_restart_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/SubViewportContainer/SubViewport/HUD/RTB button" to="CanvasLayer/SubViewportContainer/SubViewport/HUD/Stack" method="_on_rtb_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/SubViewportContainer/SubViewport/HUD/RestartButton" to="CanvasLayer/SubViewportContainer/SubViewport/HUD" method="_on_res_pressed"]
 [connection signal="drag_ended" from="CanvasLayer/SubViewportContainer/SubViewport/HUD/GameSpeed" to="CanvasLayer/SubViewportContainer/SubViewport/HUD/GameSpeed" method="_on_drag_ended"]
 [connection signal="drag_ended" from="CanvasLayer/SubViewportContainer/SubViewport/HUD/MusicVol" to="CanvasLayer/SubViewportContainer/SubViewport/HUD/MusicVol" method="_on_drag_ended"]
 [connection signal="value_changed" from="CanvasLayer/SubViewportContainer/SubViewport/HUD/MusicVol" to="CanvasLayer/SubViewportContainer/SubViewport/HUD/MusicVol" method="_on_value_changed"]
