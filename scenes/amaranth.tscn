@@ -15,7 +15,9 @@
 [ext_resource type="PackedScene" uid="uid://mysi7ovfohwx" path="res://scenes/BGTile.tscn" id="13_m31wb"]
 [ext_resource type="Script" uid="uid://6yjpc3o44034" path="res://scenes/EngineSpeedSlider.gd" id="13_wda14"]
 [ext_resource type="PackedScene" uid="uid://14m1aah7tf13" path="res://scenes/audio_manager.tscn" id="14_5ellm"]
+[ext_resource type="Script" uid="uid://bgxn7p45aibab" path="res://scenes/music_vol.gd" id="14_ajp6v"]
 [ext_resource type="Shader" uid="uid://d00tmhhbt3unn" path="res://scenes/crt.gdshader" id="14_jgykd"]
+[ext_resource type="Script" uid="uid://dpg66pc31qcjw" path="res://scenes/sound_vol.gd" id="15_yjdo0"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kyol5"]
 bg_color = Color(0, 0, 0, 0.7058824)
@@ -106,6 +108,7 @@ max_shake = 48.0
 max_rotation = 5.0
 
 [node name="RestartButton" type="Button" parent="CanvasLayer/SubViewportContainer/SubViewport/HUD" unique_id=673929299]
+visible = false
 modulate = Color(0.5582103, 1.3596937e-06, 3.85046e-07, 1)
 layout_mode = 0
 offset_left = 266.0
@@ -500,17 +503,7 @@ offset_top = -476.0
 offset_right = 1456.0
 offset_bottom = -376.0
 
-[node name="Label" type="Label" parent="CanvasLayer/SubViewportContainer/SubViewport/HUD" unique_id=1319584180]
-layout_mode = 0
-offset_left = 1200.0
-offset_top = 40.0
-offset_right = 1600.0
-offset_bottom = 62.0
-theme_override_font_sizes/font_size = 20
-text = "Game Speed (May Cause Bugs)"
-horizontal_alignment = 1
-
-[node name="HSlider" type="HSlider" parent="CanvasLayer/SubViewportContainer/SubViewport/HUD" unique_id=1916248098]
+[node name="GameSpeed" type="HSlider" parent="CanvasLayer/SubViewportContainer/SubViewport/HUD" unique_id=1916248098]
 layout_mode = 0
 offset_left = 1200.0
 offset_top = 80.0
@@ -520,6 +513,57 @@ min_value = -1.0
 max_value = 1.0
 step = 0.01
 script = ExtResource("13_wda14")
+
+[node name="Label" type="Label" parent="CanvasLayer/SubViewportContainer/SubViewport/HUD/GameSpeed" unique_id=1319584180]
+layout_mode = 0
+offset_top = -40.0
+offset_right = 400.0
+offset_bottom = -12.0
+theme_override_font_sizes/font_size = 20
+text = "Game Speed (May Cause Bugs)"
+horizontal_alignment = 1
+
+[node name="MusicVol" type="HSlider" parent="CanvasLayer/SubViewportContainer/SubViewport/HUD" unique_id=51803677]
+visible = false
+layout_mode = 0
+offset_left = 1200.0
+offset_top = 160.0
+offset_right = 1584.0
+offset_bottom = 176.0
+max_value = 1.0
+step = 0.01
+value = 0.5
+script = ExtResource("14_ajp6v")
+
+[node name="Label" type="Label" parent="CanvasLayer/SubViewportContainer/SubViewport/HUD/MusicVol" unique_id=1273163294]
+layout_mode = 0
+offset_top = -40.0
+offset_right = 400.0
+offset_bottom = -12.0
+theme_override_font_sizes/font_size = 20
+text = "Music Vol"
+horizontal_alignment = 1
+
+[node name="SoundVol" type="HSlider" parent="CanvasLayer/SubViewportContainer/SubViewport/HUD" unique_id=124373717]
+visible = false
+layout_mode = 0
+offset_left = 1200.0
+offset_top = 240.0
+offset_right = 1584.0
+offset_bottom = 256.0
+max_value = 1.0
+step = 0.01
+value = 0.5
+script = ExtResource("15_yjdo0")
+
+[node name="Label" type="Label" parent="CanvasLayer/SubViewportContainer/SubViewport/HUD/SoundVol" unique_id=1092739798]
+layout_mode = 0
+offset_top = -40.0
+offset_right = 400.0
+offset_bottom = -12.0
+theme_override_font_sizes/font_size = 20
+text = "Sound Vol"
+horizontal_alignment = 1
 
 [node name="End Screen" parent="CanvasLayer/SubViewportContainer/SubViewport" unique_id=1317142340 instance=ExtResource("12_2j0xv")]
 visible = false
@@ -549,4 +593,7 @@ mouse_filter = 2
 
 [connection signal="pressed" from="CanvasLayer/SubViewportContainer/SubViewport/HUD/RestartButton" to="CanvasLayer/SubViewportContainer/SubViewport/HUD" method="_on_restart_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/SubViewportContainer/SubViewport/HUD/RTB button" to="CanvasLayer/SubViewportContainer/SubViewport/HUD/Stack" method="_on_rtb_button_pressed"]
-[connection signal="drag_ended" from="CanvasLayer/SubViewportContainer/SubViewport/HUD/HSlider" to="CanvasLayer/SubViewportContainer/SubViewport/HUD/HSlider" method="_on_drag_ended"]
+[connection signal="drag_ended" from="CanvasLayer/SubViewportContainer/SubViewport/HUD/GameSpeed" to="CanvasLayer/SubViewportContainer/SubViewport/HUD/GameSpeed" method="_on_drag_ended"]
+[connection signal="drag_ended" from="CanvasLayer/SubViewportContainer/SubViewport/HUD/MusicVol" to="CanvasLayer/SubViewportContainer/SubViewport/HUD/MusicVol" method="_on_drag_ended"]
+[connection signal="value_changed" from="CanvasLayer/SubViewportContainer/SubViewport/HUD/MusicVol" to="CanvasLayer/SubViewportContainer/SubViewport/HUD/MusicVol" method="_on_value_changed"]
+[connection signal="drag_ended" from="CanvasLayer/SubViewportContainer/SubViewport/HUD/SoundVol" to="CanvasLayer/SubViewportContainer/SubViewport/HUD/SoundVol" method="_on_drag_ended"]
