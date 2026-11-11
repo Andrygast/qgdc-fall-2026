@@ -13,4 +13,4 @@ func _process(delta: float) -> void:
 
 
 func _on_value_changed(value: float) -> void:
-	AudioServer.set_bus_volume_db(audio, db_to_linear(value))
+	AudioServer.set_bus_volume_db(audio, linear_to_db(value))

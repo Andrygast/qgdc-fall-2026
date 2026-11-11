@@ -113,10 +113,12 @@ bus = &"SFX"
 
 [node name="BuyBrick" type="AudioStreamPlayer" parent="." unique_id=951871684]
 stream = SubResource("AudioStreamRandomizer_wrbyk")
+bus = &"SFX"
 
 [node name="MusicPlayer" type="AudioStreamPlayer" parent="." unique_id=2021803417]
 stream = ExtResource("18_m1k83")
 volume_db = -4.0
 autoplay = true
+bus = &"Music"
 
 [connection signal="finished" from="MusicPlayer" to="." method="_on_music_player_finished"]

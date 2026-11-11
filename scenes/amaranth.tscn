@@ -577,6 +577,7 @@ mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
 [node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=111189001]
+visible = false
 z_index = 5
 material = SubResource("ShaderMaterial_wda14")
 anchors_preset = 15
