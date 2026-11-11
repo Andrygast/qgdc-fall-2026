@@ -92,8 +92,8 @@ func start_game():
 	draw.add(three_brick.permanent())
 	
 	
-	draw.add(BrickLibrary.generate_brick_from_name("adder_brick").permanent())
-	draw.add(BrickLibrary.generate_brick_from_name("pandemic_brick").permanent())
+	draw.add(BrickLibrary.generate_brick_from_name("jumper_brick").permanent())
+	draw.add(BrickLibrary.generate_brick_from_name("sledgehammer").permanent())
 	draw.add(BrickLibrary.generate_brick_from_name("greedy_brick").permanent())
 	
 	new_round()

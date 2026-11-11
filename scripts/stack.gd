@@ -25,7 +25,11 @@ var PLACE_TRAUMA: float = 0.3
 
 func add(brick: Brick):
 	super.add(brick)
-	if not brick.curr_stat.placed_at_bottom and not next_placed_at_bottom: move_child(brick, 0)
+	if not brick.curr_stat.placed_at_bottom and not next_placed_at_bottom: 
+		move_child(brick, 0)
+	else: 
+		bricklist.pop_at(bricklist.find(brick))
+		bricklist.insert(0, brick)
 	next_placed_at_bottom = false
 	
 	Game.play_sound("place")
