@@ -94,9 +94,9 @@ func break_brick():
 		await EffectParser.parse_effect(self, break_effect)
 	
 	Game.play_sound("break")
-	discard()
 	Game.hud.screenshake(BREAK_TRAUMA)
 	await get_tree().create_timer(Delay.BREAK).timeout
+	discard()
 	
 	#print("awaiting")
 	#await get_tree().create_timer(Delay.BREAK).timeout

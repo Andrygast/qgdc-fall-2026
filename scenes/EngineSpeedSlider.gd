@@ -13,4 +13,5 @@ func _process(delta: float) -> void:
 
 func _on_drag_ended(value_changed: bool) -> void:
 	if value_changed:
-		Engine.time_scale = 1.0 + value
+		Game.game_speed = value
+		Game.mod_game_spd()

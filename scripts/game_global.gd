@@ -49,6 +49,9 @@ var hovered_brick :Brick = null
 var hovered_consumable :Consumable = null
 var selected_consumable :Consumable = null
 
+var game_speed : float = 0
+var speed_mod : float = 1.0
+
 func _ready() -> void:
 	reset_game()
 	await get_tree().process_frame
@@ -65,7 +68,7 @@ func restart_game():
 func reset_game():
 	round_number = 0
 	turn_number = 0
-	goal = 30
+	goal = 13
 	money = 0
 	game_started = false
 	game_reset.emit()
@@ -91,10 +94,7 @@ func start_game():
 	three_brick.set_base_stat(n_brick.duplicate().set_height(3))
 	draw.add(three_brick.permanent())
 	
-	
-	draw.add(BrickLibrary.generate_brick_from_name("jumper_brick").permanent())
-	draw.add(BrickLibrary.generate_brick_from_name("sledgehammer").permanent())
-	draw.add(BrickLibrary.generate_brick_from_name("greedy_brick").permanent())
+	draw.add(BrickLibrary.generate_brick_from_name("bomb_brick").permanent())
 	
 	new_round()
 
@@ -363,7 +363,7 @@ func reduce_seek():
 	if seek_quantity <= 0: return
 	seek_quantity -= 1
 	if draw.length() <= 0 or seek_quantity <= 0:
-		draw.set_io(false, false)
+		draw.set_io(false, false) 
 		hand.set_io(false, true)
 		stack.set_io(true, false)
 
@@ -413,3 +413,12 @@ func play_sound(type : String):
 			audiomanager.createaudio.play()
 		"buy":
 			audiomanager.buyaudio.play()
+
+##Call to update gamespeed, add value to modify the speed multiplier by that amount, -1 sets modifier to 0.
+func mod_game_spd(val : float = 0.0):
+	if val == -1:
+		speed_mod = 1.0
+	else:
+		speed_mod += val
+	
+	Engine.time_scale = (1.0 + game_speed) * speed_mod

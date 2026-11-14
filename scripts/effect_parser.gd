@@ -35,8 +35,8 @@ func parse_effect(brick: Brick, input: String):
 			for i in range(num_arg): # start at up, go down
 				var index = Game.stack.bricklist.find(brick)
 				if index + 1 >= Game.stack.length(): break
-				await Game.stack.bricklist[index+1].break_brick()
 				if Game.stack.bricklist[index+1].curr_stat.is_unbreakable: break
+				await Game.stack.bricklist[index+1].break_brick()
 		"break_below": #num
 			for i in range(num_arg):
 				var index = Game.stack.bricklist.find(brick)
