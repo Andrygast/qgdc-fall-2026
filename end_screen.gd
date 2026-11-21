@@ -42,7 +42,7 @@ func reveal():
 	visible = true
 	var tween = create_tween()
 	tween.tween_property(self, "modulate", Color(modulate.r, modulate.g, modulate.b, 255.0), 100.0)
-	
+		
 	await tween.finished
 	
 

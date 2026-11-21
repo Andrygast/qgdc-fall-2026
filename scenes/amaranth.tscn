@@ -328,9 +328,9 @@ autowrap_mode = 3
 [node name="RestartButton" type="Button" parent="CanvasLayer/SubViewportContainer/SubViewport/HUD" unique_id=1811680647]
 layout_mode = 0
 offset_left = 266.0
-offset_top = 890.0
+offset_top = 857.0
 offset_right = 386.0
-offset_bottom = 1010.0
+offset_bottom = 977.0
 theme_override_colors/font_color = Color(0.8745098, 0.10980392, 0.09019608, 1)
 theme_override_font_sizes/font_size = 24
 text = "RESET GAME"
@@ -506,9 +506,9 @@ offset_bottom = -376.0
 [node name="GameSpeed" type="HSlider" parent="CanvasLayer/SubViewportContainer/SubViewport/HUD" unique_id=1916248098]
 layout_mode = 0
 offset_left = 1200.0
-offset_top = 80.0
+offset_top = 55.0
 offset_right = 1584.0
-offset_bottom = 96.0
+offset_bottom = 71.0
 min_value = -1.0
 max_value = 1.0
 step = 0.01
@@ -516,9 +516,9 @@ script = ExtResource("13_wda14")
 
 [node name="Label" type="Label" parent="CanvasLayer/SubViewportContainer/SubViewport/HUD/GameSpeed" unique_id=1319584180]
 layout_mode = 0
-offset_top = -40.0
+offset_top = -31.0
 offset_right = 400.0
-offset_bottom = -12.0
+offset_bottom = -3.0
 theme_override_font_sizes/font_size = 20
 text = "Game Speed (May Cause Bugs)"
 horizontal_alignment = 1
@@ -526,9 +526,9 @@ horizontal_alignment = 1
 [node name="MusicVol" type="HSlider" parent="CanvasLayer/SubViewportContainer/SubViewport/HUD" unique_id=51803677]
 layout_mode = 0
 offset_left = 1200.0
-offset_top = 160.0
+offset_top = 115.0
 offset_right = 1584.0
-offset_bottom = 176.0
+offset_bottom = 131.0
 max_value = 1.0
 step = 0.01
 value = 0.5
@@ -536,9 +536,9 @@ script = ExtResource("14_ajp6v")
 
 [node name="Label" type="Label" parent="CanvasLayer/SubViewportContainer/SubViewport/HUD/MusicVol" unique_id=1273163294]
 layout_mode = 0
-offset_top = -40.0
+offset_top = -31.0
 offset_right = 400.0
-offset_bottom = -12.0
+offset_bottom = -3.0
 theme_override_font_sizes/font_size = 20
 text = "Music Vol"
 horizontal_alignment = 1
@@ -546,9 +546,9 @@ horizontal_alignment = 1
 [node name="SoundVol" type="HSlider" parent="CanvasLayer/SubViewportContainer/SubViewport/HUD" unique_id=124373717]
 layout_mode = 0
 offset_left = 1200.0
-offset_top = 240.0
+offset_top = 175.0
 offset_right = 1584.0
-offset_bottom = 256.0
+offset_bottom = 191.0
 max_value = 1.0
 step = 0.01
 value = 0.5
@@ -556,9 +556,9 @@ script = ExtResource("15_yjdo0")
 
 [node name="Label" type="Label" parent="CanvasLayer/SubViewportContainer/SubViewport/HUD/SoundVol" unique_id=1092739798]
 layout_mode = 0
-offset_top = -40.0
+offset_top = -31.0
 offset_right = 400.0
-offset_bottom = -12.0
+offset_bottom = -3.0
 theme_override_font_sizes/font_size = 20
 text = "Sound Vol"
 horizontal_alignment = 1

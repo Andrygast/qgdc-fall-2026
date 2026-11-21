@@ -80,7 +80,7 @@ func start_game():
 	var n_brick: BrickStat = BrickLibrary.get_stat("n_brick")
 	
 	# add default cards
-	for i in range(5):
+	for i in range(1):
 		var one_brick: Brick = BRICK.instantiate()
 		one_brick.set_base_stat(n_brick.duplicate().set_height(1))
 		draw.add(one_brick.permanent())
@@ -94,7 +94,9 @@ func start_game():
 	three_brick.set_base_stat(n_brick.duplicate().set_height(3))
 	draw.add(three_brick.permanent())
 	
-	draw.add(BrickLibrary.generate_brick_from_name("bomb_brick").permanent())
+	draw.add(BrickLibrary.generate_brick_from_name("seeker_brick").permanent())
+	draw.add(BrickLibrary.generate_brick_from_name("flywheel_brick").permanent())
+	draw.add(BrickLibrary.generate_brick_from_name("adder_brick").permanent())
 	
 	new_round()
 
